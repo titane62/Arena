@@ -562,6 +562,12 @@ main .pl b{font:900 clamp(26px,4.6vw,46px)/1 Unbounded,sans-serif;letter-spacing
   <button class="sec" data-close>Annuler</button>
 </div></div>
 
+<div class="sheet" id="sh-theme" hidden><div class="sb" style="width:min(100%,760px)">
+  <h2>Choisir la cible</h2>
+  <div class="themes2" id="themes2"></div>
+  <button class="sec" data-close>Fermer</button>
+</div></div>
+<style>.themes2{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;max-height:62vh;overflow:auto;padding:4px}.themes2 .th{width:auto}</style>
 <div class="sheet" id="sh-help" hidden><div class="sb">
   <h2>Connecter la GranBoard</h2>
   <p class="warn" id="hwarn" hidden></p>
@@ -578,6 +584,7 @@ main .pl b{font:900 clamp(26px,4.6vw,46px)/1 Unbounded,sans-serif;letter-spacing
 
 <div class="sheet" id="sh-menu" hidden><div class="sb">
   <h2>Réglages</h2>
+  <button class="go" id="pthm" style="margin:0 0 10px">Choisir la cible</button>
   <label class="tg"><span>Effets sonores</span><input type="checkbox" id="psnd"></label>
   <label class="tg"><span>Numéro chance<small>Une roue tire un numéro au début de chaque tour : touchez-le pour le jackpot</small></span><input type="checkbox" id="plk"></label>
   <label class="tg"><span>Écran d'attraction<small>Animation façon casino quand personne ne joue depuis une minute</small></span><input type="checkbox" id="patt"></label>
@@ -1598,6 +1605,7 @@ $('#again').onclick=()=>{closeWin();const n=S.players.map(p=>p.name),av=S.player
 $('#wnew').onclick=()=>{closeWin();openSetup()};
 $('#bt').onclick=connect;
 $('#menu').onclick=()=>{$('#psnd').checked=P.sound;$('#pled').checked=P.led;$('#plk').checked=P.lucky!==false;$('#patt').checked=P.attract!==false;$('#pten').checked=P.tension!==false;openSheet('menu')};
+$('#pthm').onclick=()=>{closeSheet($('#sh-menu'));setTimeout(()=>openSheet('theme'),320)};
 $('#plk').onchange=e=>{P.lucky=e.target.checked;saveP();if(!P.lucky){S.lucky=null;drawLucky(null);render()}};
 $('#patt').onchange=e=>{P.attract=e.target.checked;saveP()};
 $('#pten').onchange=e=>{P.tension=e.target.checked;saveP();render()};
@@ -1642,6 +1650,9 @@ function applyTheme(id,anim){
 }
 $('#themes').innerHTML=`<button class="th rnd" data-t="rnd" aria-pressed="false"><svg viewBox="-25 -25 50 50" aria-hidden="true"><circle r="23" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 5"/><text y="8" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">?</text></svg><span>Au hasard</span></button>`+THEMES.map(t=>`<button class="th" data-t="${t.id}" aria-pressed="false">${mini(t)}<span>${esc(t.name)}</span></button>`).join('');
 $('#themes').addEventListener('click',e=>{let b=e.target.closest('.th');if(!b||b.dataset.t===TH.id)return;let id=b.dataset.t;if(id==='rnd'){const o=THEMES.filter(t=>t.id!==TH.id);id=o[Math.floor(Math.random()*o.length)].id;b=document.querySelector(`.th[data-t=${id}]`)}applyTheme(id,true);b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})});
+$('#themes2').innerHTML=$('#themes').innerHTML;
+$('#themes2').addEventListener('click',e=>{let b=e.target.closest('.th');if(!b)return;let id=b.dataset.t;if(id==='rnd'){const o=THEMES.filter(t=>t.id!==TH.id);id=o[Math.floor(Math.random()*o.length)].id}closeSheet($('#sh-theme'));if(id!==TH.id)setTimeout(()=>applyTheme(id,true),300)});
+{const tb=document.createElement('button');tb.className='ib';tb.id='thb';tb.setAttribute('aria-label','Choisir la cible');tb.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>';tb.onclick=()=>openSheet('theme');$('#menu').before(tb)}
 applyTheme(P.theme||'classique',false);
 setTimeout(()=>{if(P.attract!==false)attract(true)},500);
 sndUI();
