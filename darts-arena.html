@@ -181,12 +181,16 @@ main .pl b{font:900 clamp(26px,4.6vw,46px)/1 Unbounded,sans-serif;letter-spacing
 [data-big] main,[data-big] .dock{display:none!important}
 [data-big] body{padding-bottom:0!important}
 [data-big] #tv{display:grid}
-#tv{position:relative;height:calc(100vh - 66px - env(safe-area-inset-top));height:calc(100dvh - 66px - env(safe-area-inset-top));grid-template-columns:minmax(150px,.75fr) minmax(0,3fr) minmax(180px,.9fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"l c r" "b b b";gap:0 16px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));overflow:hidden;isolation:isolate}
+#tv{position:relative;height:calc(100vh - 66px - env(safe-area-inset-top));height:calc(100dvh - 66px - env(safe-area-inset-top));grid-template-columns:minmax(0,1.05fr) minmax(0,1.25fr) minmax(180px,.62fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"bd c r" "b b b";gap:0 16px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));overflow:hidden;isolation:isolate}
 #tv::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 55% 50% at 50% 40%,var(--pcg),transparent 72%);transition:background .8s}
 .tvwave{position:absolute;left:0;bottom:0;width:200%;height:42%;z-index:-1;pointer-events:none;animation:wave 14s linear infinite}
 .tvwave path{transition:fill .8s}
 @keyframes wave{to{transform:translateX(-50%)}}
-.tvl{grid-area:l;align-self:center;background:rgba(10,12,18,.55);border:1px solid var(--line);border-radius:24px;padding:16px 18px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.tvbd{grid-area:bd;align-self:center;justify-self:center;width:100%;display:grid;place-items:center;min-height:0}
+#tv .bw{width:min(100%,calc(100dvh - 250px));min-width:0}
+.tvr2 .tvl{padding:10px 14px}
+#tvhist li:nth-last-child(n+5){display:none}
+.tvl{align-self:center;background:rgba(10,12,18,.55);border:1px solid var(--line);border-radius:24px;padding:16px 18px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .tvr{display:flex;align-items:baseline;justify-content:space-between;gap:8px;color:var(--g2);font-weight:800;font-size:clamp(14px,1.5vw,20px)}
 .tvr b{font:900 clamp(24px,3vw,42px) Unbounded,sans-serif}
 #tvhist{list-style:none;margin:10px 0 0;padding:0}
@@ -199,7 +203,7 @@ main .pl b{font:900 clamp(26px,4.6vw,46px)/1 Unbounded,sans-serif;letter-spacing
 .tva{display:inline-block;width:1.7em;height:1.7em;border-radius:50%;overflow:hidden;flex:none;background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.35),transparent 60%),var(--c,var(--pc));box-shadow:0 0 0 3px rgba(255,255,255,.85),0 0 30px var(--c,var(--pc))}
 .tva svg{width:100%;height:100%;display:block;transform:translateY(8%) scale(1.1)}
 .tva .emj{display:grid;place-items:center;height:100%;font-size:1em}
-.tvs{font:900 min(30vw,48vh)/1 Unbounded,sans-serif;letter-spacing:-.06em;color:#fff;margin:.04em 0 .08em;text-shadow:1px 1px 0 #ddd6cf,2px 2px 0 #c8c0b8,3px 3px 0 #b3aaa1,4px 4px 0 #9e948b,5px 5px 0 #898076,6px 6px 0 #746a61,7px 7px 0 #5f564d,8px 8px 0 #4a423a,14px 18px 34px rgba(0,0,0,.65),0 0 90px var(--pcg)}
+.tvs{font:900 min(19vw,40vh)/1 Unbounded,sans-serif;letter-spacing:-.06em;color:#fff;margin:.04em 0 .08em;text-shadow:1px 1px 0 #ddd6cf,2px 2px 0 #c8c0b8,3px 3px 0 #b3aaa1,4px 4px 0 #9e948b,5px 5px 0 #898076,6px 6px 0 #746a61,7px 7px 0 #5f564d,8px 8px 0 #4a423a,14px 18px 34px rgba(0,0,0,.65),0 0 90px var(--pcg)}
 .tvs.bump{animation:tvb .7s cubic-bezier(.2,1.5,.4,1)}
 @keyframes tvb{30%{transform:scale(1.06)}}
 .tvinfo{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;min-height:44px}
@@ -231,8 +235,9 @@ main .pl b{font:900 clamp(26px,4.6vw,46px)/1 Unbounded,sans-serif;letter-spacing
 .tvp.on b{color:#fff}
 #tvcall{z-index:3}
 @media (orientation:portrait){
- #tv{height:auto;min-height:calc(100dvh - 66px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;grid-template-areas:"c" "r" "l" "b";gap:12px}
- .tvs{font-size:min(36vw,34vh)}
+ #tv{height:auto;min-height:calc(100dvh - 66px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;grid-template-areas:"c" "bd" "r" "b";gap:12px}
+ #tv .bw{width:min(100%,46vh)}
+ .tvs{font-size:min(30vw,24vh)}
  .tvr2{grid-template-columns:auto minmax(0,1fr);align-items:center}
  .tvst{text-align:left}
  .tvd{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -390,6 +395,7 @@ main .pl b{font:900 clamp(26px,4.6vw,46px)/1 Unbounded,sans-serif;letter-spacing
 </main>
 <section id="tv" aria-label="Écran de jeu">
   <svg class="tvwave" viewBox="0 0 2000 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C250 40 500 40 750 120S1250 200 1500 120S2000 40 2000 120V300H0Z" fill="var(--pc)" opacity=".5"/><path d="M0 190C250 120 500 260 1000 190S1500 120 2000 190V300H0Z" fill="var(--pc)" opacity=".35"/></svg>
+  <div class="tvbd" id="tvbd"></div>
   <div class="tvl"><div class="tvr"><span>Manche</span><b id="tvround">1</b></div><ol id="tvhist"></ol></div>
   <div class="tvc"><div class="tvn" id="tvname"></div><div class="tvs" id="tvscore">0</div><div class="tvinfo" id="tvinfo"></div><div id="tvcall" class="callx"><b></b><small></small></div></div>
   <div class="tvr2"><div class="tvst"><small id="tvavgl">Moyenne par volée</small><b id="tvavg">0,0</b><small id="tvsub"></small></div><div class="tvd" id="tvdarts"></div><div class="tvbtn" id="tvbtn"><button data-a="miss">Raté</button><button data-a="undo">Annuler</button><button data-a="next" class="main">Joueur suivant</button></div></div>
@@ -1096,7 +1102,7 @@ function stick(){const W=bw.clientWidth;sx.clearRect(0,0,W,W);sx.globalComposite
   sx.globalAlpha=1;sx.globalCompositeOperation='source-over';sraf=SP.length?requestAnimationFrame(stick):0;if(!sraf)sx.clearRect(0,0,W,W)}
 const DART=c=>`<svg viewBox="0 0 28 100" width="28" height="100"><path d="M14 0l1.4 18h-2.8z" fill="#e7ebf2"/><rect x="10" y="18" width="8" height="30" rx="3" fill="#3a3f4b"/><path d="M10 24h8M10 29h8M10 34h8M10 39h8" stroke="#6b7282" stroke-width="1.4"/><rect x="12.5" y="48" width="3" height="16" fill="#c9ced8"/><path d="M14 60L2 96l12-8 12 8z" fill="${c}"/><path d="M14 60v28" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/></svg>`;
 function flight(h,col,done){
-  if(RM||P.big){done();return}
+  if(RM){done();return}
   const W=bw.clientWidth,tx=toPx(h.x),ty=toPx(h.y),f=document.createElement('div');
   f.className='fly';f.innerHTML=DART(col);f.style.left=tx+'px';f.style.top=ty+'px';$('#flyl').appendChild(f);
   const dx=W/2-tx+rnd(-40,40),dy=W*1.2-ty,r=rnd(-10,10);
@@ -1256,8 +1262,7 @@ function stream(h,col,cb){
   const n=h.v&&h.ring!=='out'?Math.min(4+Math.round(h.v/6),15):0,hs=P.big?$('#tvscore'):$('#hscore');
   if(!n||RM){cb();return}
   let sx,sy;const t=hs.getBoundingClientRect();
-  if(P.big){const ds=document.querySelectorAll('.tvdart'),o=ds[Math.min(h.k||0,2)];if(!o){cb();return}const q=o.getBoundingClientRect();sx=q.left+q.width/2;sy=q.top+q.height/2}
-  else{const r=bw.getBoundingClientRect();sx=r.left+toPx(h.x);sy=r.top+toPx(h.y)}
+  {const r=bw.getBoundingClientRect();sx=r.left+toPx(h.x);sy=r.top+toPx(h.y)}
   if(t.bottom<0||t.top>innerHeight){cb();return}
   const tx=P.big?t.left+t.width/2:t.left+Math.min(t.width,160)/2,ty=t.top+t.height/2;
   tone(500,.55,'sine',.05,0,1500);
@@ -1610,12 +1615,12 @@ $('#hmode').onclick=openSetup;
 
 /* bouton « Nouvelle partie » dans le bandeau */
 const bg=document.createElement('button');bg.className='ib';bg.id='bigb';bg.setAttribute('aria-label','Grand écran');
-const bigUI=()=>{const on=!!P.big;document.documentElement.toggleAttribute('data-big',on);bg.setAttribute('aria-pressed',on);bg.innerHTML=on?'<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>':'<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'};
+const bigUI=()=>{const on=!!P.big;document.documentElement.toggleAttribute('data-big',on);{const b=$('#bw'),st=$('.stage');if(on){if(b.parentNode!==$('#tvbd'))$('#tvbd').appendChild(b)}else if(b.parentNode!==st)st.insertBefore(b,st.firstChild)}bg.setAttribute('aria-pressed',on);bg.innerHTML=on?'<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>':'<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'};
 bg.onclick=()=>{P.big=!P.big;saveP();bigUI();
   try{const d=document.documentElement;if(P.big&&d.requestFullscreen&&!document.fullscreenElement)d.requestFullscreen().catch(()=>{});else if(!P.big&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
   toast(P.big?'Grand écran activé : scores lisibles de loin':'Affichage normal');scrollTo({top:0,behavior:'smooth'});if(S)render()};
-$('#menu').before(bg);bigUI();
+$('.tvr2').appendChild($('.tvl'));$('#menu').before(bg);bigUI();
 const ng=document.createElement('button');ng.className='ib';ng.setAttribute('aria-label','Nouvelle partie');ng.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';ng.onclick=openSetup;$('#menu').before(ng);
 
 function applyTheme(id,anim){
