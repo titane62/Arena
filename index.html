@@ -1178,7 +1178,7 @@ function hitBig(h,col,rel){
   $('#hbp').textContent=bull||h.m>1?`${h.v} points`:'';
   e.className='';void e.offsetWidth;e.className='on '+k+(rel===false?' dim':'');clearTimeout(hbT);hbT=setTimeout(()=>{e.className=''},1600);
 }
-let wrT=0;function warnRemove(){const c=$('#chg');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');tone(220,.18,'square',.08);tone(180,.25,'square',.08,.18);toast('Retirez d\'abord les fléchettes, puis appuyez sur le bouton de la cible');vib([60,40,60])}
+let wrT=0;function warnRemove(){tone(220,.12,'sine',.05)}
 const VOX=['Classique','Laser','Marimba','Cloche','Pièce','Basse','8-bit','Cristal'];
 function osc(type,f,t0,dec,g,f2,lp){const a=AC();if(!a||!P.sound)return;const t=a.currentTime+t0,o=a.createOscillator(),v=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+Math.min(dec,.2));v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.008);v.gain.exponentialRampToValueAtTime(.0008,t+dec);let n=o;if(lp){const fl=a.createBiquadFilter();fl.type='lowpass';fl.frequency.value=lp;o.connect(fl);n=fl}n.connect(v);v.connect(a.destination);o.start(t);o.stop(t+dec+.05)}
 function note(vx,f,t0){switch(vx){
@@ -1433,7 +1433,7 @@ function render(){
    $('#hbar').style.width=Math.max(0,Math.min(1,pr))*100+'%'}
   let info='',co=null;
   if(S.phase==='over')info=`<span class="pulse">Partie terminée</span>`;
-  else if(S.phase==='wait')info=`<span class="pulse">${S.bust?'Dépassé ! ':''}Retirez vos fléchettes</span>`;
+  else if(S.phase==='wait')info=`<span>${S.bust?'Dépassé · ':''}Volée terminée</span>`;
   else if(isX01()&&(co=checkout(p.score,3-S.turn.length)))info=`<span>Pour finir</span>${co.map(c=>`<b class="tag ${c[0]==='T'?'t':c[0]==='D'||c==='50'?'d':''}">${LBL(c)}</b>`).join('<span>puis</span>')}`;
   else if(cr){const open=TG.filter(t=>(p.marks[t]||0)<3);info=open.length?`<span>À fermer</span>${open.slice(0,4).map(t=>`<b class="tag">${t===25?'Centre':t}</b>`).join('')}${open.length>4?`<span>+${open.length-4}</span>`:''}`:`<span>Tout est fermé, marquez des points !</span>`}
   else if(S.game==='clock')info=`<span>Visez</span><b class="tag t">${CLK[p.tgt]===25?'le centre':CLK[p.tgt]}</b><span>· fléchette ${S.turn.length+1}/3</span>`;
@@ -1473,7 +1473,7 @@ function render(){
   justHit=false;
   $('#tot').textContent=S.bust?'0':cr?turnMarks():turnTot();
   $('#nx').classList.toggle('ready',S.phase==='wait');
-  {const c=$('#chg'),w=S.phase==='wait';c.classList.toggle('show',w);if(w){const ni=(S.cur+1)%S.players.length,nq=S.players[ni],av=$('#chgav');av.style.setProperty('--c',pcol(ni));if(av.dataset.v!==nq.av+ni){av.dataset.v=nq.av+ni;av.innerHTML=avHTML(nq.av)}$('#chgs').textContent=S.players.length>1?`Puis touchez ici : au tour de ${nq.name}`:'Puis touchez ici pour la volée suivante'}}
+  {const c=$('#chg'),w=false;c.classList.toggle('show',w);if(w){const ni=(S.cur+1)%S.players.length,nq=S.players[ni],av=$('#chgav');av.style.setProperty('--c',pcol(ni));if(av.dataset.v!==nq.av+ni){av.dataset.v=nq.av+ni;av.innerHTML=avHTML(nq.av)}$('#chgs').textContent=S.players.length>1?`Puis touchez ici : au tour de ${nq.name}`:'Puis touchez ici pour la volée suivante'}}
 }
 const DICON='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 33L21 19" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M19 15l6 6-4 3-5-5z" fill="#cfd5df"/><path d="M24 12l4-6 6 6-6 4zM24 12l-1 6 4 4 6-1z" fill="#fff" opacity=".9"/></svg>';
 const sl=h=>h.ring==='out'?'<em>Raté</em><small>0 point</small>':`<em>${h.n===25?KIND(h):h.m===1?h.n:KIND(h)+' '+h.n}</em><small>${h.v} point${h.v>1?'s':''}</small>`;
