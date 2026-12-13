@@ -731,6 +731,25 @@ main .pl b{font:900 clamp(26px,4.6vw,46px)/1 Unbounded,sans-serif;letter-spacing
 <div id="vig"></div>
 <canvas id="fw"></canvas>
 <style>
+.dock,.tvbtn{display:none!important}
+body{padding-bottom:calc(20px + env(safe-area-inset-bottom))!important}
+header .ib.nxt{background:linear-gradient(135deg,var(--b1),var(--b2));border:0;color:#fff;width:auto;padding:0 16px;border-radius:22px;gap:6px;display:flex;font-weight:800;font-size:14px}
+header .ib.nxt.ready{animation:ready 1.4s ease-in-out infinite}
+@media(max-width:700px){header .ib.nxt span{display:none}header .ib.nxt{width:44px;padding:0;justify-content:center}}
+main .pl{container-type:inline-size;column-gap:8px!important;padding:10px 12px!important}
+main .pl i{display:none}
+main .pl span{font-size:14px!important;line-height:1.2}
+main .pl .em{width:1.9em;height:1.9em;margin-right:0}
+main .pl>span{display:flex;align-items:center;gap:8px;min-width:0}
+.tvb{display:grid!important;grid-template-columns:repeat(var(--tc,4),minmax(0,1fr));overflow:visible!important}
+.tvp{flex:none!important;min-width:0}
+.tvb.many{gap:8px;padding-top:8px}
+.tvb.many .tvp{padding:6px 12px;border-radius:18px}
+.tvb.many .tvp b{font-size:clamp(22px,2.9vw,40px)}
+.tvb.many .tva{font-size:clamp(16px,1.9vw,24px)}
+.tvb.many .tvpn{font-size:clamp(12px,1.3vw,16px)}
+@media(orientation:portrait){.tvb{grid-template-columns:repeat(min(var(--tc,2),4),minmax(0,1fr))}.tvb.many{grid-template-columns:repeat(4,minmax(0,1fr))}}
+main .pl b{font-size:min(30cqw,72px)!important}
 #amb{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 main,#tv{position:relative;z-index:1}
 #sweep{position:fixed;inset:0;z-index:37;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.09) 48%,rgba(255,255,255,.16) 50%,rgba(255,255,255,.09) 52%,transparent 60%);background-size:300% 100%;animation:sweepx 7s ease-in-out infinite}
@@ -1518,7 +1537,7 @@ function render(){
   renderTV();
   justHit=false;
   $('#tot').textContent=S.bust?'0':cr?turnMarks():turnTot();
-  $('#nx').classList.toggle('ready',S.phase==='wait');
+  $('#nx').classList.toggle('ready',S.phase==='wait');{const h=document.getElementById('hnx');if(h)h.classList.toggle('ready',S.phase==='wait')}
   {const c=$('#chg'),w=false;c.classList.toggle('show',w);if(w){const ni=(S.cur+1)%S.players.length,nq=S.players[ni],av=$('#chgav');av.style.setProperty('--c',pcol(ni));if(av.dataset.v!==nq.av+ni){av.dataset.v=nq.av+ni;av.innerHTML=avHTML(nq.av)}$('#chgs').textContent=S.players.length>1?`Puis touchez ici : au tour de ${nq.name}`:'Puis touchez ici pour la volée suivante'}}
 }
 const DICON='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 33L21 19" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M19 15l6 6-4 3-5-5z" fill="#cfd5df"/><path d="M24 12l4-6 6 6-6 4zM24 12l-1 6 4 4 6-1z" fill="#fff" opacity=".9"/></svg>';
@@ -1539,6 +1558,7 @@ function renderTV(){
   $('#tvavg').textContent=cr?fr(p.darts?p.mk/p.darts*3:0,2):S.game==='clock'?p.tgt+'/21':fr(p.darts?p.scored/p.darts*3:0,1);
   $('#tvsub').textContent=x&&p.best?'Meilleure volée '+p.best:cr?p.pts+' points':'';
   $('#tvdarts').innerHTML=[0,1,2].map(k=>{const h=S.turn[k];return`<div class="tvdart${h?' k'+h.m:''}${h&&justHit&&k===S.turn.length-1?' pop':''}">${h?sl(h):DICON}</div>`}).join('');
+  {const n=S.players.length,tp=$('#tvplayers');tp.style.setProperty('--tc',n<=4?n:Math.ceil(n/2));tp.classList.toggle('many',n>4)}
   $('#tvplayers').innerHTML=S.players.map((q,i)=>`<div class="tvp${i===S.cur&&S.phase!=='over'?' on':''}" style="--c:${pcol(i)}"><span class="tva">${avHTML(q.av)}</span><span class="tvpn">${esc(q.name)}</span><b>${(hold&&i===S.cur&&prevShown!=null)?prevShown:(cr?q.pts:q.score)}</b></div>`).join('');
   $('#tvbtn .main').classList.toggle('ready',S.phase==='wait');
   $('#tvbtn .main').textContent=S.phase==='over'?'Nouvelle partie':'Joueur suivant';
@@ -1661,6 +1681,11 @@ $('#nx').onclick=()=>{if(S.phase==='over')openSetup();else next()};
 $('#hmode').onclick=openSetup;
 
 /* bouton « Nouvelle partie » dans le bandeau */
+{const mkb=(id,lab,svg,fn,cls='')=>{const b=document.createElement('button');b.className='ib '+cls;b.id=id;b.setAttribute('aria-label',lab);b.innerHTML=svg;b.onclick=fn;return b};
+ const bt=$('#bt');
+ bt.before(mkb('hundo','Annuler la dernière fléchette','<svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>',()=>undo()));
+ bt.before(mkb('hmiss','Fléchette ratée','<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 8l8 8M16 8l-8 8"/></svg>',()=>hit(mk(0,0,'out'))));
+ bt.before(mkb('hnx','Joueur suivant','<svg viewBox="0 0 24 24"><path d="M5 5l8 7-8 7z"/><path d="M17 5v14"/></svg><span>Suivant</span>',()=>{if(S.phase==='over')openSetup();else next()},'nxt'));}
 const bg=document.createElement('button');bg.className='ib';bg.id='bigb';bg.setAttribute('aria-label','Grand écran');
 const bigUI=()=>{const on=!!P.big;document.documentElement.toggleAttribute('data-big',on);{const b=$('#bw'),st=$('.stage');if(on){if(b.parentNode!==$('#tvbd'))$('#tvbd').appendChild(b)}else if(b.parentNode!==st)st.insertBefore(b,st.firstChild)}bg.setAttribute('aria-pressed',on);bg.innerHTML=on?'<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>':'<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'};
 bg.onclick=()=>{P.big=!P.big;saveP();bigUI();
