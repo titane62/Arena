@@ -1879,11 +1879,14 @@ let booted=false,wantTour=false;
 const mi=n=>440*Math.pow(2,(n-69)/12);
 /* --- Voix du commentateur --- */
 let VV=null;
-function pickV(){try{const vs=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));VV=vs.find(v=>/fr[-_]FR/i.test(v.lang)&&/(Thomas|Daniel|Nicolas|Google)/i.test(v.name))||vs.find(v=>/fr[-_]FR/i.test(v.lang))||vs[0]||null}catch(e){}}
+const vScore=v=>{const n=(v.name+' '+v.voiceURI).toLowerCase();return(/premium/.test(n)?40:0)+(/enhanced|améliorée|amelioree|neural|natural/.test(n)?30:0)+(/fr[-_]fr/i.test(v.lang)?10:0)+(/compact|eloquence|grandma|grandpa|rocko|shelley|flo|eddy|reed|sandy/.test(n)?-25:0)+(v.localService?2:0)};
+const frVoices=()=>{try{return speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang)).sort((a,b)=>vScore(b)-vScore(a))}catch(e){return[]}};
+function pickV(){const vs=frVoices();VV=(P.vname&&vs.find(v=>v.voiceURI===P.vname))||vs[0]||null;vSel()}
+function vSel(){const el=document.getElementById('pvsel');if(!el)return;const vs=frVoices();el.innerHTML=vs.length?vs.map(v=>`<option value="${esc(v.voiceURI)}"${VV&&v.voiceURI===VV.voiceURI?' selected':''}>${esc(v.name)}${/premium/i.test(v.name+v.voiceURI)?' ★★':/enhanced|améliorée/i.test(v.name+v.voiceURI)?' ★':''}</option>`).join(''):'<option>Voix par défaut</option>'}
 try{if('speechSynthesis' in window){pickV();speechSynthesis.onvoiceschanged=pickV}}catch(e){}
 let vOK=false,vT=0;
 const hasV=()=>{try{return 'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined'}catch(e){return false}};
-function mkU(t,o={}){const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';if(VV)u.voice=VV;u.rate=o.rate||1.05;u.pitch=o.pitch||1;u.volume=o.vol!=null?o.vol:1;return u}
+function mkU(t,o={}){const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';if(VV)u.voice=VV;u.rate=o.rate||1;u.pitch=o.pitch||1;u.volume=o.vol!=null?o.vol:1;return u}
 function vUnlock(){if(vOK||!hasV())return;try{if(!VV)pickV();speechSynthesis.resume();speechSynthesis.speak(mkU(' ',{vol:.01}));vOK=true}catch(e){}}
 function say(t,o={}){if(!booted||!P.sound||P.voice===false||!hasV())return;try{if(!VV)pickV();const go=()=>{try{speechSynthesis.resume();speechSynthesis.speak(mkU(t,o))}catch(e){}};
  if(!o.q&&(speechSynthesis.speaking||speechSynthesis.pending)){speechSynthesis.cancel();clearTimeout(vT);vT=setTimeout(go,90)}else go()}catch(e){}}
@@ -2107,9 +2110,9 @@ function tourWin(){if(!S.tour||!T)return;const t=S.tour,m=T.R[t.r]&&T.R[t.r][t.k
  rk.onclick=()=>{closeSheet($('#sh-menu'));setTimeout(()=>{rankUI();openSheet('rank')},320)};
  const tb2=document.createElement('button');tb2.className='sec';tb2.id='ptourb';tb2.style.margin='0 0 10px';tb2.textContent='🏟️ Tableau du tournoi';rk.after(tb2);
  tb2.onclick=()=>{closeSheet($('#sh-menu'));setTimeout(()=>showTour(null),320)};
- const _mo=$('#menu').onclick;$('#menu').onclick=()=>{_mo();$('#ptourb').hidden=!T;$('#pvoice').checked=P.voice!==false;$('#pwalk').checked=P.walkon!==false};
+ const _mo=$('#menu').onclick;$('#menu').onclick=()=>{_mo();$('#ptourb').hidden=!T;$('#pvoice').checked=P.voice!==false;pickV();$('#pwalk').checked=P.walkon!==false};
  $('#psnd').closest('label').insertAdjacentHTML('afterend','<label class="tg"><span>Commentateur vocal<small>Annonce chaque fléchette, les volées et le joueur suivant à voix haute</small></span><input type="checkbox" id="pvoice"></label><label class="tg"><span>Musiques d\'entrée<small>Chaque joueur entre en scène avec sa musique, comme les pros</small></span><input type="checkbox" id="pwalk"></label>');
- $('#pwalk').closest('label').insertAdjacentHTML('afterend','<button class="sec" id="pvtest" style="margin:8px 0 4px">🔊 Tester la voix du commentateur</button>');$('#pvtest').onclick=()=>{booted=true;if(!hasV()){toast('La voix n\'est pas disponible dans ce navigateur');return}if(!P.sound){toast('Activez d\'abord les effets sonores');return}try{if(!VV)pickV();speechSynthesis.cancel();speechSynthesis.resume();speechSynthesis.speak(mkU('Triple vingt ! Cent quatre-vingts !'));vOK=true;const n=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang)).length;toast(n?'Voix française trouvée':'Aucune voix française listée, essai avec la voix par défaut')}catch(e){toast('Erreur de voix : '+e.message)}};
+ $('#pwalk').closest('label').insertAdjacentHTML('afterend','<label class="tg"><span>Voix du commentateur<small>Les voix ★ sont les plus naturelles</small></span><select id="pvsel" style="max-width:52%;height:40px;border-radius:12px;background:rgba(255,255,255,.08);color:inherit;border:1px solid var(--line);padding:0 8px;font:700 14px Manrope,sans-serif"></select></label><button class="sec" id="pvtest" style="margin:8px 0 4px">🔊 Tester la voix du commentateur</button>');vSel();$('#pvsel').onchange=e=>{P.vname=e.target.value;saveP();pickV();booted=true;try{speechSynthesis.cancel();speechSynthesis.speak(mkU('Bonsoir, je suis votre commentateur. Triple vingt !'))}catch(_){}};$('#pvtest').onclick=()=>{booted=true;if(!hasV()){toast('La voix n\'est pas disponible dans ce navigateur');return}if(!P.sound){toast('Activez d\'abord les effets sonores');return}try{if(!VV)pickV();speechSynthesis.cancel();speechSynthesis.resume();speechSynthesis.speak(mkU('Triple vingt ! Cent quatre-vingts !'));vOK=true;const n=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang)).length;toast(n?'Voix française trouvée':'Aucune voix française listée, essai avec la voix par défaut')}catch(e){toast('Erreur de voix : '+e.message)}};
 $('#pvoice').onchange=e=>{P.voice=e.target.checked;saveP();if(P.voice){booted=true;say('Commentateur activé')}else try{speechSynthesis.cancel()}catch(_){}};
  $('#pwalk').onchange=e=>{P.walkon=e.target.checked;saveP();if(P.walkon)playWalk(0)};
  // Réglage de partie : tournoi + musiques
