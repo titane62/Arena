@@ -567,7 +567,7 @@ main .pl b{font:900 clamp(26px,4.6vw,46px)/1 Unbounded,sans-serif;letter-spacing
   </div>
   <h3>Nombre de joueurs</h3>
   <div class="cnt" id="nsel"><button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button><button data-n="5">5</button><button data-n="6">6</button><button data-n="7">7</button><button data-n="8">8</button></div>
-  <div class="names" id="names"></div>
+  <div class="names" id="names"></div><div id="recent"></div>
   <h3>Règles</h3>
   <label class="tg" id="dorow"><span>Sortie double<small>Il faut finir sur un double ou le plein centre</small></span><input type="checkbox" id="dout"></label>
   <label class="tg"><span>Centre à 50 partout<small>Le centre simple vaut 50 au lieu de 25</small></span><input type="checkbox" id="fat"></label>
@@ -1329,7 +1329,7 @@ const DART=c=>{const i='dg'+(++dgid);return`<svg viewBox="0 0 40 150" preserveAs
 let DLIST=[];const DOV=$('#dov');
 function proj(h){const c=document.createElementNS(NS,'circle');c.setAttribute('cx',h.x);c.setAttribute('cy',h.y);c.setAttribute('r','.5');DG.appendChild(c);const r=c.getBoundingClientRect(),b=bw.getBoundingClientRect();c.remove();return[r.left+r.width/2-b.left,r.top+r.height/2-b.top]}
 const dSize=()=>{const H=bw.clientWidth*.26;return[H*40/150,H]};
-function placeD(el,h){const[x,y]=proj(h),[w,H]=dSize(),lean=(h.x/250)*9+(h.lean||0),sc=1+(h.y/250)*.08;el.style.cssText=`left:${x-w/2}px;top:${y-H}px;width:${w}px;height:${H}px;transform:rotate(${lean}deg) scale(${sc})`}
+function placeD(el,h){const[x,y]=proj(h),[w,H]=dSize(),lean=13+(h.x/250)*7+(h.lean||0),sc=1+(h.y/250)*.08;el.style.cssText=`left:${x-w/2}px;top:${y-H}px;width:${w}px;height:${H}px;transform:rotate(${lean}deg) scale(${sc})`}
 function flight(h,col,done){
   if(RM||h.ring==='out'){done();return}
   const W=bw.clientWidth,[tx,ty]=proj(h),[w,H]=dSize(),f=document.createElement('div');
@@ -1343,7 +1343,7 @@ function drawStuck(h,col,anim){
   const g=document.createElementNS(NS,'g'),{x,y}=h;
   if(h.ring==='out'){g.innerHTML=`<path d="M${x-8} ${y-8}L${x+8} ${y+8}M${x+8} ${y-8}L${x-8} ${y+8}" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`;DG.appendChild(g);return}
   g.innerHTML=`<ellipse cx="${x+4}" cy="${y+15}" rx="5" ry="15" fill="#000" opacity=".38" filter="url(#glow)"/><circle cx="${x}" cy="${y}" r="2.2" fill="#000" opacity=".7"/>`;DG.appendChild(g);
-  if(h.lean==null)h.lean=rnd(-4,4);
+  if(h.lean==null)h.lean=rnd(-3,3);
   const el=document.createElement('div');el.className='sd'+(anim?' dwob':'');el.innerHTML='<div>'+DART(col)+'</div>';DOV.appendChild(el);placeD(el,h);DLIST.push([el,h]);
 }
 const clearDarts=()=>{DG.innerHTML='';DOV.innerHTML='';DLIST=[]};
@@ -2006,6 +2006,24 @@ function nextTr(){const it=trQ.shift();if(!it){trBusy=false;return}trBusy=true;c
  say('Trophée pour '+q.name+' : '+t[2],{q:true});
  setTimeout(()=>{el.classList.remove('on');setTimeout(nextTr,600)},3600)}
 /* --- Accroches dans le jeu --- */
+
+/* --- Humeur des joueurs selon le classement --- */
+let lastLead=null;
+function moodUI(){
+ if(!S)return;const n=S.players.length,cr=S.game==='cricket',low=isX01();
+ const v=S.players.map(q=>cr?q.pts:q.score),best=low?Math.min(...v):Math.max(...v),worst=low?Math.max(...v):Math.min(...v);
+ const mood=i=>n<2||best===worst?'':v[i]===best?'lead':v[i]===worst?'last':'';
+ const stick=m=>m==='lead'?'<u class="mood mcr">👑</u><u class="mood mem">😎</u>':m==='last'?'<u class="mood mem">😰</u><u class="mood mdrop">💧</u>':'';
+ const put=(em,m)=>{if(!em)return;let w=em.parentElement;if(!w.classList.contains('mw')){w=document.createElement('span');w.className='mw';em.before(w);w.appendChild(em)}w.className='mw '+m;w.querySelectorAll('.mood').forEach(x=>x.remove());w.insertAdjacentHTML('beforeend',stick(m))};
+ document.querySelectorAll('#strip .pl').forEach((el,i)=>put(el.querySelector('.em'),mood(i)));
+ document.querySelectorAll('#tvplayers .tvp').forEach((el,i)=>put(el.querySelector('.tva'),mood(i)));
+ const ha=$('#hav'),m=mood(S.cur);ha.classList.remove('lead','last');ha.querySelectorAll('.mood').forEach(x=>x.remove());
+ if(m){ha.classList.add(m);ha.insertAdjacentHTML('beforeend',stick(m)+`<u class="mood mtag">${m==='lead'?'En tête':'À la traîne'}</u>`)}
+ const L=n>1&&best!==worst&&v.filter(x=>x===best).length===1?v.indexOf(best):null;
+ if(L!=null&&L!==lastLead&&lastLead!==null&&S.phase!=='over'){const q=S.players[L];setTimeout(()=>{say(q.name+' prend la tête !',{q:true});callout(q.name,'prend la tête !','c')},1300)}
+ lastLead=L;
+}
+const _rd=render;render=function(){_rd();try{moodUI()}catch(e){}};
 const _hit=hit;
 hit=function(h){
  if(!$('#pint').hidden)introEnd();
@@ -2059,7 +2077,7 @@ newGame=function(c){
  _ng(c);S.gid=Date.now()+Math.random();S.intro=[];
  S.players.forEach((q,i)=>{q.walk=(c.walks&&c.walks[i]!=null)?c.walks[i]:walkOf(q.name,i)});
  if(c.tour){S.tour=c.tour}
- introEnd();if(booted){if(P.intro!==false&&!c.tour)setTimeout(introSeq,500);else setTimeout(()=>stepUp(0),c.tour?1400:900)}
+ lastLead=null;introEnd();if(booted){if(P.intro!==false&&!c.tour)setTimeout(introSeq,500);else setTimeout(()=>stepUp(0),c.tour?1400:900)}
 };
 const _nx=next;let swapping=false;
 function swapSnd(out){if(!P.sound)return;if(out){osc('sawtooth',900,0,.38,.07,110,2200);noise(.35,2500,.12,0,300)}else{osc('sine',70,0,.45,.6,38);noise(.5,6000,.12,.02);[1047,1319,1568,2093].forEach((f,i)=>tone(f,.4,'triangle',.05,.05+i*.05))}}
@@ -2089,6 +2107,21 @@ showWin=function(){
   if(s.g>=20)award(q,'game20')});
  saveST();
 };
+
+/* --- Modifier un joueur pendant la partie --- */
+let peI=-1,peAv=null;
+function peOpen(i){if(!S||!S.players[i])return;peI=i;const q=S.players[i];peAv=q.av;
+ $('#pename').value=/^Joueur \d+$/.test(q.name)?'':q.name;$('#pename').placeholder=q.name;peDraw();openSheet('pe');setTimeout(()=>{try{$('#pename').focus()}catch(_){}},350)}
+function peDraw(){const q=S.players[peI];$('#peav').innerHTML=avHTML(peAv);$('#peav').style.setProperty('--c',pcol(peI));
+ const used=new Set(S.players.map((x,j)=>j===peI?'':wKey(x.name)));
+ const rec=(P.recent||[]).filter(n=>!used.has(wKey(n))).slice(0,12);
+ $('#perec').innerHTML=rec.length?`<p class="rch">Joueurs enregistrés</p><div class="rcl">${rec.map(n=>`<button data-pr="${esc(n)}"><span class="em">${avHTML(P.avBy[wKey(n)]||'🎯')}</span>${esc(n)}</button>`).join('')}</div>`:'';
+ const ph=(P.photos||[]);$('#pephs').innerHTML=ph.length?`<p class="rch">Photos enregistrées</p><div class="peg">${ph.map(u=>`<button data-pp="${u}"><img class="pho" src="${u}" alt=""></button>`).join('')}</div>`:''}
+function peSave(){const q=S.players[peI];if(!q)return;const n=$('#pename').value.trim()||q.name;
+ q.name=n;q.av=peAv;
+ if(P.names)P.names[peI]=n;if(P.avs)P.avs[peI]=peAv;if(cfg&&cfg.names){cfg.names[peI]=n;if(cfg.avs)cfg.avs[peI]=peAv}
+ if(!/^Joueur \d+$/.test(n)){P.avBy=P.avBy||{};P.avBy[wKey(n)]=peAv;P.recent=[n].concat((P.recent||[]).filter(x=>wKey(x)!==wKey(n))).slice(0,24)}
+ saveP();$('#hav').dataset.v='';render();closeSheet($('#sh-pe'));toast(n+' est prêt !');say('Bienvenue '+n+' !',{q:true})}
 /* --- Classement --- */
 let rkTab='rank';
 function rankUI(){
@@ -2132,6 +2165,46 @@ function tourWin(){if(!S.tour||!T)return;const t=S.tour,m=T.R[t.r]&&T.R[t.r][t.k
 /* --- Interface --- */
 {
  const css=document.createElement('style');css.textContent=`
+.pet{display:flex;align-items:center;gap:14px;margin:6px 0 10px}
+#peav{width:96px;height:96px;flex:none;border-radius:26px;overflow:hidden;display:grid;place-items:center;font-size:56px;background:var(--c);box-shadow:0 0 0 3px var(--c),0 10px 30px rgba(0,0,0,.5)}
+#peav svg,#peav img{width:100%;height:100%}#peav .pho{border-radius:0}
+#pename{flex:1;min-width:0;height:58px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:inherit;font:800 22px Manrope,sans-serif;padding:0 16px}
+.peg{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px;margin-bottom:10px}
+.peg button{aspect-ratio:1;border-radius:50%;overflow:hidden;padding:0;border:2px solid var(--line)}
+#hav{cursor:pointer}.pl,.tvp{cursor:pointer}
+
+#recent{margin:8px 0 4px}.rch{color:var(--mut);font-size:13px;font-weight:700;margin:6px 2px 8px}
+.rcl{display:flex;flex-wrap:wrap;gap:8px}
+.rcl button{display:flex;align-items:center;gap:8px;height:46px;padding:0 10px 0 5px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid var(--line);font-weight:800;font-size:15px;animation:tagin .4s both}
+.rcl .em{width:36px;height:36px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:20px;background:rgba(0,0,0,.3)}
+.rcl .em svg,.rcl .em img{width:100%;height:100%}
+.rcl u{text-decoration:none;opacity:.45;font-size:18px;padding:0 2px 0 4px}
+
+.mw,main .pl span.mw{position:relative;display:inline-flex;flex:none!important;overflow:visible!important;font-size:inherit}
+.pl .mw{font-size:1em}.mw>.em,.mw>.tva{flex:none!important}.pl .mw>.em{width:1.9em;height:1.9em}main .pl .mw>.em{width:30px!important;height:30px!important}
+.tvp .mw{grid-row:1/3;font-size:clamp(22px,2.6vw,34px)}
+.tvp .mw>.tva{font-size:1em}
+.pl .mood,.tvp .mood{font-size:1.1em}.pl .mcr{top:-.42em}
+.mood{position:absolute;font-style:normal;text-decoration:none;pointer-events:none;line-height:1;z-index:2}
+.mcr{top:-.62em;left:50%;font-size:.95em;transform:translateX(-50%) rotate(-12deg);filter:drop-shadow(0 2px 4px rgba(0,0,0,.6));animation:mcr 2.4s ease-in-out infinite}
+@keyframes mcr{50%{transform:translateX(-50%) rotate(8deg) translateY(-2px)}}
+.mem{right:-.38em;bottom:-.3em;font-size:.8em;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6));animation:mem 1.8s ease-in-out infinite}
+@keyframes mem{50%{transform:scale(1.15) rotate(-8deg)}}
+.mdrop{left:-.25em;top:0;font-size:.55em;animation:mdrop 1.6s ease-in infinite}
+@keyframes mdrop{0%{transform:translateY(-4px);opacity:0}30%{opacity:1}100%{transform:translateY(14px);opacity:0}}
+.mw.lead>.em,.mw.lead>.tva{box-shadow:0 0 0 2px #ffc24a,0 0 16px rgba(255,194,74,.8)!important}
+.mw.last>.em,.mw.last>.tva{filter:saturate(.55) brightness(.85) hue-rotate(-10deg)}
+#hav{overflow:visible!important;position:relative}
+#hav .mood{font-size:clamp(20px,4.5vh,46px)}
+#hav .mcr{top:-.55em;font-size:clamp(28px,6.5vh,64px)}
+#hav .mem{right:-.3em;bottom:-.25em;font-size:clamp(26px,6vh,58px)}
+#hav .mdrop{font-size:clamp(16px,3.5vh,34px);left:.1em;top:.2em}
+#hav .mtag{left:50%;bottom:-.7em;transform:translateX(-50%);white-space:nowrap;font:900 clamp(10px,1.6vh,15px) Unbounded,sans-serif;padding:.35em .8em;border-radius:99px;background:#ffc24a;color:#2a1a00;box-shadow:0 4px 14px rgba(0,0,0,.5);letter-spacing:.03em}
+#hav.last .mtag{background:#5b6b8a;color:#fff}
+#hav.lead{animation:hlead 2.6s ease-in-out infinite}
+@keyframes hlead{50%{box-shadow:0 14px 40px var(--pcg),0 0 40px rgba(255,194,74,.8)}}
+#hav.last>*:not(.mood){filter:saturate(.55) brightness(.85)}
+
 #pint{position:fixed;inset:0;z-index:86;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--pc,#ff3348) 45%,transparent),transparent 60%),#04050a;transition:opacity .45s;cursor:pointer}
 #pint[hidden]{display:none}#pint.out{opacity:0}
 .pir{position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.08) 0 6deg,transparent 6deg 18deg);animation:spin 14s linear infinite;mask:radial-gradient(circle,#000 20%,transparent 65%);-webkit-mask:radial-gradient(circle,#000 20%,transparent 65%)}
@@ -2222,6 +2295,19 @@ function tourWin(){if(!S.tour||!T)return;const t=S.tour,m=T.R[t.r]&&T.R[t.r][t.k
 @media(orientation:portrait){.tcol{flex-basis:150px}}
 `;document.head.appendChild(css);
  const pi0=document.createElement('div');pi0.id='pint';pi0.hidden=true;pi0.onclick=()=>{introEnd();setTimeout(()=>stepUp(S.cur),300)};document.body.appendChild(pi0);
+
+ const pe=document.createElement('div');pe.className='sheet';pe.id='sh-pe';pe.hidden=true;
+ pe.innerHTML='<div class="sb" style="width:min(100%,560px)"><h2>Modifier le joueur</h2><div class="pet"><div id="peav"></div><input id="pename" maxlength="16" placeholder="Prénom" aria-label="Prénom du joueur"></div><div class="phu"><label class="go">📷 Prendre une photo<input type="file" accept="image/*" capture="user" id="pecam" hidden></label><label class="sec">🖼️ Choisir dans les photos<input type="file" accept="image/*" id="pegal" hidden></label></div><div id="perec"></div><div id="pephs"></div><button class="go" id="pesave">Valider</button><button class="sec" data-close>Annuler</button></div>';
+ document.body.appendChild(pe);
+ pe.addEventListener('click',e=>{if(e.target===pe||e.target.closest('[data-close]')){closeSheet(pe);return}
+  const r=e.target.closest('[data-pr]');if(r){$('#pename').value=r.dataset.pr;peAv=P.avBy[wKey(r.dataset.pr)]||peAv;peDraw();return}
+  const f=e.target.closest('[data-pp]');if(f){peAv='p:'+f.dataset.pp;peDraw()}});
+ const peFile=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const u=await phLoad(f);P.photos=[u].concat((P.photos||[]).filter(x=>x!==u)).slice(0,16);try{saveP()}catch(_){}EMO.Photo=P.photos.map(x=>'p:'+x);peAv='p:'+u;peDraw()}catch(_){toast('Impossible de lire la photo')}e.target.value=''};
+ $('#pecam').onchange=peFile;$('#pegal').onchange=peFile;$('#pesave').onclick=peSave;
+ $('#pename').addEventListener('keydown',e=>{if(e.key==='Enter')peSave()});
+ $('#hav').style.cursor='pointer';$('#hav').addEventListener('click',()=>S&&peOpen(S.cur));
+ $('#strip').addEventListener('click',e=>{const c=e.target.closest('.pl');if(!c)return;peOpen([...c.parentElement.children].indexOf(c))});
+ $('#tvplayers').addEventListener('click',e=>{const c=e.target.closest('.tvp');if(!c)return;peOpen([...c.parentElement.children].indexOf(c))});
  const tq=document.createElement('div');tq.id='trq';tq.setAttribute('role','status');document.body.appendChild(tq);
  const sh=document.createElement('div');sh.className='sheet';sh.id='sh-rank';sh.hidden=true;sh.innerHTML='<div class="sb" style="width:min(100%,820px)"><h2>Classement et trophées</h2><div id="rktabs"></div><div id="rkbody"></div><button class="sec" id="rkreset">Remettre le classement à zéro</button><button class="sec" data-close>Fermer</button></div>';document.body.appendChild(sh);
  sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('[data-close]'))closeSheet(sh)});
@@ -2244,11 +2330,18 @@ $('#pvoice').onchange=e=>{P.voice=e.target.checked;saveP();if(P.voice){booted=tr
  $('#pswap').onchange=e=>{P.swap=e.target.checked;saveP()};$('#pintro').onchange=e=>{P.intro=e.target.checked;saveP()};$('#pwalk').onchange=e=>{P.walkon=e.target.checked;saveP();if(P.walkon)playWalk(0)};
  // Réglage de partie : tournoi + musiques
  $('#start').insertAdjacentHTML('beforebegin','<label class="tg" id="tourrow"><span>Mode tournoi<small>Tableau à élimination directe en matchs un contre un, à partir de 3 joueurs</small></span><input type="checkbox" id="ptour"></label>');
- const _su=setupUI;setupUI=function(){cfg.walks=cfg.walks||[];cfg.names.forEach((n,i)=>{if(cfg.walks[i]==null)cfg.walks[i]=walkOf(n,i)});_su();
+ P.avBy=P.avBy||{};P.recent=P.recent||[];
+const isDef=n=>/^Joueur \d+$/.test(n);
+function recentUI(){const el=$('#recent');if(!el)return;const used=new Set(cfg.names.map((n,i)=>{const e=document.getElementById('nm'+i);return wKey(e?e.value:n)}));const L=P.recent.filter(n=>!used.has(wKey(n))).slice(0,16);
+ el.innerHTML=L.length?`<p class="rch">Joueurs enregistrés · touchez pour ajouter</p><div class="rcl">${L.map(n=>`<button data-rc="${esc(n)}"><span class="em">${avHTML(P.avBy[wKey(n)]||'🎯')}</span>${esc(n)}<u data-rx="${esc(n)}" aria-label="Oublier ${esc(n)}">×</u></button>`).join('')}</div>`:''}
+const _su=setupUI;setupUI=function(){cfg.walks=cfg.walks||[];cfg.names.forEach((n,i)=>{if(cfg.walks[i]==null)cfg.walks[i]=walkOf(n,i)});_su();
   document.querySelectorAll('#names .nm').forEach((d,i)=>{d.insertAdjacentHTML('beforeend',`<button class="wkb" data-wk="${i}" aria-label="Changer la musique d'entrée du joueur ${i+1}">🎵 Entrée : ${WALKS[cfg.walks[i]%WALKS.length].n}</button>`)});
-  $('#tourrow').style.opacity=cfg.names.length>=3?1:.45};
+  $('#tourrow').style.opacity=cfg.names.length>=3?1:.45;recentUI()};
+ $('#recent').addEventListener('click',e=>{const x=e.target.closest('[data-rx]');if(x){e.stopPropagation();P.recent=P.recent.filter(n=>n!==x.dataset.rx);delete P.avBy[wKey(x.dataset.rx)];saveP();recentUI();return}const b=e.target.closest('[data-rc]');if(!b)return;readNames();const n=b.dataset.rc;let i=cfg.names.findIndex(isDef);if(i<0){if(cfg.names.length>=8){toast('8 joueurs maximum');return}cfg.names.push(n);cfg.avs.push(P.avBy[wKey(n)]);cfg.snds=cfg.snds||[];cfg.snds.push(cfg.names.length-1);cfg.walks.push(walkOf(n,cfg.names.length-1));if(typeof nselUI==='function')nselUI()}else{cfg.names[i]=n;cfg.avs[i]=P.avBy[wKey(n)]||cfg.avs[i];cfg.walks[i]=walkOf(n,i)}setupUI();try{document.querySelectorAll('#nsel button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.n===cfg.names.length))}catch(_){}});
+ $('#names').addEventListener('input',()=>{clearTimeout(window.__rcT);window.__rcT=setTimeout(recentUI,250)});
+ $('#names').addEventListener('change',e=>{const t=e.target;if(!t.id||!/^nm\d+$/.test(t.id))return;const i=+t.id.slice(2),k=wKey(t.value);if(P.avBy[k]){readNames();cfg.avs[i]=P.avBy[k];cfg.walks[i]=walkOf(t.value,i);setupUI();toast('Photo de '+t.value.trim()+' retrouvée')}});
  $('#names').addEventListener('click',e=>{const b=e.target.closest('.wkb');if(!b)return;e.stopImmediatePropagation();e.preventDefault();readNames();const i=+b.dataset.wk;cfg.walks[i]=(cfg.walks[i]+1)%WALKS.length;setupUI();AC();try{speechSynthesis.cancel()}catch(_){}playWalk(cfg.walks[i])},true);
- const _st=$('#start').onclick;$('#start').onclick=()=>{booted=true;readNames();cfg.names.forEach((n,i)=>{if(cfg.walks&&cfg.walks[i]!=null)P.walkBy[wKey(n)]=cfg.walks[i]});wantTour=$('#ptour').checked&&cfg.names.length>=3;if($('#ptour').checked&&cfg.names.length<3)toast('Le tournoi demande au moins 3 joueurs');_st()};
+ const _st=$('#start').onclick;$('#start').onclick=()=>{booted=true;readNames();cfg.names.forEach((n,i)=>{if(cfg.walks&&cfg.walks[i]!=null)P.walkBy[wKey(n)]=cfg.walks[i];if(!isDef(n)){P.avBy[wKey(n)]=cfg.avs[i];P.recent=[n].concat(P.recent.filter(x=>wKey(x)!==wKey(n))).slice(0,24)}});saveP();wantTour=$('#ptour').checked&&cfg.names.length>=3;if($('#ptour').checked&&cfg.names.length<3)toast('Le tournoi demande au moins 3 joueurs');_st()};
  document.addEventListener('pointerdown',()=>{booted=true;vUnlock()},{capture:true});document.addEventListener('touchend',()=>{booted=true;vUnlock()},{capture:true});
 }
 
