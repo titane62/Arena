@@ -367,7 +367,7 @@ main .pl b{font:900 clamp(26px,4.6vw,46px)/1 Unbounded,sans-serif;letter-spacing
 .sd{position:absolute;transform-origin:50% 100%;filter:drop-shadow(-6px 10px 6px rgba(0,0,0,.45))}
 .sd>div{width:100%;height:100%;transform-origin:50% 100%}
 .sd.dwob>div{animation:dwob 1s cubic-bezier(.3,1.5,.5,1)}
-@keyframes dwob{0%{transform:rotate(14deg) scaleY(1.06)}22%{transform:rotate(-9deg)}45%{transform:rotate(5deg)}65%{transform:rotate(-2.5deg)}82%{transform:rotate(1deg)}100%{transform:none}}
+@keyframes dwob{0%{transform:rotate(8deg) scaleY(1.06)}22%{transform:rotate(-5deg)}45%{transform:rotate(3deg)}65%{transform:rotate(-1.5deg)}82%{transform:rotate(.6deg)}100%{transform:none}}
 .sd svg,.fly svg{width:100%;height:100%;display:block;overflow:visible}
 #sp,#flyl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .fly{position:absolute;transform-origin:50% 100%;z-index:4;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
@@ -1302,7 +1302,7 @@ const DART=c=>{const i='dg'+(++dgid);return`<svg viewBox="0 0 40 150" preserveAs
 let DLIST=[];const DOV=$('#dov');
 function proj(h){const c=document.createElementNS(NS,'circle');c.setAttribute('cx',h.x);c.setAttribute('cy',h.y);c.setAttribute('r','.5');DG.appendChild(c);const r=c.getBoundingClientRect(),b=bw.getBoundingClientRect();c.remove();return[r.left+r.width/2-b.left,r.top+r.height/2-b.top]}
 const dSize=()=>{const H=bw.clientWidth*.26;return[H*40/150,H]};
-function placeD(el,h){const[x,y]=proj(h),[w,H]=dSize(),lean=(h.x/250)*7+(h.lean||0);el.style.cssText=`left:${x-w/2}px;top:${y-H}px;width:${w}px;height:${H}px;transform:rotate(${lean}deg)`}
+function placeD(el,h){const[x,y]=proj(h),[w,H]=dSize(),lean=(h.x/250)*2+(h.lean||0);el.style.cssText=`left:${x-w/2}px;top:${y-H}px;width:${w}px;height:${H}px;transform:rotate(${lean}deg)`}
 function flight(h,col,done){
   if(RM||h.ring==='out'){done();return}
   const W=bw.clientWidth,[tx,ty]=proj(h),[w,H]=dSize(),f=document.createElement('div');
@@ -1316,7 +1316,7 @@ function drawStuck(h,col,anim){
   const g=document.createElementNS(NS,'g'),{x,y}=h;
   if(h.ring==='out'){g.innerHTML=`<path d="M${x-8} ${y-8}L${x+8} ${y+8}M${x+8} ${y-8}L${x-8} ${y+8}" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`;DG.appendChild(g);return}
   g.innerHTML=`<ellipse cx="${x+4}" cy="${y+15}" rx="5" ry="15" fill="#000" opacity=".38" filter="url(#glow)"/><circle cx="${x}" cy="${y}" r="2.2" fill="#000" opacity=".7"/>`;DG.appendChild(g);
-  if(h.lean==null)h.lean=rnd(-5,5);
+  if(h.lean==null)h.lean=rnd(-1.2,1.2);
   const el=document.createElement('div');el.className='sd'+(anim?' dwob':'');el.innerHTML='<div>'+DART(col)+'</div>';DOV.appendChild(el);placeD(el,h);DLIST.push([el,h]);
 }
 const clearDarts=()=>{DG.innerHTML='';DOV.innerHTML='';DLIST=[]};
