@@ -2317,7 +2317,8 @@ function tourWin(){if(!S.tour||!T)return;const t=S.tour,m=T.R[t.r]&&T.R[t.r][t.k
  else setTimeout(()=>{showTour([wi,t.r]);say(T.pl[wi].name+' passe au tour suivant')},450)}
 /* --- Interface --- */
 {
- const css=document.createElement('style');css.textContent=`
+ const css=document.createElement('style');css.textContent=`.rmb{display:inline-flex;align-items:center;gap:4px;margin:6px 0 2px 8px;height:34px;padding:0 12px;border-radius:10px;background:rgba(255,51,72,.18);border:1px solid rgba(255,51,72,.55);color:#ffb3bc;font-weight:800;font-size:13px}
+
 .rsb{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:10px}.rsb .go,.rsb .sec{margin:0}
 #rsl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-height:50vh;overflow:auto;margin-bottom:10px;padding:2px}
 .rsc{position:relative;display:grid;justify-items:center;gap:6px;padding:12px 8px;border-radius:18px;background:rgba(255,255,255,.05);border:2px solid var(--line);cursor:pointer;text-align:center}
@@ -3065,6 +3066,11 @@ setTimeout(()=>{const sh=document.createElement('div');sh.className='sheet';sh.i
  const b2=document.createElement('button');b2.className='sec';b2.id='rsfromsetup';b2.style.margin='0 0 10px';b2.textContent='👥 Choisir dans mes joueurs';$('#names').before(b2);b2.onclick=()=>{closeSheet($('#sh-setup'));setTimeout(rOpen,320)};
 },0);
 
+
+/* --- Retirer un joueur de la partie --- */
+setTimeout(()=>{const _suR=setupUI;setupUI=function(){_suR();document.querySelectorAll('#names .nm').forEach((d,i)=>{d.insertAdjacentHTML('beforeend',`<button class="rmb" data-rm="${i}" aria-label="Retirer le joueur ${i+1}">✕ Retirer</button>`)})};
+ $('#names').addEventListener('click',e=>{const b=e.target.closest('.rmb');if(!b)return;e.stopImmediatePropagation();e.preventDefault();readNames();if(cfg.names.length<=1){toast('Il faut au moins 1 joueur');return}const i=+b.dataset.rm,n=cfg.names[i];['names','avs','snds','walks'].forEach(k=>{if(Array.isArray(cfg[k]))cfg[k].splice(i,1)});if(typeof emoOpen!=='undefined')try{emoOpen=-1}catch(_){}setupUI();try{document.querySelectorAll('#nsel button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.n===cfg.names.length))}catch(_){}toast((/^Joueur \d+$/.test(n)?'Joueur':n)+' retiré de la partie')},true);
+ try{setupUI()}catch(_){}},60);
 window.__mus=MUS;window.__arene={get S(){return S},hit:h=>hit(h),mk,next:()=>next(),award,rankUI};
 applyTheme(P.theme||'classique',false);
 setTimeout(()=>{if(P.attract!==false)attract(true)},500);
