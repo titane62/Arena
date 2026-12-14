@@ -1666,7 +1666,7 @@ function hit(h){
   const lucky=!!(S.lucky&&h.n===S.lucky&&h.ring!=='out');if(lucky)S.lucky=null;
   if(isX01()){
     const rem=p.score-h.v;
-    if(rem<0||(S.dout&&rem===1)||(rem===0&&S.dout&&h.m!==2))bust=true;
+    if(rem<0||(S.dout&&rem===1)||(rem===0&&S.dout&&h.m!==2)){bust=true;S.bw=rem<0?'over':rem===1?'one':'nodbl'}
     else{p.score=rem;p.scored+=h.v;if(rem===0)win=true}
     if(bust){p.scored-=S.ts-p.score;p.score=S.ts;S.bust=true}
   }else if(cr&&TG.includes(h.n)&&h.m){
@@ -1706,7 +1706,7 @@ function hit(h){
     if(lucky)setTimeout(luckyHit,750);
     floatTxt(h,h.ring==='out'?'Raté':!rel?h.lab:S.game==='clock'?'✓':'+'+h.v,col);
     vib(h.m===3?[25,40,25]:15);
-    if(bust){SFX.bust();shake();callout('DÉPASSÉ !','Score remis à '+S.ts,'bad');ledFx('burst','#ff3348');vib([60,40,60])}
+    if(bust){SFX.bust();shake();callout(S.bw==='nodbl'?'PAS SUR UN DOUBLE !':S.bw==='one'?'IL RESTERAIT 1 !':'DÉPASSÉ !',S.bw==='nodbl'?'En sortie double, il faut finir sur un double ou le plein centre. Score remis à '+S.ts:S.bw==='one'?'Impossible de finir 1 sur un double. Score remis à '+S.ts:'Score remis à '+S.ts,'bad');ledFx('burst','#ff3348');vib([60,40,60])}
     else if(win){themeBig();flashS(col);fireworks(4500);$('#frame').classList.add('on');setTimeout(()=>$('#frame').classList.remove('on'),4500);SFX.big();cine(shang?'SHANGHAI':TH.win,shang?'Victoire immédiate !':p.name,col);confetti(240,col);ledFx('spin',col);led(255,194,74);setTimeout(showWin,1900)}
     else if(n3&&(isX01()||S.game==='countup')&&tot===180){themeBig();flashS(col);fireworks(2500);$('#frame').classList.add('on');setTimeout(()=>$('#frame').classList.remove('on'),3000);SFX.big();if(TH.slot)reels('180',TH.max[0]+' !',col);else cine(TH.max[0],TH.max[1],col);confetti(260,col);ledFx('spin');led(255,51,72)}
     else if(allBull){SFX.big();cine('3 CENTRES','Triplé au centre !',col);confetti(160,col);ledFx('spin',TH.g[1])}
@@ -2133,7 +2133,7 @@ hit=function(h){
  const p=S.players[pi],bust=S.bust,win=S.phase==='over'&&S.winner===pi,n3=S.turn.length===3,tot=turnTot(),xc=isX01()||S.game==='countup';
  if(h.ring==='out')p.nmiss=(p.nmiss||0)+1;
  setTimeout(()=>say(dartTxt(h)),620);
- if(bust)setTimeout(()=>say('Dépassé !',{q:true}),700);
+ if(bust)setTimeout(()=>say(S.bw==='nodbl'?'Dépassé ! Il faut finir sur un double.':S.bw==='one'?'Dépassé ! Il resterait un point.':'Dépassé !',{q:true}),700);
  else if(n3&&xc&&!win){const hy=tot===180?'Cent... quatre-vingts !!!':tot>=140?tot+' ! '+['Énorme !','Quelle volée !','Monstrueux !'][Math.floor(Math.random()*3)]:tot>=100?tot+' ! '+['Superbe !','La centaine !','Magnifique !'][Math.floor(Math.random()*3)]:tot<10?tot+' points... '+['Aïe.','Il va falloir se réveiller.','Pas terrible.'][Math.floor(Math.random()*3)]:tot+' points';setTimeout(()=>say(hy,tot===180?{q:true,rate:.75,pitch:.85}:{q:true}),700)}
  if(h.n===25&&h.m===2)award(p,'bull');
  if(h.n===20&&h.m===3)award(p,'trip20');
