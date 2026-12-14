@@ -1980,6 +1980,7 @@ function nextTr(){const it=trQ.shift();if(!it){trBusy=false;return}trBusy=true;c
 /* --- Accroches dans le jeu --- */
 const _hit=hit;
 hit=function(h){
+ if(!$('#pint').hidden)introEnd();
  const pi=S?S.cur:0,before=S?S.turn.length:0;
  _hit(h);
  if(!S||S.turn.length===before||!S.players[pi])return;
@@ -2005,13 +2006,32 @@ function stepUp(i){if(!S||S.phase==='over')return;const q=S.players[i];if(!q)ret
  if(first&&P.walkon!==false){playWalk(q.walk);if(S.players.length>1)setTimeout(()=>callout(q.name,'Entrée en scène','c'),150)}
  let t='À vous, '+q.name;if(isX01()&&q.score<=170&&checkout(q.score,3))t+='. Il reste '+q.score;
  setTimeout(()=>say(t),first&&P.walkon!==false?1900:0)}
+
+/* --- Présentation des joueurs en début de partie --- */
+let introTok=0;
+const slp=ms=>new Promise(r=>setTimeout(r,ms));
+function introEnd(){introTok++;const o=$('#pint');if(!o.hidden){o.classList.add('out');setTimeout(()=>{o.hidden=true;o.classList.remove('out');o.innerHTML=''},450)}}
+async function introSeq(){
+ const tok=++introTok,o=$('#pint'),pl=S.players,ok=()=>tok===introTok&&S;
+ o.hidden=false;o.innerHTML='';
+ for(let i=0;i<pl.length;i++){if(!ok())return;const q=pl[i],c=pcol(i);
+  o.style.setProperty('--pc',c);
+  o.innerHTML=`<div class="pir"></div><div class="pic" style="--pc:${c}"><div class="pia"><span class="em">${avHTML(q.av)}</span></div><small>${pl.length>1?'Joueur '+(i+1)+' sur '+pl.length:'En piste'}</small><h2>${letters(q.name)}</h2></div><p class="pisk">Touchez pour passer</p>`;
+  S.intro=S.intro||[];S.intro[i]=1;playWalk(q.walk);setTimeout(()=>ok()&&say(q.name,{rate:.9,pitch:.9}),500);
+  tone(196,.5,'sawtooth',.05);noise(.6,4000,.12,.05);
+  await slp(2300)}
+ if(!ok())return;
+ if(pl.length>1){o.innerHTML=`<div class="pir"></div><div class="pvs${pl.length===2?' two':''}">${pl.map((q,i)=>`<div class="pvp" style="--pc:${pcol(i)};--k:${i}"><span class="em">${avHTML(q.av)}</span><b>${esc(q.name)}</b></div>`).join(pl.length===2?'<i>VS</i>':'')}</div><h3 class="pgo">Que le meilleur gagne !</h3>`;
+  setTimeout(()=>{if(!ok())return;SFX.big&&SFX.big();shake&&shake();say(pl.length===2?pl[0].name+' contre '+pl[1].name+' ! Que le meilleur gagne !':'Que le meilleur gagne !',{q:false})},pl.length===2?500:300);
+  await slp(2600)}
+ if(!ok())return;introEnd();setTimeout(()=>stepUp(0),300)}
 const _ng=newGame;
 newGame=function(c){
  if(wantTour){wantTour=false;startTour(c);return}
  _ng(c);S.gid=Date.now()+Math.random();S.intro=[];
  S.players.forEach((q,i)=>{q.walk=(c.walks&&c.walks[i]!=null)?c.walks[i]:walkOf(q.name,i)});
  if(c.tour){S.tour=c.tour}
- if(booted)setTimeout(()=>stepUp(0),c.tour?1400:900);
+ introEnd();if(booted){if(P.intro!==false&&!c.tour)setTimeout(introSeq,500);else setTimeout(()=>stepUp(0),c.tour?1400:900)}
 };
 const _nx=next;
 next=function(a){const c=S.cur,ph=S.phase;_nx(a);if(S.phase==='play'&&S.cur!==c)setTimeout(()=>stepUp(S.cur),650)};
@@ -2072,6 +2092,34 @@ function tourWin(){if(!S.tour||!T)return;const t=S.tour,m=T.R[t.r]&&T.R[t.r][t.k
 /* --- Interface --- */
 {
  const css=document.createElement('style');css.textContent=`
+#pint{position:fixed;inset:0;z-index:86;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--pc,#ff3348) 45%,transparent),transparent 60%),#04050a;transition:opacity .45s;cursor:pointer}
+#pint[hidden]{display:none}#pint.out{opacity:0}
+.pir{position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.08) 0 6deg,transparent 6deg 18deg);animation:spin 14s linear infinite;mask:radial-gradient(circle,#000 20%,transparent 65%);-webkit-mask:radial-gradient(circle,#000 20%,transparent 65%)}
+.pic{position:relative;display:grid;justify-items:center;text-align:center;animation:picout .45s 1.85s ease-in both}
+@keyframes picout{to{transform:translateX(-60vw) rotate(-8deg);opacity:0}}
+.pia{width:min(46vmin,340px);aspect-ratio:1;border-radius:50%;padding:8px;background:conic-gradient(from 0deg,var(--pc),#fff,var(--pc),#ffc24a,var(--pc));box-shadow:0 0 60px var(--pc),0 0 140px color-mix(in srgb,var(--pc) 60%,transparent);animation:piain .8s cubic-bezier(.2,1.5,.3,1) both}
+.pia .em{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#111;font-size:min(26vmin,190px);display:grid;place-items:center}
+.pia .em svg,.pia .em img{width:100%;height:100%}
+@keyframes piain{0%{transform:scale(0) rotate(-200deg);filter:brightness(3)}70%{filter:brightness(1.4)}100%{transform:none;filter:none}}
+.pic small{margin-top:22px;color:#fff;opacity:.7;font:800 clamp(14px,2vw,20px) Manrope,sans-serif;letter-spacing:.25em;text-transform:uppercase;animation:tagin .5s .4s both}
+.pic h2{margin:6px 0 0;font:900 clamp(48px,9vw,120px)/1 Bungee,Unbounded,sans-serif;color:#fff;text-shadow:0 0 30px var(--pc),0 6px 0 rgba(0,0,0,.5)}
+.pic h2 .ch{display:inline-block;animation:pich .5s cubic-bezier(.2,1.6,.3,1) both;animation-delay:calc(.45s + var(--k)*.05s)}
+@keyframes pich{from{transform:translateY(-120%) scale(2);opacity:0}}
+.pisk{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));color:#fff;opacity:.45;font-weight:700;font-size:14px}
+.pvs{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(12px,3vw,40px);max-width:94vw}
+.pvp{display:grid;justify-items:center;gap:10px;animation:pvin .6s cubic-bezier(.2,1.5,.3,1) both;animation-delay:calc(var(--k)*.12s)}
+.pvp .em{width:clamp(70px,14vmin,130px);aspect-ratio:1;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:clamp(40px,8vmin,80px);box-shadow:0 0 0 4px var(--pc),0 0 40px var(--pc)}
+.pvp .em svg,.pvp .em img{width:100%;height:100%}
+.pvp b{font:900 clamp(16px,2.4vw,26px) Unbounded,sans-serif;color:#fff;text-shadow:0 0 16px var(--pc)}
+.pvs.two .pvp .em{width:min(34vmin,260px);font-size:min(20vmin,150px)}.pvs.two .pvp b{font-size:clamp(26px,4vw,48px)}
+.pvs.two .pvp:first-child{animation-name:pvl}.pvs.two .pvp:last-child{animation-name:pvr}
+@keyframes pvl{from{transform:translateX(-70vw)}}@keyframes pvr{from{transform:translateX(70vw)}}
+@keyframes pvin{from{transform:scale(0);opacity:0}}
+.pvs i{font:900 clamp(60px,12vw,150px) Bungee,Unbounded,sans-serif;font-style:normal;color:#ffc24a;text-shadow:0 0 30px #ff8a00,0 0 80px #ff3348;animation:pvvs .6s .45s cubic-bezier(.2,1.8,.3,1) both}
+@keyframes pvvs{from{transform:scale(5) rotate(-30deg);opacity:0}}
+.pgo{position:absolute;bottom:14%;left:0;right:0;text-align:center;margin:0;font:900 clamp(24px,4vw,44px) Unbounded,sans-serif;color:#fff;animation:tagin .6s 1s both}
+@media(orientation:portrait){.pvs.two{flex-direction:column}}
+
 #trq{position:fixed;right:18px;top:calc(84px + env(safe-area-inset-top));z-index:92;display:flex;align-items:center;gap:14px;padding:14px 22px 14px 14px;border-radius:22px;max-width:min(92vw,440px);background:linear-gradient(135deg,rgba(60,40,6,.95),rgba(20,14,4,.96));border:2px solid #ffc24a;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 40px rgba(255,194,74,.45);transform:translateX(130%) rotate(4deg);transition:transform .6s cubic-bezier(.2,1.4,.3,1);overflow:hidden;pointer-events:none}
 #trq.on{transform:none}
 #trq::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);animation:trsh 1.6s .5s ease-in-out}
@@ -2133,6 +2181,7 @@ function tourWin(){if(!S.tour||!T)return;const t=S.tour,m=T.R[t.r]&&T.R[t.r][t.k
 .tbt .go small{font:700 13px Manrope,sans-serif;opacity:.8;margin:0 4px}
 @media(orientation:portrait){.tcol{flex-basis:150px}}
 `;document.head.appendChild(css);
+ const pi0=document.createElement('div');pi0.id='pint';pi0.hidden=true;pi0.onclick=()=>{introEnd();setTimeout(()=>stepUp(S.cur),300)};document.body.appendChild(pi0);
  const tq=document.createElement('div');tq.id='trq';tq.setAttribute('role','status');document.body.appendChild(tq);
  const sh=document.createElement('div');sh.className='sheet';sh.id='sh-rank';sh.hidden=true;sh.innerHTML='<div class="sb" style="width:min(100%,820px)"><h2>Classement et trophées</h2><div id="rktabs"></div><div id="rkbody"></div><button class="sec" id="rkreset">Remettre le classement à zéro</button><button class="sec" data-close>Fermer</button></div>';document.body.appendChild(sh);
  sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('[data-close]'))closeSheet(sh)});
@@ -2148,11 +2197,11 @@ function tourWin(){if(!S.tour||!T)return;const t=S.tour,m=T.R[t.r]&&T.R[t.r][t.k
  rk.onclick=()=>{closeSheet($('#sh-menu'));setTimeout(()=>{rankUI();openSheet('rank')},320)};
  const tb2=document.createElement('button');tb2.className='sec';tb2.id='ptourb';tb2.style.margin='0 0 10px';tb2.textContent='🏟️ Tableau du tournoi';rk.after(tb2);
  tb2.onclick=()=>{closeSheet($('#sh-menu'));setTimeout(()=>showTour(null),320)};
- const _mo=$('#menu').onclick;$('#menu').onclick=()=>{_mo();$('#ptourb').hidden=!T;$('#pvoice').checked=P.voice!==false;pickV();vShow();$('#pwalk').checked=P.walkon!==false};
- $('#psnd').closest('label').insertAdjacentHTML('afterend','<label class="tg"><span>Commentateur vocal<small>Annonce chaque fléchette, les volées et le joueur suivant à voix haute</small></span><input type="checkbox" id="pvoice"></label><label class="tg"><span>Musiques d\'entrée<small>Chaque joueur entre en scène avec sa musique, comme les pros</small></span><input type="checkbox" id="pwalk"></label>');
+ const _mo=$('#menu').onclick;$('#menu').onclick=()=>{_mo();$('#ptourb').hidden=!T;$('#pvoice').checked=P.voice!==false;pickV();vShow();$('#pwalk').checked=P.walkon!==false;$('#pintro').checked=P.intro!==false};
+ $('#psnd').closest('label').insertAdjacentHTML('afterend','<label class="tg"><span>Commentateur vocal<small>Annonce chaque fléchette, les volées et le joueur suivant à voix haute</small></span><input type="checkbox" id="pvoice"></label><label class="tg"><span>Présentation des joueurs<small>Chaque joueur apparaît en grand avec sa tête au début de la partie</small></span><input type="checkbox" id="pintro"></label><label class="tg"><span>Musiques d\'entrée<small>Chaque joueur entre en scène avec sa musique, comme les pros</small></span><input type="checkbox" id="pwalk"></label>');
  $('#pwalk').closest('label').insertAdjacentHTML('afterend','<label class="tg"><span>Voix du commentateur<small>Les voix ★ sont les plus naturelles</small></span><select id="pvsel" style="max-width:52%;height:40px;border-radius:12px;background:rgba(255,255,255,.08);color:inherit;border:1px solid var(--line);padding:0 8px;font:700 14px Manrope,sans-serif"></select></label><button class="sec" id="pvtest" style="margin:8px 0 4px">🔊 Tester la voix du commentateur</button><p id="pvstat" style="font-size:13px;color:var(--mut);margin:4px 2px 10px"></p>');vSel();$('#pvsel').onchange=e=>{P.vname=e.target.value;saveP();pickV();booted=true;try{speechSynthesis.cancel();speechSynthesis.speak(mkU('Bonsoir, je suis votre commentateur. Triple vingt !'))}catch(_){}};$('#pvtest').onclick=()=>{booted=true;if(!hasV()){toast('La voix n\'est pas disponible dans ce navigateur');return}if(!P.sound){toast('Activez d\'abord les effets sonores');return}try{if(!VV)pickV();speechSynthesis.cancel();speechSynthesis.resume();speechSynthesis.speak(mkU('Triple vingt ! Cent quatre-vingts !'));vOK=true;const n=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang)).length;toast(n?'Voix française trouvée':'Aucune voix française listée, essai avec la voix par défaut')}catch(e){toast('Erreur de voix : '+e.message)}};
 $('#pvoice').onchange=e=>{P.voice=e.target.checked;saveP();if(P.voice){booted=true;say('Commentateur activé')}else try{speechSynthesis.cancel()}catch(_){}};
- $('#pwalk').onchange=e=>{P.walkon=e.target.checked;saveP();if(P.walkon)playWalk(0)};
+ $('#pintro').onchange=e=>{P.intro=e.target.checked;saveP()};$('#pwalk').onchange=e=>{P.walkon=e.target.checked;saveP();if(P.walkon)playWalk(0)};
  // Réglage de partie : tournoi + musiques
  $('#start').insertAdjacentHTML('beforebegin','<label class="tg" id="tourrow"><span>Mode tournoi<small>Tableau à élimination directe en matchs un contre un, à partir de 3 joueurs</small></span><input type="checkbox" id="ptour"></label>');
  const _su=setupUI;setupUI=function(){cfg.walks=cfg.walks||[];cfg.names.forEach((n,i)=>{if(cfg.walks[i]==null)cfg.walks[i]=walkOf(n,i)});_su();
