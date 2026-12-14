@@ -2,7 +2,7 @@
 <html lang="fr">
 <head><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Arène">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" id="vpm" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>try{var f=(JSON.parse(localStorage.getItem("arene-v2")||"{}").fmt)||"auto";if(f!=="auto")document.getElementById("vpm").setAttribute("content",(f==="phone"?"width=430":"width=1180")+",viewport-fit=cover")}catch(e){}</script>
 <title>Arène – Fléchettes</title>
 <meta name="claude:search" content="Application de score de fléchettes électroniques en français qui se connecte en Bluetooth à une cible GranBoard. On joue au 501, 301 ou Cricket jusqu'à quatre joueurs ; chaque fléchette vole vers une grande cible animée avec étincelles, anneau lumineux et annonces plein écran. Style sombre et moderne, verre dépoli, lueurs rouges et bleues. Aussi appelée compteur de fléchettes ou tableau de score.">
 <meta name="theme-color" content="#07080d">
@@ -597,7 +597,7 @@ main .pl b{font:900 clamp(26px,4.6vw,46px)/1 Unbounded,sans-serif;letter-spacing
 
 <div class="sheet" id="sh-menu" hidden><div class="sb">
   <h2>Réglages</h2>
-  <button class="go" id="pthm" style="margin:0 0 10px">Choisir la cible</button>
+  <div class="fmtc"><p>Format d'affichage</p><div id="pfmt"><button data-f="auto">Automatique</button><button data-f="phone">📱 Téléphone</button><button data-f="tab">💻 Tablette</button></div></div><button class="go" id="pthm" style="margin:0 0 10px">Choisir la cible</button>
   <label class="tg"><span>Effets sonores</span><input type="checkbox" id="psnd"></label>
   <label class="tg"><span>Numéro chance<small>Une roue tire un numéro au début de chaque tour : touchez-le pour le jackpot</small></span><input type="checkbox" id="plk"></label>
   <label class="tg"><span>Écran d'attraction<small>Animation façon casino quand personne ne joue depuis une minute</small></span><input type="checkbox" id="patt"></label>
@@ -2189,6 +2189,11 @@ function tourWin(){if(!S.tour||!T)return;const t=S.tour,m=T.R[t.r]&&T.R[t.r][t.k
 /* --- Interface --- */
 {
  const css=document.createElement('style');css.textContent=`
+.fmtc{margin:0 0 12px}.fmtc p{margin:0 0 8px;color:var(--mut);font-weight:800;font-size:13px}
+#pfmt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#pfmt button{height:48px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-weight:800;font-size:14px}
+#pfmt button[aria-pressed=true]{background:linear-gradient(135deg,var(--b1),var(--b2));border:0;color:#fff}
+
 .pet{display:flex;align-items:center;gap:14px;margin:6px 0 10px}
 #peav{width:96px;height:96px;flex:none;border-radius:26px;overflow:hidden;display:grid;place-items:center;font-size:56px;background:var(--c);box-shadow:0 0 0 3px var(--c),0 10px 30px rgba(0,0,0,.5)}
 #peav svg,#peav img{width:100%;height:100%}#peav .pho{border-radius:0}
@@ -2332,6 +2337,9 @@ function tourWin(){if(!S.tour||!T)return;const t=S.tour,m=T.R[t.r]&&T.R[t.r][t.k
  $('#hav').style.cursor='pointer';$('#hav').addEventListener('click',()=>S&&peOpen(S.cur));
  $('#strip').addEventListener('click',e=>{const c=e.target.closest('.pl');if(!c)return;peOpen([...c.parentElement.children].indexOf(c))});
  $('#tvplayers').addEventListener('click',e=>{const c=e.target.closest('.tvp');if(!c)return;peOpen([...c.parentElement.children].indexOf(c))});
+
+ const fmtSet=f=>{P.fmt=f;saveP();const m=document.getElementById('vpm');m.setAttribute('content',f==='phone'?'width=430,viewport-fit=cover':f==='tab'?'width=1180,viewport-fit=cover':'width=device-width,initial-scale=1,viewport-fit=cover');document.querySelectorAll('#pfmt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));setTimeout(()=>{try{reDarts()}catch(_){}dispatchEvent(new Event('resize'))},300);toast(f==='phone'?'Format téléphone':f==='tab'?'Format tablette':'Format automatique')};
+ document.querySelectorAll('#pfmt button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.f===(P.fmt||'auto'));b.onclick=()=>fmtSet(b.dataset.f)});
  const tq=document.createElement('div');tq.id='trq';tq.setAttribute('role','status');document.body.appendChild(tq);
  const sh=document.createElement('div');sh.className='sheet';sh.id='sh-rank';sh.hidden=true;sh.innerHTML='<div class="sb" style="width:min(100%,820px)"><h2>Classement et trophées</h2><div id="rktabs"></div><div id="rkbody"></div><button class="sec" id="rkreset">Remettre le classement à zéro</button><button class="sec" data-close>Fermer</button></div>';document.body.appendChild(sh);
  sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('[data-close]'))closeSheet(sh)});
