@@ -563,7 +563,7 @@ main .pl b{font:900 clamp(26px,4.6vw,46px)/1 Unbounded,sans-serif;letter-spacing
     <button class="gm" data-g="countup"><b style="font-size:17px">Score max</b><span>8 volées : le plus gros total l'emporte.</span></button>
     <button class="gm" data-g="clock"><b style="font-size:17px">Horloge</b><span>Touchez le 1, puis le 2… jusqu'au 20 et le centre. Le premier au bout gagne.</span></button>
     <button class="gm" data-g="shanghai"><b style="font-size:17px">Shanghai</b><span>7 manches, une cible par manche. Simple, double et triple d'un coup : victoire immédiate !</span></button>
-    <button class="gm" data-g="moitie"><b style="font-size:15px">Coupe-moitié</b><span>9 manches avec une cible imposée. Ratez-la et votre score est divisé par deux.</span></button>
+    <button class="gm" data-g="moitie"><b style="font-size:15px">Coupe-moitié</b><span>9 manches avec une cible imposée. Ratez-la et votre score est divisé par deux.</span></button><button class="gm" data-g="killer"><b>Killer</b><span>Chacun a un numéro et 3 vies. Touchez votre double pour devenir Killer, puis éliminez les autres.</span></button><button class="gm" data-g="ballons"><b>Ballons</b><span>Des ballons apparaissent sur la cible : éclatez-les ! Triple = 30, centre = 50. 8 volées.</span></button><button class="gm" data-g="bob27"><b>Bob's 27</b><span>Entraînement aux doubles : D1 à D20 puis le centre. Ratez la volée et vous perdez des points.</span></button><button class="gm" data-g="training"><b>Entraînement</b><span>La cible vous indique où viser à chaque fléchette et calcule votre précision.</span></button>
   </div>
   <h3>Nombre de joueurs</h3>
   <div class="cnt" id="nsel"><button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button><button data-n="5">5</button><button data-n="6">6</button><button data-n="7">7</button><button data-n="8">8</button></div>
@@ -1611,8 +1611,13 @@ function mk(n,m,ring,x,y){
   }
   h.x=Math.round(x*10)/10;h.y=Math.round(y*10)/10;return h;
 }
-const NAMES={'501':'501','301':'301',cricket:'Cricket',countup:'Score max',clock:"Tour de l'horloge",shanghai:'Shanghai',moitie:'Coupe-moitié'};
-const ROUNDS={countup:8,shanghai:7,moitie:9};
+const NAMES={'501':'501','301':'301',cricket:'Cricket',countup:'Score max',clock:"Tour de l'horloge",shanghai:'Shanghai',moitie:'Coupe-moitié',bob27:"Bob's 27",killer:'Killer',ballons:'Ballons',training:'Entraînement'};
+const ROUNDS={countup:8,shanghai:7,moitie:9,bob27:21,ballons:8,training:10};
+const BOBT=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,25];
+const TTS=[{n:20,m:3},{n:19,m:3},{n:18,m:3},{n:20,m:1},{n:16,m:2},{n:20,m:2},{n:25,m:0},{n:17,m:3},{n:8,m:2},{n:12,m:1},{n:10,m:2},{n:25,m:2}];
+const ttLab=t=>t.n===25?(t.m===2?'Plein centre':'Centre'):(t.m===3?'Triple ':t.m===2?'Double ':'Simple ')+t.n;
+function srnd(){S.sn=(S.sn||0)+1;let t=(S.seed||1)+S.sn*0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}
+function newBal(){const opts=[...ORDER,25].filter(n=>!(S.bal||[]).includes(n));return opts[Math.floor(srnd()*opts.length)]}
 const CLK=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,25];
 const HALF=['15','16','D','17','18','T','19','20','C'];
 const HALFL={D:'un double',T:'un triple',C:'le centre'};
@@ -1622,12 +1627,20 @@ function match(){const g=S.game,p=S.players[S.cur];
   if(g==='clock')return(n)=>n===CLK[p.tgt];
   if(g==='shanghai')return(n)=>n===S.round;
   if(g==='moitie')return(n,m)=>okHalf({n,m});
+  if(g==='bob27')return(n,m)=>m===2&&n===BOBT[S.round-1];
+  if(g==='killer')return(n,m)=>m===2&&(p.k?S.players.some(q=>q.score>0&&q.kn===n):n===p.kn);
+  if(g==='ballons')return(n)=>(S.bal||[]).includes(n);
+  if(g==='training')return(n,m)=>S.tt&&n===S.tt.n&&(!S.tt.m||m===S.tt.m);
   return null}
 function relevant(h){const g=S.game;if(h.ring==='out')return false;if(g==='cricket')return TG.includes(h.n);const f=match();return f?f(h.n,h.m):true}
 function newGame(cfg){
-  const st=(cfg.game==='501'||cfg.game==='301')?+cfg.game:cfg.game==='moitie'?40:cfg.game==='clock'?1:0;
+  const st=(cfg.game==='501'||cfg.game==='301')?+cfg.game:cfg.game==='moitie'?40:cfg.game==='clock'?1:cfg.game==='bob27'?27:cfg.game==='killer'?3:0;
   S={game:cfg.game,dout:cfg.dout,fat:cfg.fat,cur:0,round:1,turn:[],phase:'play',ts:st,bust:false,winner:null,
      players:cfg.names.map((n,i)=>({snd:(cfg.snds||P.snds||[])[i]??i%8,av:(cfg.avs||P.avs||DAV)[i]||DAV[i%8],name:n,score:st,tgt:0,marks:{},pts:0,darts:0,scored:0,mk:0,best:0}))};
+  S.seed=cfg.seed||Math.floor(Math.random()*1e9);S.sn=0;
+  if(S.game==='killer'){const pool=[...Array(20)].map((_,k)=>k+1);S.players.forEach(q=>{const k=Math.floor(srnd()*pool.length);q.kn=pool.splice(k,1)[0];q.k=false})}
+  if(S.game==='ballons'){S.bal=[];for(let k=0;k<3;k++)S.bal.push(newBal())}
+  if(S.game==='training')S.tt=TTS[Math.floor(srnd()*TTS.length)];
   hist=[];lastCur=-1;hold=false;clearDarts();$('#hscore').dataset.len='';render();
   spinT.forEach(clearTimeout);spinT=[setTimeout(spinLucky,2000)];
   setTimeout(()=>{callout("C'EST PARTI !",S.players[0].name+' commence','c');SFX.ton();ledFx('spin',pcol(0))},300);
@@ -1662,6 +1675,10 @@ function hit(h){
   else if(S.game==='clock'){if(rel){p.tgt++;p.scored++;if(p.tgt>=CLK.length){win=true}else{p.score=CLK[p.tgt];say=['TOUCHÉ !','Prochaine cible : '+(p.score===25?'le centre':p.score)]}}}
   else if(S.game==='shanghai'){if(rel){p.score+=h.v;p.scored+=h.v;if(new Set(S.turn.filter(x=>x.n===S.round).map(x=>x.m)).size===3){win=true;shang=true}}}
   else if(S.game==='moitie'){if(rel){p.score+=h.v;p.scored+=h.v}}
+  else if(S.game==='bob27'){if(rel){p.score+=h.v;p.scored+=h.v}}
+  else if(S.game==='killer'){if(rel){if(!p.k&&h.n===p.kn){p.k=true;say=['KILLER !',p.name+' peut attaquer les autres']}else{const vi=S.players.findIndex(q=>q.kn===h.n&&q.score>0);if(vi>=0){const v=S.players[vi];v.score=Math.max(0,v.score-1);say=[vi===pi?'AÏE, SUR SOI !':'TOUCHÉ !',v.score>0?v.name+' : '+v.score+' vie'+(v.score>1?'s':''):v.name+' est éliminé !'];const al=S.players.filter(q=>q.score>0);if(al.length===1){if(al[0]===p)win=true;else{S.phase='over';setTimeout(endRounds,1800)}}}}}}
+  else if(S.game==='ballons'){if(rel){const pts=h.n===25?(h.m===2?100:50):h.m*10;h.v=pts;p.score+=pts;p.scored+=pts;const k=S.bal.indexOf(h.n);S.bal.splice(k,1);S.bal.splice(k,0,newBal());say=['POP !','+'+pts+' points']}}
+  else if(S.game==='training'){p.tries=(p.tries||0)+1;if(rel){p.score++;p.scored++;say=['DANS LE MILLE !','Précision '+Math.round(p.score/p.tries*100)+' %']}S.tt=TTS[Math.floor(srnd()*TTS.length)]}
   p.combo=rel&&(h.m>=2||h.n===25)?(p.combo||0)+1:0;
   p.ms=h.ring==='out'?(p.ms||0)+1:0;
   const tot=turnTot(),n3=S.turn.length===3;
@@ -1706,6 +1723,7 @@ function next(auto){
   const p0=S.players[S.cur];
   (p0.hist=p0.hist||[]).push(turnLabel());
   if(S.game==='moitie'&&!S.turn.some(okHalf)){p0.score=Math.floor(p0.score/2);setTimeout(()=>{SFX.bust();callout('MOITIÉ !',p0.name+' perd la moitié de ses points','bad');shake()},80)}
+  if(S.game==='bob27'&&!S.turn.some(t=>t.ok)){const t=BOBT[S.round-1],lo=t===25?50:2*t;p0.score-=lo;if(p0.score<=0){p0.score=0;p0.out=true}setTimeout(()=>{SFX.bust();callout(p0.out?'ÉLIMINÉ !':'−'+lo,p0.out?p0.name+' n\'a plus de points':'Double '+(t===25?'centre':t)+' raté','bad')},80)}
   S.cur=(S.cur+1)%S.players.length;
   if(S.cur===0&&!ROUNDS[S.game])S.round++;
   if(S.cur===0&&ROUNDS[S.game]){S.round++;if(S.round>ROUNDS[S.game]){S.round=ROUNDS[S.game];endRounds();return}
@@ -1714,7 +1732,10 @@ function next(auto){
   hold=false;S.lock=Date.now()+700;clearDarts();render();
   if(S.players.length>1){if(!auto)SFX.next();ledFx('spin',pcol(S.cur));const q=S.players[S.cur];turnFx(q,S.cur)}
   lastAct=Date.now();spinT.forEach(clearTimeout);S.lucky=null;drawLucky(null);spinT=[setTimeout(spinLucky,S.players.length>1?1900:500)];
+  const dead=q=>(S.game==='killer'&&q.score<=0)||(S.game==='bob27'&&q.out);
+  if(dead(S.players[S.cur])){if(S.players.some(q=>!dead(q)))setTimeout(()=>_nextE(true),30);else setTimeout(endRounds,600)}
 }
+const _nextE=next;
 function endRounds(){
   let w=0;S.players.forEach((q,i)=>{if(q.score>S.players[w].score)w=i});
   S.phase='over';S.winner=w;S.cur=w;S.turn=[];clearDarts();render();
@@ -1764,6 +1785,10 @@ function render(){
   else if(S.game==='clock')info=`<span>Visez</span><b class="tag t">${CLK[p.tgt]===25?'le centre':CLK[p.tgt]}</b><span>· fléchette ${S.turn.length+1}/3</span>`;
   else if(S.game==='shanghai')info=`<span>Visez le</span><b class="tag t">${S.round}</b><span>simple, double et triple = Shanghai</span>`;
   else if(S.game==='moitie'){const t=HALF[S.round-1];info=`<span>Visez</span><b class="tag t">${HALFL[t]||'le '+t}</b><span>sinon score divisé par 2</span>`}
+  else if(S.game==='bob27'){const t=BOBT[S.round-1];info=`<span>Visez le</span><b class="tag d">double ${t===25?'centre':t}</b><span>sinon −${t===25?50:2*t}</span>`}
+  else if(S.game==='killer'){info=p.k?`<b class="tag t">KILLER</b><span>Visez</span>${S.players.filter((q,j)=>j!==S.cur&&q.score>0).map(q=>`<b class="tag d">D${q.kn}</b>`).join('')}`:`<span>Devenez Killer : visez votre</span><b class="tag d">double ${p.kn}</b>`}
+  else if(S.game==='ballons')info=`<span>Éclatez</span>${(S.bal||[]).map(n=>`<b class="tag t">🎈 ${n===25?'Centre':n}</b>`).join('')}`;
+  else if(S.game==='training'&&S.tt)info=`<span>Visez</span><b class="tag ${S.tt.m===3?'t':S.tt.m===2?'d':''}">${ttLab(S.tt)}</b><span>· précision ${p.tries?Math.round(p.score/p.tries*100):0} %</span>`;
   else info=`<span>Fléchette ${S.turn.length+1} sur 3</span>`;
   if(S.lucky&&S.phase==='play')info=`<b class="tag lk">★ Chance : ${S.lucky}</b>`+info;
   if(co&&S.phase==='play'&&P.tension!==false)info=`<b class="tag fin">Finish possible !</b>`+info;
@@ -2078,7 +2103,11 @@ function moodUI(){
  if(L!=null&&L!==lastLead&&lastLead!==null&&S.phase!=='over'){const q=S.players[L];setTimeout(()=>{say(q.name+' prend la tête !',{q:true});callout(q.name,'prend la tête !','c')},1300)}
  lastLead=L;
 }
-const _rd=render;render=function(){_rd();try{moodUI()}catch(e){}};
+function modeDeco(){if(!S)return;
+ if(S.game==='ballons'&&S.phase!=='over'){const g=$('#aimg');(S.bal||[]).forEach((n,k)=>{let x=0,y=0;if(n!==25){[x,y]=pt((R.t+R.o)/2,ORDER.indexOf(n)*18)}const c=['#ff3a5a','#3ab0ff','#ffd23a','#5ad85a'][k%4];g.insertAdjacentHTML('beforeend',`<g class="bln" style="--d:${k*.3}s"><path d="M${x} ${y+12} q-3 6 0 12" stroke="#fff" stroke-width="1" fill="none"/><ellipse cx="${x}" cy="${y}" rx="10" ry="12" fill="${c}" stroke="#fff" stroke-width="1.2"/><path d="M${x-2} ${y+11} l2 3 l2 -3z" fill="${c}"/><ellipse cx="${x-3.5}" cy="${y-4}" rx="2.5" ry="4" fill="#fff" opacity=".6"/></g>`)})}
+ if(S.game==='killer'){const add=(el,i)=>{const q=S.players[i];if(!el||!q)return;el.querySelectorAll('.kbad').forEach(x=>x.remove());el.insertAdjacentHTML('beforeend',`<u class="kbad${q.k?' on':''}">${q.k?'☠ ':''}n°${q.kn}</u>`)};
+  document.querySelectorAll('#strip .pl>span').forEach((el,i)=>add(el,i));document.querySelectorAll('#tvplayers .tvpn').forEach((el,i)=>add(el,i))}}
+const _rd=render;render=function(){_rd();try{moodUI()}catch(e){}try{modeDeco()}catch(e){}};
 const _hit=hit;
 hit=function(h){
  if(!$('#pint').hidden)introEnd();
@@ -2220,6 +2249,11 @@ function tourWin(){if(!S.tour||!T)return;const t=S.tour,m=T.R[t.r]&&T.R[t.r][t.k
 /* --- Interface --- */
 {
  const css=document.createElement('style');css.textContent=`
+.bln{animation:bln 2.4s ease-in-out infinite;animation-delay:var(--d);transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bln{50%{transform:translateY(-4px) rotate(4deg)}}
+.kbad{text-decoration:none;margin-left:6px;font-size:.75em;padding:.1em .5em;border-radius:99px;background:rgba(255,255,255,.12);font-weight:900;flex:none!important}
+.kbad.on{background:#a01a1a;color:#fff}
+
 #bandc{position:fixed;left:0;right:0;bottom:0;width:100%;height:34vh;z-index:0;pointer-events:none;display:none;-webkit-mask:linear-gradient(transparent,#000 40%);mask:linear-gradient(transparent,#000 40%)}
 html[data-band]:not([data-band=wave]) #bandc{display:block}
 html[data-band]:not([data-band=wave]) .tvwave{display:none}
