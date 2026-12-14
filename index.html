@@ -2044,7 +2044,8 @@ try{if('speechSynthesis' in window){pickV();speechSynthesis.onvoiceschanged=pick
 let vOK=false,vT=0;
 const hasV=()=>{try{return 'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined'}catch(e){return false}};
 const VST={show:{n:'Présentateur de stade',r:.94,p:.78},arcade:{n:'Arcade survoltée',r:1.18,p:1.45},epic:{n:'Bande-annonce épique',r:.82,p:.6},normal:{n:'Normale',r:1,p:1}};
-function mkU(t,o={}){const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';if(VV)u.voice=VV;const st=VST[P.vstyle||'show']||VST.show;u.rate=Math.min(2,(o.rate||1)*st.r);u.pitch=Math.max(.1,Math.min(2,(o.pitch||1)*st.p));u.volume=o.vol!=null?o.vol:1;return u}
+function pronFix(t){const D=(typeof P!=='undefined'&&P.pron)||{};let r=String(t);Object.keys(D).sort((a,b)=>b.length-a.length).forEach(k=>{if(!D[k])return;r=r.replace(new RegExp('(^|[^\\p{L}])('+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?=$|[^\\p{L}])','giu'),(m0,a)=>a+D[k])});return r}
+function mkU(t,o={}){t=pronFix(t);const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';if(VV)u.voice=VV;const st=VST[P.vstyle||'show']||VST.show;u.rate=Math.min(2,(o.rate||1)*st.r);u.pitch=Math.max(.1,Math.min(2,(o.pitch||1)*st.p));u.volume=o.vol!=null?o.vol:1;return u}
 function vUnlock(){if(vOK||!hasV()||!P.sound||P.voice===false)return;try{if(!VV)pickV();speechSynthesis.cancel();speechSynthesis.resume();const u=mkU(['Bienvenue dans l\'Arène !','Que la partie commence !','Préparez vos fléchettes !'][Math.floor(Math.random()*3)]);u.onstart=()=>{vOK=true};speechSynthesis.speak(u);setTimeout(()=>{vOK=true},1500)}catch(e){}}
 let vStat='Aucune annonce pour l’instant';
 function vShow(){const e=document.getElementById('pvstat');if(e)e.textContent=vStat}
@@ -2211,14 +2212,14 @@ showWin=function(){
 /* --- Modifier un joueur pendant la partie --- */
 let peI=-1,peAv=null;
 function peOpen(i){if(!S||!S.players[i])return;peI=i;const q=S.players[i];peAv=q.av;
- $('#pename').value=/^Joueur \d+$/.test(q.name)?'':q.name;$('#pename').placeholder=q.name;peDraw();openSheet('pe');setTimeout(()=>{try{$('#pename').focus()}catch(_){}},350)}
+ $('#pename').value=/^Joueur \d+$/.test(q.name)?'':q.name;$('#peprn').value=(P.pron||{})[q.name]||'';$('#pename').placeholder=q.name;peDraw();openSheet('pe');setTimeout(()=>{try{$('#pename').focus()}catch(_){}},350)}
 function peDraw(){const q=S.players[peI];$('#peav').innerHTML=avHTML(peAv);$('#peav').style.setProperty('--c',pcol(peI));
  const used=new Set(S.players.map((x,j)=>j===peI?'':wKey(x.name)));
  const rec=(P.recent||[]).filter(n=>!used.has(wKey(n))).slice(0,12);
  $('#perec').innerHTML=rec.length?`<p class="rch">Joueurs enregistrés</p><div class="rcl">${rec.map(n=>`<button data-pr="${esc(n)}"><span class="em">${avHTML(P.avBy[wKey(n)]||'🎯')}</span>${esc(n)}</button>`).join('')}</div>`:'';
  const ph=(P.photos||[]);$('#pephs').innerHTML=ph.length?`<p class="rch">Photos enregistrées</p><div class="peg">${ph.map(u=>`<button data-pp="${u}"><img class="pho" src="${u}" alt=""></button>`).join('')}</div>`:''}
 function peSave(){const q=S.players[peI];if(!q)return;const n=$('#pename').value.trim()||q.name;
- q.name=n;q.av=peAv;
+ q.name=n;q.av=peAv;{const pr=$('#peprn').value.trim();P.pron=P.pron||{};if(pr)P.pron[n]=pr;else delete P.pron[n]}
  if(P.names)P.names[peI]=n;if(P.avs)P.avs[peI]=peAv;if(cfg&&cfg.names){cfg.names[peI]=n;if(cfg.avs)cfg.avs[peI]=peAv}
  if(!/^Joueur \d+$/.test(n)){P.avBy=P.avBy||{};P.avBy[wKey(n)]=peAv;P.recent=[n].concat((P.recent||[]).filter(x=>wKey(x)!==wKey(n))).slice(0,24)}
  saveP();$('#hav').dataset.v='';render();closeSheet($('#sh-pe'));toast(n+' est prêt !');say('Bienvenue '+n+' !',{q:true})}
@@ -2316,7 +2317,8 @@ function tourWin(){if(!S.tour||!T)return;const t=S.tour,m=T.R[t.r]&&T.R[t.r][t.k
  else setTimeout(()=>{showTour([wi,t.r]);say(T.pl[wi].name+' passe au tour suivant')},450)}
 /* --- Interface --- */
 {
- const css=document.createElement('style');css.textContent=`
+ const css=document.createElement('style');css.textContent=`.prn{display:grid;grid-template-columns:1fr auto;gap:8px;margin:0 0 10px}.prn input{height:48px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:inherit;font:700 16px Manrope,sans-serif;padding:0 14px}.prn .sec{margin:0;padding:0 16px}
+
 .vpsel{width:100%;height:48px;border-radius:14px;background:rgba(255,255,255,.08);color:inherit;border:1px solid var(--line);padding:0 12px;font:800 16px Manrope,sans-serif;margin:0 0 8px}.vpn{margin-top:14px}.vpn summary{font:900 16px Unbounded,sans-serif;cursor:pointer;padding:10px 0}
 .vpr{display:grid;grid-template-columns:1fr repeat(4,48px);gap:6px;align-items:center;padding:8px 10px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line);margin-bottom:6px}
 .vpr.on{border-color:#3ad86a;background:rgba(58,216,106,.1)}.vpr b{display:block;font-weight:900}.vpr small{color:var(--mut);font-size:12px}
@@ -2543,13 +2545,13 @@ html .hero .odo{color:var(--g1);text-shadow:0 4px 0 color-mix(in srgb,var(--g3) 
  const pi0=document.createElement('div');pi0.id='pint';pi0.hidden=true;pi0.onclick=()=>{introEnd();setTimeout(()=>stepUp(S.cur),300)};document.body.appendChild(pi0);
 
  const pe=document.createElement('div');pe.className='sheet';pe.id='sh-pe';pe.hidden=true;
- pe.innerHTML='<div class="sb" style="width:min(100%,560px)"><h2>Modifier le joueur</h2><div class="pet"><div id="peav"></div><input id="pename" maxlength="16" placeholder="Prénom" aria-label="Prénom du joueur"></div><div class="phu"><label class="go">📷 Prendre une photo<input type="file" accept="image/*" capture="user" id="pecam" hidden></label><label class="sec">🖼️ Choisir dans les photos<input type="file" accept="image/*" id="pegal" hidden></label></div><div id="perec"></div><div id="pephs"></div><button class="go" id="pesave">Valider</button><button class="sec" data-close>Annuler</button></div>';
+ pe.innerHTML='<div class="sb" style="width:min(100%,560px)"><h2>Modifier le joueur</h2><div class="pet"><div id="peav"></div><input id="pename" maxlength="16" placeholder="Prénom" aria-label="Prénom du joueur"></div><div class="prn"><input id="peprn" maxlength="24" placeholder="Prononciation (ex. Brisse)" aria-label="Prononciation du prénom"><button class="sec" id="peprt">🔊 Écouter</button></div><div class="phu"><label class="go">📷 Prendre une photo<input type="file" accept="image/*" capture="user" id="pecam" hidden></label><label class="sec">🖼️ Choisir dans les photos<input type="file" accept="image/*" id="pegal" hidden></label></div><div id="perec"></div><div id="pephs"></div><button class="go" id="pesave">Valider</button><button class="sec" data-close>Annuler</button></div>';
  document.body.appendChild(pe);
  pe.addEventListener('click',e=>{if(e.target===pe||e.target.closest('[data-close]')){closeSheet(pe);return}
   const r=e.target.closest('[data-pr]');if(r){$('#pename').value=r.dataset.pr;peAv=P.avBy[wKey(r.dataset.pr)]||peAv;peDraw();return}
   const f=e.target.closest('[data-pp]');if(f){peAv='p:'+f.dataset.pp;peDraw()}});
  const peFile=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const u=await phLoad(f);P.photos=[u].concat((P.photos||[]).filter(x=>x!==u)).slice(0,16);try{saveP()}catch(_){}EMO.Photo=P.photos.map(x=>'p:'+x);peAv='p:'+u;peDraw()}catch(_){toast('Impossible de lire la photo')}e.target.value=''};
- $('#pecam').onchange=peFile;$('#pegal').onchange=peFile;$('#pesave').onclick=peSave;
+ $('#peprt').onclick=()=>{booted=true;const n=$('#pename').value.trim()||'Joueur',pr=$('#peprn').value.trim();try{speechSynthesis.cancel();speechSynthesis.speak(mkU('À vous, '+(pr||n)))}catch(e){}};$('#pecam').onchange=peFile;$('#pegal').onchange=peFile;$('#pesave').onclick=peSave;
  $('#pename').addEventListener('keydown',e=>{if(e.key==='Enter')peSave()});
  $('#hav').style.cursor='pointer';$('#hav').addEventListener('click',()=>S&&peOpen(S.cur));
  $('#strip').addEventListener('click',e=>{const c=e.target.closest('.pl');if(!c)return;peOpen([...c.parentElement.children].indexOf(c))});
