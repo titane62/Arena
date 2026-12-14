@@ -846,6 +846,8 @@ html,body{overflow-x:clip}#tv{overflow:clip!important}
  html:not([data-big]) .mode{grid-area:mode;align-self:start}
  html:not([data-big]) .sc{grid-area:sc;flex-direction:column;align-items:flex-end;justify-content:flex-end;align-self:end;margin-top:0}
  html:not([data-big]) .sl{padding-bottom:0}
+ html:not([data-big]) .sc{container-type:inline-size;width:100%;min-width:0;overflow:hidden}
+ html:not([data-big]) .sc .odo{font-size:min(32cqw,22vh)!important;max-width:100%}
  html:not([data-big]) .info{grid-area:info}html:not([data-big]) .bar{grid-area:bar}
 }
 @media(orientation:landscape) and (max-height:520px){html:not([data-big]) #hav{width:clamp(64px,22vh,100px);height:clamp(64px,22vh,100px);border-radius:20px}}
