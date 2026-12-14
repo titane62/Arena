@@ -852,7 +852,7 @@ html,body{overflow-x:clip}#tv{overflow:clip!important}
  html:not([data-big]) .hero{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"av who mode" "av sc sc" "info info info" "bar bar bar";column-gap:22px;align-items:start}
  html:not([data-big]) .hrow{display:contents}
  html:not([data-big]) #hav{grid-area:av;width:clamp(120px,24vh,240px);height:clamp(120px,24vh,240px);border-radius:30px;font-size:clamp(48px,9vh,90px);overflow:hidden;padding:5px;background:conic-gradient(from 210deg,var(--pc),#fff 18%,var(--pc) 40%,var(--pc));box-shadow:0 14px 40px var(--pcg),0 0 0 1px rgba(255,255,255,.15)}
- html:not([data-big]) #hav>*{width:100%;height:100%;border-radius:25px;overflow:hidden;display:grid;place-items:center}
+ html:not([data-big]) #hav>*:not(.mood){width:100%;height:100%;border-radius:25px;overflow:hidden;display:grid;place-items:center}
  html:not([data-big]) #hav .pho,html:not([data-big]) #hav img{border-radius:25px}
  html:not([data-big]) #hav .emj{font-size:clamp(70px,14vh,140px)}
  html:not([data-big]) .who{grid-area:who;align-self:start;padding-top:6px}
@@ -863,7 +863,7 @@ html,body{overflow-x:clip}#tv{overflow:clip!important}
  html:not([data-big]) .sc .odo{font-size:min(32cqw,22vh)!important;max-width:100%}
  html:not([data-big]) .info{grid-area:info}html:not([data-big]) .bar{grid-area:bar}
 }
-@media(orientation:landscape) and (max-height:520px){html:not([data-big]) #hav{width:clamp(64px,22vh,100px);height:clamp(64px,22vh,100px);border-radius:20px}}
+@media(orientation:landscape) and (max-height:520px){html:not([data-big]) .sl{display:none}html:not([data-big]) .hero{padding:10px 14px;row-gap:4px}html:not([data-big]) .sc .odo{font-size:min(30cqw,20vh)!important}html:not([data-big]) .info{font-size:12px}html:not([data-big]) .who b{font-size:18px}html:not([data-big]) .mode{font-size:11px;padding:4px 8px}html:not([data-big]) #hav{width:clamp(64px,22vh,100px);height:clamp(64px,22vh,100px);border-radius:20px}}
 [data-imm] header{position:fixed;left:0;right:0;top:0;transform:translateY(-115%);transition:transform .35s cubic-bezier(.2,1,.3,1)}
 [data-imm].hshow header{transform:none}
 [data-imm] #tv{height:100vh;height:100dvh;padding-top:calc(12px + env(safe-area-inset-top))}
@@ -1920,7 +1920,7 @@ $('#hmode').onclick=openSetup;
  bt.before(mkb('hmiss','Fléchette ratée','<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 8l8 8M16 8l-8 8"/></svg>',()=>hit(mk(0,0,'out'))));
  bt.before(mkb('hnx','Joueur suivant','<svg viewBox="0 0 24 24"><path d="M5 5l8 7-8 7z"/><path d="M17 5v14"/></svg><span>Suivant</span>',()=>{if(S.phase==='over')openSetup();else next()},'nxt'));}
 const bg=document.createElement('button');bg.className='ib';bg.id='bigb';bg.setAttribute('aria-label','Grand écran');
-const bigUI=()=>{const on=!!P.big;document.documentElement.toggleAttribute('data-big',on);{const b=$('#bw'),st=$('.stage');if(on){if(b.parentNode!==$('#tvbd'))$('#tvbd').appendChild(b)}else if(b.parentNode!==st)st.insertBefore(b,st.firstChild)}bg.setAttribute('aria-pressed',on);bg.innerHTML=on?'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 9h4M7 12h7" /></svg>':'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M9 11h6"/></svg>'};
+const bigUI=()=>{const on=!!P.big&&Math.min(innerWidth,innerHeight)>=560;document.documentElement.toggleAttribute('data-big',on);{const b=$('#bw'),st=$('.stage');if(on){if(b.parentNode!==$('#tvbd'))$('#tvbd').appendChild(b)}else if(b.parentNode!==st)st.insertBefore(b,st.firstChild)}bg.setAttribute('aria-pressed',on);if(!window.__bgR){window.__bgR=1;let t=0,last=null;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{const o=document.documentElement.hasAttribute('data-big'),n=!!P.big&&Math.min(innerWidth,innerHeight)>=560;if(o!==n){bigUI();try{render()}catch(_){}}},200)})}bg.innerHTML=on?'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 9h4M7 12h7" /></svg>':'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M9 11h6"/></svg>'};
 bg.onclick=()=>{P.big=!P.big;saveP();bigUI();
   try{const d=document.documentElement;if(P.big&&d.requestFullscreen&&!document.fullscreenElement)d.requestFullscreen().catch(()=>{});else if(!P.big&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
