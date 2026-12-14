@@ -833,6 +833,22 @@ html,body{overflow-x:clip}#tv{overflow:clip!important}
  .sheet .sb{max-height:94dvh;overflow:auto}
  #tour{padding:8px 12px}#tour h2{font-size:26px;margin:0 0 4px}.tbt .go,.tbt .sec{height:46px}
 }
+
+/* Grande photo du joueur en cours */
+@media(min-width:900px) and (orientation:landscape),(orientation:landscape) and (max-height:520px){
+ html:not([data-big]) .hero{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"av who mode" "av sc sc" "info info info" "bar bar bar";column-gap:22px;align-items:start}
+ html:not([data-big]) .hrow{display:contents}
+ html:not([data-big]) #hav{grid-area:av;width:clamp(120px,24vh,240px);height:clamp(120px,24vh,240px);border-radius:30px;font-size:clamp(48px,9vh,90px);overflow:hidden;padding:5px;background:conic-gradient(from 210deg,var(--pc),#fff 18%,var(--pc) 40%,var(--pc));box-shadow:0 14px 40px var(--pcg),0 0 0 1px rgba(255,255,255,.15)}
+ html:not([data-big]) #hav>*{width:100%;height:100%;border-radius:25px;overflow:hidden;display:grid;place-items:center}
+ html:not([data-big]) #hav .pho,html:not([data-big]) #hav img{border-radius:25px}
+ html:not([data-big]) #hav .emj{font-size:clamp(70px,14vh,140px)}
+ html:not([data-big]) .who{grid-area:who;align-self:start;padding-top:6px}
+ html:not([data-big]) .mode{grid-area:mode;align-self:start}
+ html:not([data-big]) .sc{grid-area:sc;flex-direction:column;align-items:flex-end;justify-content:flex-end;align-self:end;margin-top:0}
+ html:not([data-big]) .sl{padding-bottom:0}
+ html:not([data-big]) .info{grid-area:info}html:not([data-big]) .bar{grid-area:bar}
+}
+@media(orientation:landscape) and (max-height:520px){html:not([data-big]) #hav{width:clamp(64px,22vh,100px);height:clamp(64px,22vh,100px);border-radius:20px}}
 [data-imm] header{position:fixed;left:0;right:0;top:0;transform:translateY(-115%);transition:transform .35s cubic-bezier(.2,1,.3,1)}
 [data-imm].hshow header{transform:none}
 [data-imm] #tv{height:100vh;height:100dvh;padding-top:calc(12px + env(safe-area-inset-top))}
