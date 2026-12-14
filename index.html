@@ -2079,11 +2079,11 @@ const TROPH=[
 const TRI=Object.fromEntries(TROPH.map(t=>[t[0],t]));
 let trQ=[],trBusy=false;
 function award(q,id){const s=stOf(q);if(s.tr[id])return;s.tr[id]=Date.now();saveST();trQ.push([q,id]);if(!trBusy)setTimeout(nextTr,1700)}
-function nextTr(){const it=trQ.shift();if(!it){trBusy=false;return}trBusy=true;const[q,id]=it,t=TRI[id],el=$('#trq');
- el.innerHTML=`<div class="tri">${t[1]}</div><div><small>Trophée débloqué</small><b>${esc(t[2])}</b><span><span class="em">${avHTML(q.av)}</span>${esc(q.name)}</span></div>`;
+function nextTr(){const it=trQ.shift();if(!it){trBusy=false;return}trBusy=true;const[q,id,cu]=it,t=cu?['',cu.i,cu.t]:TRI[id],el=$('#trq');
+ el.innerHTML=`<div class="tri">${t[1]}</div><div><small>${cu?cu.s:'Trophée débloqué'}</small><b>${esc(t[2])}</b><span><span class="em">${avHTML(q.av)}</span>${esc(q.name)}</span></div>`;
  el.classList.remove('on');void el.offsetWidth;el.classList.add('on');
  [784,988,1175,1568].forEach((f,i)=>tone(f,.35,'triangle',.09,i*.09));tone(2093,.8,'sine',.06,.4);
- say('Trophée pour '+q.name+' : '+t[2],{q:true});
+ say(cu?(cu.v||t[2]):'Trophée pour '+q.name+' : '+t[2],{q:true});
  setTimeout(()=>{el.classList.remove('on');setTimeout(nextTr,600)},3600)}
 /* --- Accroches dans le jeu --- */
 
@@ -2206,11 +2206,61 @@ function peSave(){const q=S.players[peI];if(!q)return;const n=$('#pename').value
  if(P.names)P.names[peI]=n;if(P.avs)P.avs[peI]=peAv;if(cfg&&cfg.names){cfg.names[peI]=n;if(cfg.avs)cfg.avs[peI]=peAv}
  if(!/^Joueur \d+$/.test(n)){P.avBy=P.avBy||{};P.avBy[wKey(n)]=peAv;P.recent=[n].concat((P.recent||[]).filter(x=>wKey(x)!==wKey(n))).slice(0,24)}
  saveP();$('#hav').dataset.v='';render();closeSheet($('#sh-pe'));toast(n+' est prêt !');say('Bienvenue '+n+' !',{q:true})}
+
+/* --- Niveaux, défi du jour, combos, styles, meilleurs moments, progression --- */
+const lvlOf=xp=>Math.floor(Math.sqrt((xp||0)/40))+1;
+const lvlName=l=>l>=20?'Légende':l>=15?'Maître':l>=10?'Expert':l>=6?'Confirmé':l>=3?'Amateur':'Débutant';
+function banner(q,i,sm,t,v){trQ.push([q,'*',{i,s:sm,t,v}]);if(!trBusy)setTimeout(nextTr,1700)}
+function addXP(q,n){if(!q||!n||/^Joueur \d+$/.test(q.name)&&false)return;const s0=stOf(q),l0=lvlOf(s0.xp);s0.xp=(s0.xp||0)+n;const l1=lvlOf(s0.xp);saveST();
+ if(l1>l0){banner(q,'⬆️','Niveau supérieur','Niveau '+l1+' · '+lvlName(l1),q.name+' passe au niveau '+l1+' !');setTimeout(()=>{confetti(140,'#ffc24a');SFX.big()},1800);const sk=SKINS.find(k=>k.l===l1);if(sk)banner(q,'🎁','Récompense débloquée','Fléchettes '+sk.n,'Nouvelles fléchettes débloquées : '+sk.n)}}
+const DAILY=[
+ {t:'Réussir 3 triples 20',n:3,f:h=>h.n===20&&h.m===3},{t:'Toucher 5 fois le centre',n:5,f:h=>h.n===25},{t:'Réussir 10 doubles',n:10,f:h=>h.m===2&&h.n!==25},
+ {t:'Faire une volée de 100 points ou plus',n:1,v:t=>t>=100},{t:'Réussir 3 triples 19',n:3,f:h=>h.n===19&&h.m===3},{t:'Réussir 8 triples',n:8,f:h=>h.m===3},
+ {t:'Faire 3 volées de 60 points ou plus',n:3,v:t=>t>=60},{t:'Gagner une partie',n:1,w:1},{t:'Jouer 3 parties',n:3,g:1},{t:'Toucher le plein centre',n:1,f:h=>h.ring==='db'},
+ {t:'Éclater 10 ballons',n:10,f:h=>S.game==='ballons'&&h.ok},{t:'Réussir 5 triples 18',n:5,f:h=>h.n===18&&h.m===3}];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function daily(){const d=today();if(!P.daily||P.daily.d!==d){let h=0;for(const c of d)h=(h*31+c.charCodeAt(0))>>>0;P.daily={d,i:h%DAILY.length,c:0,done:false};saveP()}return P.daily}
+function dailyAdd(q,k){const D=daily();if(D.done)return;D.c=Math.min(DAILY[D.i].n,D.c+(k||1));
+ if(D.c>=DAILY[D.i].n){D.done=true;const y=new Date(Date.now()-864e5),yd=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();P.streak=P.streak&&P.streak.last===yd?{last:D.d,n:P.streak.n+1}:(P.streak&&P.streak.last===D.d?P.streak:{last:D.d,n:1});
+  banner(q,'🔥','Défi du jour réussi',DAILY[D.i].t+' · série '+P.streak.n+' jour'+(P.streak.n>1?'s':''),'Défi du jour réussi ! Série de '+P.streak.n+' jours');setTimeout(()=>{fireworks(3000);confetti(220,'#ff8a00')},1800);addXP(q,100)}
+ else if(DAILY[D.i].n>1)toast('🎯 Défi du jour : '+D.c+' / '+DAILY[D.i].n);saveP()}
+const SKINS=[{id:'classic',n:'Classiques',l:1},{id:'carbone',n:'Carbone',l:3},{id:'or',n:'Or',l:6},{id:'neon',n:'Néon',l:10},{id:'diamant',n:'Diamant',l:15}];
+const maxLvl=()=>Math.max(1,...Object.values(ST.p).map(s=>lvlOf(s.xp)));
+function skinSet(id){const sk=SKINS.find(k=>k.id===id)||SKINS[0];if(sk.l>maxLvl()){toast('Débloqué au niveau '+sk.l);return}P.skin=sk.id;saveP();document.documentElement.dataset.skin=sk.id;skinUI()}
+function skinUI(){const el=document.getElementById('pskin');if(!el)return;const ml=maxLvl();el.innerHTML=SKINS.map(k=>`<button data-sk="${k.id}" aria-pressed="${(P.skin||'classic')===k.id}"${k.l>ml?' class="lk"':''}>${k.l>ml?'🔒 ':''}${k.n}${k.l>ml?`<small>niv. ${k.l}</small>`:''}</button>`).join('')}
+document.documentElement.dataset.skin=P.skin||'classic';
+const _hit2=hit;
+hit=function(h){
+ const pi=S?S.cur:0,b=S?S.turn.length:0;_hit2(h);if(!S||S.turn.length===b)return;
+ const p=S.players[pi],n3=S.turn.length===3,tot=turnTot(),bust=S.bust,D=daily(),C=DAILY[D.i];
+ let xp=1;if(h.ok)xp+=2;if(h.ring!=='out'){if(h.m===3)xp+=5;else if(h.m===2)xp+=3;if(h.n===25)xp+=h.m===2?8:4}
+ if(n3&&!bust){if(tot>=180)xp+=100;else if(tot>=140)xp+=30;else if(tot>=100)xp+=15;
+  if(tot>=60&&h.ring!=='out')(S.hl=S.hl||[]).push({nm:p.name,c:pcol(pi),tot,d:S.turn.map(t=>({n:t.n,m:t.m,ring:t.ring,x:t.x,y:t.y,lab:t.lab}))})}
+ if((p.combo||0)>=3){xp+=p.combo*5;setTimeout(()=>{callout('COMBO ×'+p.combo+' !',p.combo>=5?'Inarrêtable !':'Ça chauffe !','c');say('Combo !',{q:true});flashS(TH.g[1])},1250)}
+ addXP(p,xp);
+ if(!D.done&&C.f&&h.ring!=='out'&&C.f(h))dailyAdd(p);
+ if(!D.done&&C.v&&n3&&!bust&&C.v(tot))dailyAdd(p);
+};
+const _sw2=showWin;
+showWin=function(){const fresh=!doneG.has(S.gid);_sw2();if(!fresh)return;const w=S.players[S.winner],D=daily(),C=DAILY[D.i];
+ if(S.players.length>1)addXP(w,60);S.players.forEach(q=>addXP(q,20));
+ if(!D.done&&C.w&&S.players.length>1)dailyAdd(w);if(!D.done&&C.g)dailyAdd(w);
+ if(isX01()||S.game==='countup')S.players.forEach(q=>{if(q.darts>=3){const s0=stOf(q);s0.h=(s0.h||[]).concat({t:Date.now(),a:Math.round(q.scored/q.darts*30)/10}).slice(-30)}});saveST();
+ const H=(S.hl||[]).sort((a,b)=>b.tot-a.tot).slice(0,3);if(H.length&&P.hl!==false)setTimeout(()=>hlShow(H),4200)};
+function hlShow(H){const o=$('#hlo');let base='';try{const c=board.cloneNode(true);c.querySelectorAll('defs,#fxl,#darts,#aimg,#luckg,#fl,#leds,.aim').forEach(x=>x.remove());c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));base=c.innerHTML}catch(e){}
+ o.innerHTML=`<h2>Meilleurs moments</h2><div class="hlr">${H.map((v,i)=>`<div class="hlc" style="--c:${v.c};--k:${i}"><svg viewBox="-250 -250 500 500">${base}${v.d.map((d,j)=>d.ring==='out'?'':`<g class="hld" style="--j:${i*2.6+j*.8+.6}s"><circle cx="${d.x}" cy="${d.y}" r="16" fill="none" stroke="#fff" stroke-width="5" class="hlp"/>${DART(v.c).replace('<svg ',`<svg x="${d.x-14}" y="${d.y-104}" width="28" height="105" `)}</g>`).join('')}</svg><b>${v.tot}</b><span>${esc(v.nm)}</span><small>${v.d.map(d=>d.ring==='out'?'Raté':d.lab).join(' · ')}</small></div>`).join('')}</div><button class="go" id="hlx">Fermer</button>`;
+ o.hidden=false;requestAnimationFrame(()=>o.classList.add('on'));say('Les meilleurs moments de la partie',{q:true});
+ H.forEach((v,i)=>v.d.forEach((d,j)=>setTimeout(()=>{if(!o.hidden)tone(600+j*200,.25,'triangle',.06)},(i*2.6+j*.8+.6)*1000)));
+ $('#hlx').onclick=()=>{o.classList.remove('on');setTimeout(()=>{o.hidden=true;o.innerHTML=''},400)}}
+function chart(h){if(!h||h.length<2)return'<p class="rkempty">Encore une partie pour voir la courbe.</p>';const W=300,Hh=90,mx=Math.max(...h.map(x=>x.a))*1.1||1,pts=h.map((x,i)=>[i/(h.length-1)*W,Hh-x.a/mx*Hh]);
+ return`<svg viewBox="-4 -6 ${W+8} ${Hh+12}" class="chs"><path d="M${pts.map(p=>p.join(' ')).join('L')}" fill="none" stroke="var(--b1)" stroke-width="3" stroke-linejoin="round"/><path d="M0 ${Hh}L${pts.map(p=>p.join(' ')).join('L')}L${W} ${Hh}Z" fill="var(--b1)" opacity=".15"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#fff"/>`).join('')}</svg>`}
 /* --- Classement --- */
 let rkTab='rank';
 function rankUI(){
  const L=Object.values(ST.p).filter(s=>s.g>0).sort((a,b)=>b.w-a.w||(b.w/b.g)-(a.w/a.g)||b.best-a.best);
- $('#rktabs').innerHTML=`<button data-t="rank" aria-pressed="${rkTab==='rank'}">Classement</button><button data-t="tro" aria-pressed="${rkTab==='tro'}">Trophées</button>`;
+ $('#rktabs').innerHTML=`<button data-t="rank" aria-pressed="${rkTab==='rank'}">Classement</button><button data-t="tro" aria-pressed="${rkTab==='tro'}">Trophées</button><button data-t="lvl" aria-pressed="${rkTab==='lvl'}">Niveaux et défi</button><button data-t="prog" aria-pressed="${rkTab==='prog'}">Progression</button>`;
+ if(rkTab==='lvl'){const D=daily(),C=DAILY[D.i],Ls=Object.values(ST.p).sort((a,b)=>(b.xp||0)-(a.xp||0));$('#rkbody').innerHTML=`<div class="dly${D.done?' ok':''}"><span>🎯 Défi du jour</span><b>${C.t}</b><div class="dbar"><i style="width:${D.c/C.n*100}%"></i></div><small>${D.done?'Réussi ! ✅':D.c+' / '+C.n}${P.streak?' · série de '+P.streak.n+' jour'+(P.streak.n>1?'s':'')+' 🔥':''}</small></div>`+Ls.map((s0,i)=>{const l=lvlOf(s0.xp),a=Math.pow(l-1,2)*40,b2=Math.pow(l,2)*40;return`<div class="lvr" style="animation-delay:${i*.05}s"><span class="em">${avHTML(s0.av)}</span><div><b>${esc(s0.n)}</b><small>Niveau ${l} · ${lvlName(l)} · ${s0.xp||0} XP</small><div class="dbar"><i style="width:${((s0.xp||0)-a)/(b2-a)*100}%"></i></div></div></div>`}).join('');return}
+ if(rkTab==='prog'){const Ls=Object.values(ST.p).filter(s0=>s0.h&&s0.h.length);$('#rkbody').innerHTML=Ls.length?Ls.map(s0=>`<div class="trp"><div class="trh"><span class="em">${avHTML(s0.av)}</span><b>${esc(s0.n)}</b><small>moyenne : ${s0.h[s0.h.length-1].a}</small></div>${chart(s0.h)}</div>`).join(''):'<p class="rkempty">Jouez des parties de 501, 301 ou Score max pour suivre votre progression.</p>';return}
  if(!L.length){$('#rkbody').innerHTML='<p class="rkempty">Jouez une partie pour remplir le classement.</p>';return}
  if(rkTab==='rank')$('#rkbody').innerHTML=`<div class="rkt"><div class="rkh"><span>#</span><span>Joueur</span><span>Victoires</span><span>Parties</span><span>Moyenne</span><span>Record</span><span>180</span></div>${L.map((s,i)=>`<div class="rkr" style="animation-delay:${i*.06}s"><span class="rkm">${['🥇','🥈','🥉'][i]||i+1}</span><span class="rkn"><span class="em">${avHTML(s.av)}</span>${esc(s.n)}</span><span><b>${s.w}</b></span><span>${s.g}</span><span>${s.d?fr(s.sc/s.d*3,1):'–'}</span><span>${s.best||'–'}</span><span>${s.n180||0}</span></div>`).join('')}</div>`;
  else $('#rkbody').innerHTML=L.map((s,i)=>{const n=TROPH.filter(t=>s.tr[t[0]]).length;return`<div class="trp" style="animation-delay:${i*.06}s"><div class="trh"><span class="em">${avHTML(s.av)}</span><b>${esc(s.n)}</b><small>${n} / ${TROPH.length}</small></div><div class="trg">${TROPH.map(t=>`<button class="${s.tr[t[0]]?'on':''}" data-tt="${esc(t[2]+' : '+t[3])}">${s.tr[t[0]]?t[1]:'🔒'}</button>`).join('')}</div></div>`}).join('');
@@ -2249,6 +2299,35 @@ function tourWin(){if(!S.tour||!T)return;const t=S.tour,m=T.R[t.r]&&T.R[t.r][t.k
 /* --- Interface --- */
 {
  const css=document.createElement('style');css.textContent=`
+#pskin{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#pskin button{min-height:48px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-weight:800;font-size:13px;display:grid;place-items:center;line-height:1.1}
+#pskin button small{font-size:10px;color:var(--mut)}#pskin button.lk{opacity:.5}
+#pskin button[aria-pressed=true]{background:linear-gradient(135deg,var(--b1),var(--b2));border:0;color:#fff}
+@media(max-width:600px){#pskin{grid-template-columns:repeat(3,1fr)}#rktabs{flex-wrap:wrap}#rktabs button{flex:1 1 45%}}
+html[data-skin=carbone] .sd svg,html[data-skin=carbone] .fly svg{filter:grayscale(1) brightness(.75) contrast(1.5)}
+html[data-skin=or] .sd svg,html[data-skin=or] .fly svg{filter:sepia(1) saturate(5) hue-rotate(-12deg) brightness(1.08) drop-shadow(0 0 4px rgba(255,200,60,.8))}
+html[data-skin=neon] .sd svg,html[data-skin=neon] .fly svg{filter:saturate(2.2) brightness(1.2) drop-shadow(0 0 4px #0ff) drop-shadow(0 0 9px #f0f)}
+html[data-skin=diamant] .sd svg,html[data-skin=diamant] .fly svg{filter:saturate(.3) brightness(1.6) hue-rotate(170deg) drop-shadow(0 0 6px #fff) drop-shadow(0 0 12px #9ef)}
+.dly{padding:16px;border-radius:20px;background:linear-gradient(135deg,rgba(255,138,0,.25),rgba(255,51,72,.15));border:1px solid rgba(255,160,60,.5);margin-bottom:12px;display:grid;gap:6px}
+.dly span{font-weight:800;color:#ffb35a;font-size:13px}.dly b{font:900 20px Unbounded,sans-serif}.dly small{color:var(--mut);font-weight:700}.dly.ok{border-color:#3ad86a;background:linear-gradient(135deg,rgba(58,216,106,.25),rgba(0,0,0,.1))}
+.dbar{height:10px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}.dbar i{display:block;height:100%;background:linear-gradient(90deg,var(--b1),var(--b2));border-radius:9px}
+.lvr{display:flex;gap:12px;align-items:center;padding:10px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line);margin-bottom:8px;animation:tagin .5s both}
+.lvr>div{flex:1;display:grid;gap:4px}.lvr small{color:var(--mut);font-weight:700}.lvr .em{width:44px;height:44px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:24px;flex:none}
+.lvr .em svg,.lvr .em img{width:100%;height:100%}
+.chs{width:100%;height:auto;display:block}
+#hlo{position:fixed;inset:0;z-index:84;display:grid;grid-template-rows:auto 1fr auto;gap:10px;padding:calc(18px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 0%,rgba(255,194,74,.25),transparent 60%),rgba(4,5,10,.96);opacity:0;transition:opacity .4s;justify-items:center}
+#hlo[hidden]{display:none}#hlo.on{opacity:1}
+#hlo h2{margin:0;font:900 clamp(28px,4.5vw,52px) Unbounded,sans-serif;color:#ffc24a;text-shadow:0 0 30px rgba(255,194,74,.6)}
+.hlr{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;width:100%;overflow:auto}
+.hlc{flex:0 1 min(30vw,46vh);display:grid;justify-items:center;gap:4px;padding:12px;border-radius:22px;background:rgba(255,255,255,.05);border:2px solid var(--c);box-shadow:0 0 30px color-mix(in srgb,var(--c) 40%,transparent);animation:tagin .6s both;animation-delay:calc(var(--k)*.2s)}
+.hlc svg{width:100%;aspect-ratio:1;overflow:visible}.hlc b{font:900 clamp(30px,4vw,48px) Unbounded,sans-serif;color:#fff}.hlc span{font-weight:800}.hlc small{color:var(--mut);font-weight:700}
+.hld{opacity:0;animation:hld .9s cubic-bezier(.2,1.5,.3,1) forwards;animation-delay:var(--j)}
+@keyframes hld{0%{opacity:0;transform:translateY(-120px) scale(2.2)}60%{opacity:1}100%{opacity:1;transform:none}}
+.hlp{animation:hlp 1.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes hlp{from{transform:scale(.3);opacity:1}to{transform:scale(2);opacity:0}}
+#hlo .go{width:min(100%,420px)}
+@media(orientation:portrait){.hlc{flex-basis:min(70vw,30vh)}}
+
 .bln{animation:bln 2.4s ease-in-out infinite;animation-delay:var(--d);transform-box:fill-box;transform-origin:50% 100%}
 @keyframes bln{50%{transform:translateY(-4px) rotate(4deg)}}
 .kbad{text-decoration:none;margin-left:6px;font-size:.75em;padding:.1em .5em;border-radius:99px;background:rgba(255,255,255,.12);font-weight:900;flex:none!important}
@@ -2414,6 +2493,10 @@ html .hero .odo{color:var(--g1);text-shadow:0 4px 0 color-mix(in srgb,var(--g3) 
 
  const fmtSet=f=>{P.fmt=f;saveP();const m=document.getElementById('vpm');m.setAttribute('content',f==='phone'?'width=430,viewport-fit=cover':f==='tab'?'width=1180,viewport-fit=cover':'width=device-width,initial-scale=1,viewport-fit=cover');document.querySelectorAll('#pfmt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));setTimeout(()=>{try{reDarts()}catch(_){}dispatchEvent(new Event('resize'))},300);toast(f==='phone'?'Format téléphone':f==='tab'?'Format tablette':'Format automatique')};
  document.querySelectorAll('#pfmt button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.f===(P.fmt||'auto'));b.onclick=()=>fmtSet(b.dataset.f)});
+ const hl=document.createElement('div');hl.id='hlo';hl.hidden=true;document.body.appendChild(hl);
+ $('#pthm').insertAdjacentHTML('beforebegin','<div class="fmtc"><p>Style des fléchettes · débloqués en montant de niveau</p><div id="pskin"></div></div>');skinUI();
+ $('#pskin').onclick=e=>{const b=e.target.closest('[data-sk]');if(b)skinSet(b.dataset.sk)};
+ setTimeout(()=>{const D=daily();if(!D.done)toast('🎯 Défi du jour : '+DAILY[D.i].t)},3500);
  const tq=document.createElement('div');tq.id='trq';tq.setAttribute('role','status');document.body.appendChild(tq);
  const sh=document.createElement('div');sh.className='sheet';sh.id='sh-rank';sh.hidden=true;sh.innerHTML='<div class="sb" style="width:min(100%,820px)"><h2>Classement et trophées</h2><div id="rktabs"></div><div id="rkbody"></div><button class="sec" id="rkreset">Remettre le classement à zéro</button><button class="sec" data-close>Fermer</button></div>';document.body.appendChild(sh);
  sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('[data-close]'))closeSheet(sh)});
@@ -2429,8 +2512,8 @@ html .hero .odo{color:var(--g1);text-shadow:0 4px 0 color-mix(in srgb,var(--g3) 
  rk.onclick=()=>{closeSheet($('#sh-menu'));setTimeout(()=>{rankUI();openSheet('rank')},320)};
  const tb2=document.createElement('button');tb2.className='sec';tb2.id='ptourb';tb2.style.margin='0 0 10px';tb2.textContent='🏟️ Tableau du tournoi';rk.after(tb2);
  tb2.onclick=()=>{closeSheet($('#sh-menu'));setTimeout(()=>showTour(null),320)};
- const _mo=$('#menu').onclick;$('#menu').onclick=()=>{_mo();$('#ptourb').hidden=!T;$('#pvoice').checked=P.voice!==false;pickV();vShow();$('#pwalk').checked=P.walkon!==false;$('#pintro').checked=P.intro!==false;$('#pswap').checked=P.swap!==false;$('#pzoom').checked=P.zoom!==false};
- $('#psnd').closest('label').insertAdjacentHTML('afterend','<label class="tg"><span>Commentateur vocal<small>Annonce chaque fléchette, les volées et le joueur suivant à voix haute</small></span><input type="checkbox" id="pvoice"></label><label class="tg"><span>Loupe sur la fléchette<small>Montre en grand l\'endroit où la fléchette s\'est plantée</small></span><input type="checkbox" id="pzoom"></label><label class="tg"><span>Changement de joueur animé<small>La cible disparaît et réapparaît avec un effet à chaque joueur</small></span><input type="checkbox" id="pswap"></label><label class="tg"><span>Présentation des joueurs<small>Chaque joueur apparaît en grand avec sa tête au début de la partie</small></span><input type="checkbox" id="pintro"></label><label class="tg"><span>Musiques d\'entrée<small>Chaque joueur entre en scène avec sa musique, comme les pros</small></span><input type="checkbox" id="pwalk"></label>');
+ const _mo=$('#menu').onclick;$('#menu').onclick=()=>{_mo();skinUI();$('#ptourb').hidden=!T;$('#pvoice').checked=P.voice!==false;pickV();vShow();$('#pwalk').checked=P.walkon!==false;$('#pintro').checked=P.intro!==false;$('#pswap').checked=P.swap!==false;$('#pzoom').checked=P.zoom!==false};
+ $('#psnd').closest('label').insertAdjacentHTML('afterend','<label class="tg"><span>Commentateur vocal<small>Annonce chaque fléchette, les volées et le joueur suivant à voix haute</small></span><input type="checkbox" id="pvoice"></label><label class="tg"><span>Zoom sur la fléchette<small>Zoome sur la cible à l\'endroit où la fléchette s\'est plantée</small></span><input type="checkbox" id="pzoom"></label><label class="tg"><span>Changement de joueur animé<small>La cible disparaît et réapparaît avec un effet à chaque joueur</small></span><input type="checkbox" id="pswap"></label><label class="tg"><span>Présentation des joueurs<small>Chaque joueur apparaît en grand avec sa tête au début de la partie</small></span><input type="checkbox" id="pintro"></label><label class="tg"><span>Musiques d\'entrée<small>Chaque joueur entre en scène avec sa musique, comme les pros</small></span><input type="checkbox" id="pwalk"></label>');
  $('#pwalk').closest('label').insertAdjacentHTML('afterend','<label class="tg"><span>Style du commentateur<small>Change le ton : stade, arcade, bande-annonce</small></span><select id="pvsty" style="max-width:52%;height:40px;border-radius:12px;background:rgba(255,255,255,.08);color:inherit;border:1px solid var(--line);padding:0 8px;font:700 14px Manrope,sans-serif"></select></label><label class="tg"><span>Voix du commentateur<small>Les voix ★ sont les plus naturelles</small></span><select id="pvsel" style="max-width:52%;height:40px;border-radius:12px;background:rgba(255,255,255,.08);color:inherit;border:1px solid var(--line);padding:0 8px;font:700 14px Manrope,sans-serif"></select></label><button class="sec" id="pvtest" style="margin:8px 0 4px">🔊 Tester la voix du commentateur</button><p id="pvstat" style="font-size:13px;color:var(--mut);margin:4px 2px 10px"></p>');$('#pvsty').innerHTML=Object.entries(VST).map(([k,v])=>`<option value="${k}"${(P.vstyle||'show')===k?' selected':''}>${v.n}</option>`).join('');$('#pvsty').onchange=e=>{P.vstyle=e.target.value;saveP();booted=true;try{speechSynthesis.cancel();speechSynthesis.speak(mkU('Triple vingt ! Cent... quatre-vingts !!!',{rate:.85}))}catch(_){}};vSel();$('#pvsel').onchange=e=>{P.vname=e.target.value;saveP();pickV();booted=true;try{speechSynthesis.cancel();speechSynthesis.speak(mkU('Bonsoir, je suis votre commentateur. Triple vingt !'))}catch(_){}};$('#pvtest').onclick=()=>{booted=true;if(!hasV()){toast('La voix n\'est pas disponible dans ce navigateur');return}if(!P.sound){toast('Activez d\'abord les effets sonores');return}try{if(!VV)pickV();speechSynthesis.cancel();speechSynthesis.resume();speechSynthesis.speak(mkU('Triple vingt ! Cent quatre-vingts !'));vOK=true;const n=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang)).length;toast(n?'Voix française trouvée':'Aucune voix française listée, essai avec la voix par défaut')}catch(e){toast('Erreur de voix : '+e.message)}};
 $('#pvoice').onchange=e=>{P.voice=e.target.checked;saveP();if(P.voice){booted=true;say('Commentateur activé')}else try{speechSynthesis.cancel()}catch(_){}};
  $('#pzoom').onchange=e=>{P.zoom=e.target.checked;saveP()};$('#pswap').onchange=e=>{P.swap=e.target.checked;saveP()};$('#pintro').onchange=e=>{P.intro=e.target.checked;saveP()};$('#pwalk').onchange=e=>{P.walkon=e.target.checked;saveP();if(P.walkon)playWalk(0)};
