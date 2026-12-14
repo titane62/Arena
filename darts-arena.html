@@ -2094,7 +2094,7 @@ const TROPH=[
 ];
 const TRI=Object.fromEntries(TROPH.map(t=>[t[0],t]));
 let trQ=[],trBusy=false;
-function award(q,id){const s=stOf(q);if(s.tr[id])return;s.tr[id]=Date.now();saveST();trQ.push([q,id]);if(!trBusy)setTimeout(nextTr,1700)}
+function award(q,id){if(q.bot!=null||(typeof BOTRE!=='undefined'&&BOTRE.test(q.name||'')))return;const s=stOf(q);if(s.tr[id])return;s.tr[id]=Date.now();saveST();trQ.push([q,id]);if(!trBusy)setTimeout(nextTr,1700)}
 function nextTr(){const it=trQ.shift();if(!it){trBusy=false;return}trBusy=true;const[q,id,cu]=it,t=cu?['',cu.i,cu.t]:TRI[id],el=$('#trq');
  el.innerHTML=`<div class="tri">${t[1]}</div><div><small>${cu?cu.s:'Trophée débloqué'}</small><b>${esc(t[2])}</b><span><span class="em">${avHTML(q.av)}</span>${esc(q.name)}</span></div>`;
  el.classList.remove('on');void el.offsetWidth;el.classList.add('on');
@@ -2202,7 +2202,7 @@ showWin=function(){
  say((S.players.length>1?'Victoire de ':'Bravo ')+w.name+' !',{rate:.95});
  setTimeout(()=>playWalk(w.walk),900);
  if(doneG.has(S.gid))return;doneG.add(S.gid);
- S.players.forEach((q,i)=>{const s=stOf(q);s.g++;if(xc){s.d+=q.darts;s.sc+=q.scored;s.best=Math.max(s.best,q.best||0)}s.n180+=q.n180||0;s.co=Math.max(s.co,q.co||0);
+ S.players.forEach((q,i)=>{if(q.bot!=null)return;const s=stOf(q);s.g++;if(xc){s.d+=q.darts;s.sc+=q.scored;s.best=Math.max(s.best,q.best||0)}s.n180+=q.n180||0;s.co=Math.max(s.co,q.co||0);
   if(i===wi&&S.players.length>1){s.w++;award(q,'win1');if(s.w>=10)award(q,'win10');if(!q.nmiss)award(q,'nomiss')}
   if(s.g>=20)award(q,'game20')});
  saveST();
@@ -2227,7 +2227,7 @@ function peSave(){const q=S.players[peI];if(!q)return;const n=$('#pename').value
 const lvlOf=xp=>Math.floor(Math.sqrt((xp||0)/40))+1;
 const lvlName=l=>l>=20?'Légende':l>=15?'Maître':l>=10?'Expert':l>=6?'Confirmé':l>=3?'Amateur':'Débutant';
 function banner(q,i,sm,t,v){trQ.push([q,'*',{i,s:sm,t,v}]);if(!trBusy)setTimeout(nextTr,1700)}
-function addXP(q,n){if(!q||!n||/^Joueur \d+$/.test(q.name)&&false)return;const s0=stOf(q),l0=lvlOf(s0.xp);s0.xp=(s0.xp||0)+n;const l1=lvlOf(s0.xp);saveST();
+function addXP(q,n){if(!q||q.bot!=null||BOTRE.test(q.name||'')||!n||/^Joueur \d+$/.test(q.name)&&false)return;const s0=stOf(q),l0=lvlOf(s0.xp);s0.xp=(s0.xp||0)+n;const l1=lvlOf(s0.xp);saveST();
  if(l1>l0){banner(q,'⬆️','Niveau supérieur','Niveau '+l1+' · '+lvlName(l1),q.name+' passe au niveau '+l1+' !');setTimeout(()=>{confetti(140,'#ffc24a');SFX.big()},1800);const sk=SKINS.find(k=>k.l===l1);if(sk)banner(q,'🎁','Récompense débloquée','Fléchettes '+sk.n,'Nouvelles fléchettes débloquées : '+sk.n)}}
 const DAILY=[
  {t:'Réussir 3 triples 20',n:3,f:h=>h.n===20&&h.m===3},{t:'Toucher 5 fois le centre',n:5,f:h=>h.n===25},{t:'Réussir 10 doubles',n:10,f:h=>h.m===2&&h.n!==25},
@@ -2852,6 +2852,9 @@ const _hb=hitBig;hitBig=function(h,col,rel){_hb(h,col,rel);try{if(rel!==false&&h
 
 
 /* ===== Ordinateur, handicap, manches, équipes, soirée, roue, ligue, carte de chaleur, bilan ===== */
+const BOTN=['Robo Nono','Robo Max','Cyber Léo','Turbo Zed','Méga Titan'],BOTC=['#3ad86a','#2fb6ff','#ffb000','#ff5a2a','#c84aff'];
+const BOTRE=/^(Ordinateur|Robo |Cyber |Turbo |Méga )/;
+function botAv(l){const c=BOTC[l]||'#2fb6ff';const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="g" cx="50%" cy="35%"><stop offset="0" stop-color="#3a4250"/><stop offset="1" stop-color="#0c0f14"/></radialGradient><linearGradient id="m" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#eef2f7"/><stop offset=".5" stop-color="#9aa4b2"/><stop offset="1" stop-color="#5a6472"/></linearGradient></defs><rect width="100" height="100" fill="url(#g)"/><line x1="50" y1="8" x2="50" y2="22" stroke="#9aa4b2" stroke-width="3"/><circle cx="50" cy="8" r="5" fill="${c}"/><rect x="20" y="22" width="60" height="50" rx="14" fill="url(#m)" stroke="#2a2f38" stroke-width="2"/><rect x="12" y="38" width="8" height="18" rx="3" fill="#5a6472"/><rect x="80" y="38" width="8" height="18" rx="3" fill="#5a6472"/><rect x="28" y="32" width="44" height="20" rx="9" fill="#0b0e14"/><circle cx="40" cy="42" r="6" fill="${c}"/><circle cx="60" cy="42" r="6" fill="${c}"/><circle cx="41.5" cy="40.5" r="2" fill="#fff"/><circle cx="61.5" cy="40.5" r="2" fill="#fff"/><rect x="36" y="58" width="28" height="6" rx="3" fill="#2a2f38"/><path d="M38 58v6M44 58v6M50 58v6M56 58v6M62 58v6" stroke="${c}" stroke-width="1.5"/><rect x="26" y="76" width="48" height="24" rx="8" fill="url(#m)"/><circle cx="50" cy="88" r="6" fill="${c}"/></svg>`;return'p:data:image/svg+xml;base64,'+btoa(svg)}
 const BOTL=[{n:'Débutant',s:.34},{n:'Amateur',s:.22},{n:'Bon joueur',s:.14},{n:'Expert',s:.09},{n:'Champion du monde',s:.055}];
 function segAt(x,y){const r=Math.hypot(x,y);if(r<=R.db)return{n:25,m:2,ring:'db'};if(r<=R.b)return{n:25,m:1,ring:'b'};if(r>R.d)return{n:0,m:0,ring:'out'};
  let a=Math.atan2(y,x)*180/Math.PI+90;a=(a%360+360)%360;const n=ORDER[Math.round(a/18)%20];
@@ -2870,28 +2873,29 @@ function botTick(){if(!S||botBusy||S.phase==='over'||RM2.on)return;const p=S.pla
  if(Date.now()<(S.lock||0)+400)return;botBusy=true;
  setTimeout(()=>{botBusy=false;if(!S||S.phase!=='play'||S.players[S.cur]!==p)return;const[n,m]=botAim(p),[ax,ay]=aimPt(n,m),sg=BOTL[p.bot].s*R.d,x=ax+gauss()*sg,y=ay+gauss()*sg,sgm=segAt(x,y);hit(mk(sgm.n,sgm.m,sgm.ring,x,y))},1100+Math.random()*500)}
 setInterval(botTick,350);
+Object.keys(ST.p).forEach(k=>{if(BOTRE.test(ST.p[k].n||k))delete ST.p[k]});saveST();if(P.recent)P.recent=P.recent.filter(n=>!BOTRE.test(n));if(P.avBy)Object.keys(P.avBy).forEach(k=>{if(BOTRE.test(k)||/^(robo|cyber|turbo|méga) /.test(k))delete P.avBy[k]});
 /* sessions et manches */
 let LEGS=null;const SESS={g:[],start:Date.now()};
 /* stats supplémentaires */
 const _hit4=hit;hit=function(h){const pi=S?S.cur:0,b=S?S.turn.length:0;_hit4(h);if(!S||S.turn.length===b)return;const p=S.players[pi];
  if(p.bot==null&&h.ring!=='out'){const s0=stOf(p);s0.hm=(s0.hm||[]).concat([[Math.round(h.x),Math.round(h.y)]]).slice(-400)}
- if(S.turn.length===3&&!S.bust&&(isX01()||S.game==='countup')){const t=turnTot(),s0=stOf(p);if(t>=100)s0.t100=(s0.t100||0)+1;if(t>=140)s0.t140=(s0.t140||0)+1}
+ if(p.bot==null&&S.turn.length===3&&!S.bust&&(isX01()||S.game==='countup')){const t=turnTot(),s0=stOf(p);if(t>=100)s0.t100=(s0.t100||0)+1;if(t>=140)s0.t140=(s0.t140||0)+1}
  if(S.team&&S.players.length===4){const q=S.players[(pi+2)%4];q.score=p.score;q.pts=p.pts}
  if(P.party&&h.ring==='out'&&p.bot==null&&Math.random()<.7){const G=GAGES[Math.floor(Math.random()*GAGES.length)];setTimeout(()=>{callout('GAGE !',p.name+' : '+G,'bad');say('Gage pour '+p.name+' : '+G,{q:true})},1500)}
  saveST()};
 const GAGES=['Danse pendant 5 secondes','Imite un animal','Chante le refrain de ton choix','Fais 5 squats','Raconte une blague','Parle avec un accent jusqu\'à ta prochaine volée','Fais un compliment à chaque joueur','Lance la prochaine fléchette en fermant un œil','Fais ta meilleure grimace','Applaudis le meilleur joueur','Fais le tour de la pièce en sautillant','Dis « je suis le roi des fléchettes » très fort'];
 const _ng4=newGame;newGame=function(c){
  if(c&&!c.tour&&!RM2.on){const bl=P.botl;const nm=(c.names||[]).slice(),av=(c.avs||[]).slice();
-  if(bl!=null&&bl>=0&&!nm.some(x=>/^Ordinateur/.test(x))){nm.push('Ordinateur');av.push('🤖');c=Object.assign({},c,{names:nm,avs:av,snds:(c.snds||[]).concat([6]),walks:(c.walks||[]).concat([7])})}}
+  const bix=nm.findIndex(x=>BOTRE.test(x));if(bix>=0){nm.splice(bix,1);av.splice(bix,1)}if(bl!=null&&bl>=0){const lv=Math.max(0,Math.min(4,bl));nm.push(BOTN[lv]);av.push(botAv(lv));c=Object.assign({},c,{names:nm,avs:av,snds:(c.snds||[]).concat([6]),walks:(c.walks||[]).concat([7])})}}
  _ng4(c);if(!S)return;
- S.players.forEach(q=>{if(/^Ordinateur/.test(q.name))q.bot=Math.max(0,Math.min(4,P.botl!=null?P.botl:2))});
+ S.players.forEach(q=>{if(BOTRE.test(q.name))q.bot=Math.max(0,Math.min(4,P.botl!=null?P.botl:2))});
  const hc=P.hcap||{};if(isX01())S.players.forEach(q=>{const v=hc[wKey(q.name)]||0;if(v){q.score=Math.max(41,q.score-v)}});if(isX01()){S.ts=S.players[S.cur].score}
  S.team=!!(P.teams&&S.players.length===4&&(isX01()||S.game==='countup'));
  if(S.team)setTimeout(()=>callout('ÉQUIPES',S.players[0].name+' & '+S.players[2].name+'  contre  '+S.players[1].name+' & '+S.players[3].name,'c'),2200);
  if(LEGS&&LEGS.need>1)setTimeout(()=>callout('MANCHE '+(LEGS.n),Object.entries(LEGS.w).map(([k,v])=>k+' '+v).join(' – '),'c'),1800);
  try{render()}catch(e){}};
 const _sw3=showWin;showWin=function(){const fresh=!doneG.has(S.gid);_sw3();const w=S.players[S.winner];
- if(fresh){const mk2=new Date().toISOString().slice(0,7);S.players.forEach(q=>{const s0=stOf(q);s0.mg=s0.mg||{};s0.mg[mk2]=(s0.mg[mk2]||0)+1});if(S.players.length>1){const s0=stOf(w);s0.mw=s0.mw||{};s0.mw[mk2]=(s0.mw[mk2]||0)+1}saveST();
+ if(fresh){const mk2=new Date().toISOString().slice(0,7);S.players.forEach(q=>{if(q.bot!=null)return;const s0=stOf(q);s0.mg=s0.mg||{};s0.mg[mk2]=(s0.mg[mk2]||0)+1});if(S.players.length>1&&w.bot==null){const s0=stOf(w);s0.mw=s0.mw||{};s0.mw[mk2]=(s0.mw[mk2]||0)+1}saveST();
   SESS.g.push({w:w.name,n:NAMES[S.game]||S.game,best:Math.max(0,...S.players.map(q=>q.best||0)),p:S.players.map(q=>({n:q.name,av:q.av,b:q.best||0,s:q.scored,d:q.darts}))})}
  if(LEGS&&LEGS.need>1&&fresh&&S.players.length>1){LEGS.w[w.name]=(LEGS.w[w.name]||0)+1;LEGS.n++;const done=LEGS.w[w.name]>=LEGS.need;
   $('#again').textContent=done?'Nouveau match':'Manche suivante';$('#again').dataset.legs=done?'done':'';
@@ -2994,7 +2998,7 @@ const _say=say;say=function(t,o={}){if(P.voice===false)return;if(/^\d+$/.test(St
  _say(t,o)};
 /* interface */
 let vrec=null;
-function vpNames(){const L=[];const add=n=>{if(n&&!/^Joueur \d+$/.test(n)&&!/^Ordinateur/.test(n)&&!L.some(x=>wKey(x)===wKey(n)))L.push(n)};(S?S.players.map(q=>q.name):[]).forEach(add);(P.recent||[]).forEach(add);return L.slice(0,24)}
+function vpNames(){const L=[];const add=n=>{if(n&&!/^Joueur \d+$/.test(n)&&!BOTRE.test(n)&&!L.some(x=>wKey(x)===wKey(n)))L.push(n)};(S?S.players.map(q=>q.name):[]).forEach(add);(P.recent||[]).forEach(add);return L.slice(0,24)}
 function vpRow(k,l,d){return`<div class="vpr${VP.has[k]?' on':''}" data-k="${k}"><div><b>${l}</b><small>${d||''}</small></div><button data-a="play" ${VP.has[k]?'':'disabled'} aria-label="Écouter">▶</button><button data-a="rec" class="${vrec&&vrec.k===k?'rec':''}" aria-label="Enregistrer">${vrec&&vrec.k===k?'■':'●'}</button><label class="vpf" aria-label="Importer un son">📁<input type="file" accept="audio/*" data-f="${k}" hidden></label><button data-a="del" ${VP.has[k]?'':'disabled'} aria-label="Supprimer">🗑</button></div>`}
 function vpUI(){const el=$('#vplist');if(!el)return;const n=VNUM.filter(([k])=>VP.has['n'+k]).length,th=THEMES.filter(t=>VP.has['sc_'+t.id]).length;
  el.innerHTML=`<h3 class="bkh">Annonces</h3>${VEV.map(([k,l,d])=>vpRow(k,l,d)).join('')}<h3 class="bkh">Scènes animées des décors</h3><p class="rmh">Un son joué pendant la scène animée (doubles, triples, centres). Choisissez un décor dans la liste. ${th} décor(s) avec un son.</p><select id="vpth" class="vpsel">${THEMES.map(t=>`<option value="${t.id}"${t.id===(VP.th||TH.id)?' selected':''}>${VP.has['sc_'+t.id]?'✅ ':''}${t.name}</option>`).join('')}</select>${(()=>{const t=THEMES.find(x=>x.id===(VP.th||TH.id))||TH;return vpRow('sc_'+t.id,'Scène : '+t.name,'Par exemple « POW ! » pour la boxe, « BUT ! » pour le foot')})()}<h3 class="bkh">Prénoms des joueurs</h3><p class="rmh">Enregistrez le prénom de chaque joueur : il sera dit avec votre voix dans toutes les annonces.</p>${vpNames().map(n=>vpRow('nm_'+wKey(n),n,'')).join('')||'<p class="rmh">Donnez un prénom aux joueurs dans « Nouvelle partie » pour les voir ici.</p>'}<details class="vpn"><summary>Numéros (facultatif) · ${n}/21 enregistrés</summary><p class="rmh">Si vous enregistrez les numéros, toutes les annonces seront faites avec votre voix.</p>${VNUM.map(([k,l])=>vpRow('n'+k,l,'')).join('')}</details>`;
