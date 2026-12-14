@@ -362,8 +362,15 @@ main .pl b{font:900 clamp(26px,4.6vw,46px)/1 Unbounded,sans-serif;letter-spacing
 @keyframes aim{0%,100%{stroke-opacity:.15}50%{stroke-opacity:.95}}
 .wob{animation:wob .7s cubic-bezier(.3,1.6,.5,1)}
 @keyframes wob{0%{transform:scale(1.5) rotate(25deg)}35%{transform:rotate(-12deg)}60%{transform:rotate(6deg)}80%{transform:rotate(-2deg)}100%{transform:none}}
+#board{transform:perspective(1500px) rotateX(17deg) scale(.96);transform-origin:50% 52%;filter:drop-shadow(0 26px 30px rgba(0,0,0,.55))}
+#dov{position:absolute;inset:0;pointer-events:none;z-index:3}
+.sd{position:absolute;transform-origin:50% 100%;filter:drop-shadow(-6px 10px 6px rgba(0,0,0,.45))}
+.sd>div{width:100%;height:100%;transform-origin:50% 100%}
+.sd.dwob>div{animation:dwob 1s cubic-bezier(.3,1.5,.5,1)}
+@keyframes dwob{0%{transform:rotate(14deg) scaleY(1.06)}22%{transform:rotate(-9deg)}45%{transform:rotate(5deg)}65%{transform:rotate(-2.5deg)}82%{transform:rotate(1deg)}100%{transform:none}}
+.sd svg,.fly svg{width:100%;height:100%;display:block;overflow:visible}
 #sp,#flyl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.fly{position:absolute;width:28px;height:100px;margin-left:-14px;transform-origin:50% 0;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
+.fly{position:absolute;transform-origin:50% 100%;z-index:4;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
 .float{position:absolute;pointer-events:none;font:900 clamp(24px,6vw,38px)/1 Unbounded,sans-serif;color:#fff;text-shadow:0 0 22px var(--fc),0 3px 0 rgba(0,0,0,.4);animation:rise 1.2s cubic-bezier(.2,.9,.3,1) forwards;white-space:nowrap}
 @keyframes rise{0%{transform:translate(-50%,-30%) scale(.4);opacity:0;filter:blur(6px)}18%{opacity:1;transform:translate(-50%,-110%) scale(1.12);filter:none}100%{transform:translate(-50%,-300%) scale(.95);opacity:0}}
 .callx{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;text-align:center;width:100%;opacity:0}
@@ -386,7 +393,7 @@ main .pl b{font:900 clamp(26px,4.6vw,46px)/1 Unbounded,sans-serif;letter-spacing
     <div id="rays"></div>
     <svg id="board" viewBox="-250 -250 500 500" role="img" aria-label="Cible de fléchettes"></svg>
     <canvas id="sp"></canvas>
-    <div id="flyl"></div>
+    <div id="dov"></div><div id="flyl"></div>
     <div id="call" class="callx"><b></b><small></small></div>
   </div>
   <p class="demo">Pas de cible connectée ? Touchez les segments pour jouer en mode démo.</p>
@@ -485,6 +492,10 @@ main .pl b{font:900 clamp(26px,4.6vw,46px)/1 Unbounded,sans-serif;letter-spacing
 .nm i{display:none}
 .avb{position:absolute;left:5px;top:5px;width:40px;height:40px;border-radius:12px;font-size:24px;line-height:40px;text-align:center;background:var(--c);box-shadow:0 0 14px var(--c);transition:transform .2s}
 .avb:active{transform:scale(.9)}
+.pho{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.phu{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.phu label{display:flex;align-items:center;justify-content:center;margin:0;height:50px;cursor:pointer;font-size:15px}
+.phn{color:var(--mut);font-size:13px;margin:4px 2px 8px}
+@media(max-width:600px){.phu{grid-template-columns:1fr}}
 .emo{padding:10px;border-radius:18px;background:rgba(0,0,0,.35);border:1px solid var(--line);animation:tagin .35s ease-out}
 .emt{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:8px}
 .emt button{flex:none;height:36px;padding:0 12px;border-radius:12px;background:rgba(255,255,255,.06);font-weight:800;font-size:13px}
@@ -1003,6 +1014,7 @@ function rspec(r){const R=n=>Math.floor(r()*n),g=R(2),ag=r()<.15?2:r()<.35?0:1;
   return{g,sk,hs,hc,ey:sk>4?R(2):R(6),bd:g?0:(r()<.45?1+R(4):0),gl:r()<.22?1+R(3):0,ac:r()<.25?1+R(4):0,cl:R(6),cc:R(10),ex:r()<.6?0:r()<.5?2:1,ag}}
 const GPRE=[...Array(48)].map((_,i)=>genc(rspec(mb32(1234+i*7919))));
 EMO.Portraits=GPRE.concat(EMO.Portraits);
+{const t={...EMO};Object.keys(t).forEach(k=>delete EMO[k]);EMO.Photo=[];Object.assign(EMO,t)}
 function strands(c,n,pts){let o='';for(let i=0;i<n;i++){const p=pts(i/n);o+=`<path d="${p}" stroke="${c}" stroke-opacity="${(.18+((i*37)%10)/40).toFixed(2)}" stroke-width="${(.45+((i*13)%5)/10).toFixed(2)}" fill="none" stroke-linecap="round"/>`}return o}
 function realFace(o){return id=>{
   const f=o.g===1,sk=SKN[o.sk%8],hc=HCL[o.hc%12],cc=CLC[o.cc%10],ey=EYC[o.ey%6],old=o.ag===2,young=o.ag===0;
@@ -1094,7 +1106,7 @@ ${f?`<path d="M${x+(s?5.3:-5.3)} ${48.9} l${s?1.7:-1.7} -1.5" stroke="#1d120c" s
   return d}}
 
 const avG=v=>{const k='G'+v;if(!AVS[k])AVS[k]={n:'Avatar',d:realFace(gdec(v))};return avSvg(k)};
-const avHTML=v=>v&&v.startsWith('g:')?avG(v):v&&v.startsWith('c:')?avSvg(v.slice(2)):`<span class="emj">${v||''}</span>`;
+const avHTML=v=>v&&v.startsWith('p:')?`<img class="pho" src="${v.slice(2)}" alt="">`:v&&v.startsWith('g:')?avG(v):v&&v.startsWith('c:')?avSvg(v.slice(2)):`<span class="emj">${v||''}</span>`;
 
 let P={snds:[0,1,2,3,4,5,6,7],big:innerWidth>=900,avs:[...DAV],names:['Joueur 1','Joueur 2'],game:'501',dout:true,fat:false,sound:true,led:false,theme:'classique'};
 try{Object.assign(P,JSON.parse(localStorage.getItem('arene-v2')||'{}'))}catch(e){}
@@ -1276,23 +1288,41 @@ function sparks(x,y,col,m){
 function stick(){const W=bw.clientWidth;sx.clearRect(0,0,W,W);sx.globalCompositeOperation='lighter';
   SP=SP.filter(p=>p.l>0);for(const p of SP){p.vx*=.9;p.vy=p.vy*.9+.18;p.x+=p.vx;p.y+=p.vy;p.l-=p.d;sx.globalAlpha=Math.max(0,p.l);sx.strokeStyle=p.c;sx.lineWidth=p.w;sx.lineCap='round';sx.beginPath();sx.moveTo(p.x,p.y);sx.lineTo(p.x-p.vx*2.2,p.y-p.vy*2.2);sx.stroke()}
   sx.globalAlpha=1;sx.globalCompositeOperation='source-over';sraf=SP.length?requestAnimationFrame(stick):0;if(!sraf)sx.clearRect(0,0,W,W)}
-const DART=c=>`<svg viewBox="0 0 28 100" width="28" height="100"><path d="M14 0l1.4 18h-2.8z" fill="#e7ebf2"/><rect x="10" y="18" width="8" height="30" rx="3" fill="#3a3f4b"/><path d="M10 24h8M10 29h8M10 34h8M10 39h8" stroke="#6b7282" stroke-width="1.4"/><rect x="12.5" y="48" width="3" height="16" fill="#c9ced8"/><path d="M14 60L2 96l12-8 12 8z" fill="${c}"/><path d="M14 60v28" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/></svg>`;
+let dgid=0;
+const DART=c=>{const i='dg'+(++dgid);return`<svg viewBox="0 0 40 150" preserveAspectRatio="none"><defs><linearGradient id="${i}b" x1="0" x2="1"><stop offset="0" stop-color="#3b414d"/><stop offset=".35" stop-color="#e9edf3"/><stop offset=".55" stop-color="#9aa2b1"/><stop offset="1" stop-color="#2a2f39"/></linearGradient><linearGradient id="${i}p" x1="0" x2="1"><stop offset="0" stop-color="#7c8594"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#6b7382"/></linearGradient><linearGradient id="${i}f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".18" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".75"/></linearGradient><linearGradient id="${i}s" x1="0" x2="1"><stop offset="0" stop-color="#111"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="#111"/></linearGradient></defs>
+<path d="M19.3 122 L20 150 L20.7 122Z" fill="url(#${i}p)"/>
+<path d="M15.5 124 Q20 127 24.5 124 L25 82 Q20 78 15 82Z" fill="url(#${i}b)"/>
+<path d="M15.2 88h9.6M15.3 92h9.4M15.4 96h9.2M15.4 100h9.2M15.4 104h9.2M15.5 108h9M15.5 112h9M15.6 116h8.8" stroke="#1f232b" stroke-width="1.1" opacity=".55"/>
+<rect x="15" y="84" width="10" height="2.4" fill="${c}"/><rect x="15.4" y="118" width="9.2" height="2.4" fill="${c}"/>
+<rect x="17.4" y="52" width="5.2" height="30" rx="1.4" fill="url(#${i}s)"/><rect x="16.6" y="78" width="6.8" height="3.4" rx="1" fill="#c9ced8"/>
+<path d="M20 58 L6.5 20 Q5 7 13 3 L20 10 L27 3 Q35 7 33.5 20Z" fill="url(#${i}f)" stroke="rgba(255,255,255,.75)" stroke-width="1"/>
+<path d="M20 10 L20 58" stroke="rgba(0,0,0,.45)" stroke-width="2.2"/><path d="M20 12 L20 56" stroke="${c}" stroke-width="1.2"/>
+<path d="M11 16 L20 30 L29 16" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.6"/>
+<path d="M8.5 19 Q8 10 13 6" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="1.2"/></svg>`};
+let DLIST=[];const DOV=$('#dov');
+function proj(h){const c=document.createElementNS(NS,'circle');c.setAttribute('cx',h.x);c.setAttribute('cy',h.y);c.setAttribute('r','.5');DG.appendChild(c);const r=c.getBoundingClientRect(),b=bw.getBoundingClientRect();c.remove();return[r.left+r.width/2-b.left,r.top+r.height/2-b.top]}
+const dSize=()=>{const H=bw.clientWidth*.26;return[H*40/150,H]};
+function placeD(el,h){const[x,y]=proj(h),[w,H]=dSize(),lean=(h.x/250)*7+(h.lean||0);el.style.cssText=`left:${x-w/2}px;top:${y-H}px;width:${w}px;height:${H}px;transform:rotate(${lean}deg)`}
 function flight(h,col,done){
-  if(RM){done();return}
-  const W=bw.clientWidth,tx=toPx(h.x),ty=toPx(h.y),f=document.createElement('div');
-  f.className='fly';f.innerHTML=DART(col);f.style.left=tx+'px';f.style.top=ty+'px';$('#flyl').appendChild(f);
-  const dx=W/2-tx+rnd(-40,40),dy=W*1.2-ty,r=rnd(-10,10);
+  if(RM||h.ring==='out'){done();return}
+  const W=bw.clientWidth,[tx,ty]=proj(h),[w,H]=dSize(),f=document.createElement('div');
+  f.className='fly';f.innerHTML=DART(col);f.style.cssText=`left:${tx-w/2}px;top:${ty-H}px;width:${w}px;height:${H}px`;$('#flyl').appendChild(f);
+  const dx=W/2-tx+rnd(-60,60),dy=W*1.1-ty,r=rnd(-14,14);
   SFX.whoosh();
-  const an=f.animate([{transform:`translate(${dx}px,${dy}px) scale(2.6) rotate(${r}deg)`,opacity:0},{opacity:1,offset:.12},{transform:'translate(0,0) scale(.6) rotate(0deg)',opacity:1,offset:.9},{transform:'translate(0,0) scale(.5)',opacity:0}],{duration:320,easing:'cubic-bezier(.3,.55,.4,1)'});
+  const an=f.animate([{transform:`translate(${dx}px,${dy}px) scale(3) rotate(${r}deg)`,opacity:0},{opacity:1,offset:.15},{transform:'translate(0,0) scale(1.08) rotate(0deg)',opacity:1,offset:.92},{transform:'none',opacity:1}],{duration:340,easing:'cubic-bezier(.3,.55,.4,1)'});
   an.onfinish=()=>{f.remove();done()};
 }
 function drawStuck(h,col,anim){
   const g=document.createElementNS(NS,'g'),{x,y}=h;
-  if(h.ring==='out'){g.innerHTML=`<path d="M${x-8} ${y-8}L${x+8} ${y+8}M${x+8} ${y-8}L${x-8} ${y+8}" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`}
-  else g.innerHTML=`<ellipse cx="${x+7}" cy="${y+10}" rx="12" ry="5" fill="#000" opacity=".5"/><g class="${anim?'wob':''}" style="transform-origin:${x}px ${y}px">${[45,135,225,315].map(a=>`<path d="M${x} ${y}l-4.5 -17 4.5 -3.5 4.5 3.5z" fill="${col}" stroke="rgba(255,255,255,.5)" stroke-width=".8" transform="rotate(${a} ${x} ${y})"/>`).join('')}<circle cx="${x}" cy="${y}" r="4.5" fill="#dfe3ea" stroke="#111" stroke-width="1.2"/></g>`;
-  DG.appendChild(g);
+  if(h.ring==='out'){g.innerHTML=`<path d="M${x-8} ${y-8}L${x+8} ${y+8}M${x+8} ${y-8}L${x-8} ${y+8}" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`;DG.appendChild(g);return}
+  g.innerHTML=`<ellipse cx="${x+4}" cy="${y+15}" rx="5" ry="15" fill="#000" opacity=".38" filter="url(#glow)"/><circle cx="${x}" cy="${y}" r="2.2" fill="#000" opacity=".7"/>`;DG.appendChild(g);
+  if(h.lean==null)h.lean=rnd(-5,5);
+  const el=document.createElement('div');el.className='sd'+(anim?' dwob':'');el.innerHTML='<div>'+DART(col)+'</div>';DOV.appendChild(el);placeD(el,h);DLIST.push([el,h]);
 }
-const clearDarts=()=>{DG.innerHTML=''};
+const clearDarts=()=>{DG.innerHTML='';DOV.innerHTML='';DLIST=[]};
+const reDarts=()=>DLIST.forEach(([el,h])=>placeD(el,h));
+addEventListener('resize',()=>setTimeout(reDarts,60));
+if(window.ResizeObserver)new ResizeObserver(()=>reDarts()).observe(bw);
 function flashSeg(h,col){const el=document.getElementById(`s-${h.n}-${h.ring}`);if(!el)return;const c=el.cloneNode();c.removeAttribute('id');c.setAttribute('class','flash');c.setAttribute('fill',h.m===3?'#ff8a95':h.m===2?'#8fb3ff':'#ffffff');c.setAttribute('filter','url(#glow)');FL.appendChild(c);setTimeout(()=>c.remove(),760)}
 function floatTxt(h,txt,col){const d=document.createElement('div');d.className='float';d.textContent=txt;d.style.setProperty('--fc',col);d.style.left=(h.x+250)/5+'%';d.style.top=(h.y+250)/5+'%';bw.appendChild(d);d.addEventListener('animationend',()=>d.remove());setTimeout(()=>d.remove(),1500)}
 let lT=0;function ledFx(kind,col){if(col)LEDS.style.setProperty('--lc',col);else LEDS.style.removeProperty('--lc');LEDS.classList.remove('burst','spin');void LEDS.getBBox();LEDS.classList.add(kind);clearTimeout(lT);lT=setTimeout(()=>{LEDS.classList.remove('burst','spin');LEDS.style.removeProperty('--lc')},1600)}
@@ -1785,16 +1815,20 @@ function openSheet(id){const s=$('#sh-'+id);s.hidden=false;requestAnimationFrame
 function closeSheet(s){s.classList.remove('open');setTimeout(()=>{s.hidden=true},320)}
 for(const s of document.querySelectorAll('.sheet'))s.addEventListener('click',e=>{if(e.target===s||e.target.closest('[data-close]'))closeSheet(s)});
 let cfg={},emoOpen=-1,emoCat='Créer';
+const photoUI=i=>`<div class="phu"><label class="go">📷 Prendre une photo<input type="file" accept="image/*" capture="user" data-ph="${i}" hidden></label><label class="sec">🖼️ Choisir dans les photos<input type="file" accept="image/*" data-ph="${i}" hidden></label></div>${EMO.Photo.length?'<p class="phn">Vos photos enregistrées :</p>':'<p class="phn">Prenez le joueur en photo : son visage sera recadré en rond automatiquement.</p>'}`;
+EMO.Photo=(P.photos||[]).map(u=>'p:'+u);
+async function phLoad(file){const url=URL.createObjectURL(file);const im=new Image();await new Promise((ok,ko)=>{im.onload=ok;im.onerror=ko;im.src=url});const S0=Math.min(im.naturalWidth,im.naturalHeight),c=document.createElement('canvas');c.width=c.height=240;const x=c.getContext('2d');x.drawImage(im,(im.naturalWidth-S0)/2,(im.naturalHeight-S0)/2*.6,S0,S0,0,0,240,240);URL.revokeObjectURL(url);return c.toDataURL('image/jpeg',.82)}
 function curSpec(i){const v=cfg.avs[i];return v&&v.startsWith('g:')?gdec(v):rspec(mb32(Date.now()&0xffff))}
 function builder(i){const o=curSpec(i);if(!(cfg.avs[i]||'').startsWith('g:'))cfg.avs[i]=genc(o);
   return`<div class="bld"><div class="bpv"><div class="bpa">${avHTML(cfg.avs[i])}</div><button class="sec" data-rnd="1">🎲 Au hasard</button><button class="go" data-ok="1" style="margin-top:8px;height:48px;font-size:15px">Valider</button></div><div class="bop">${GOPT.map(([k,lab,vals])=>`<div class="brow"><span>${lab}</span><div class="bch">${vals.map((v,j)=>{const sw=/^#/.test(v);return`<button data-k="${k}" data-v="${j}" aria-pressed="${o[k]===j}" class="${sw?'sw':''}" ${sw?`style="--s:${v}" aria-label="${lab} ${j+1}"`:''}>${sw?'':v}</button>`}).join('')}</div></div>`).join('')}</div></div>`}
 function setupUI(){
   for(const b of document.querySelectorAll('#gsel button'))b.setAttribute('aria-pressed',b.dataset.g===cfg.game);
   for(const b of document.querySelectorAll('#nsel button'))b.setAttribute('aria-pressed',+b.dataset.n===cfg.names.length);
-  $('#names').innerHTML=cfg.names.map((n,i)=>`<div class="nm" style="--c:${pcol(i)}"><button class="avb" data-i="${i}" aria-label="Choisir l'avatar du joueur ${i+1}">${avHTML(cfg.avs[i])}</button><input id="nm${i}" value="${esc(n)}" maxlength="16" aria-label="Nom du joueur ${i+1}"><button class="snb" data-s="${i}" aria-label="Changer le son du joueur ${i+1}">♪ ${VOX[cfg.snds[i]%8]}</button></div>${emoOpen===i?`<div class="emo" style="--c:${pcol(i)}"><div class="emt">${Object.keys(EMO).map(k=>`<button data-cat="${k}" aria-pressed="${k===emoCat}">${k}</button>`).join('')}</div>${emoCat==='Créer'?builder(i):''}<div class="emg"${emoCat==='Créer'?' hidden':''}>${EMO[emoCat].map(e=>`<button data-e="${e}" aria-pressed="${e===cfg.avs[i]}"${e.startsWith('c:')?` title="${AVS[e.slice(2)].n}"`:''}>${avHTML(e)}</button>`).join('')}</div></div>`:''}`).join('');
+  $('#names').innerHTML=cfg.names.map((n,i)=>`<div class="nm" style="--c:${pcol(i)}"><button class="avb" data-i="${i}" aria-label="Choisir l'avatar du joueur ${i+1}">${avHTML(cfg.avs[i])}</button><input id="nm${i}" value="${esc(n)}" maxlength="16" aria-label="Nom du joueur ${i+1}"><button class="snb" data-s="${i}" aria-label="Changer le son du joueur ${i+1}">♪ ${VOX[cfg.snds[i]%8]}</button></div>${emoOpen===i?`<div class="emo" style="--c:${pcol(i)}"><div class="emt">${Object.keys(EMO).map(k=>`<button data-cat="${k}" aria-pressed="${k===emoCat}">${k}</button>`).join('')}</div>${emoCat==='Créer'?builder(i):''}${emoCat==='Photo'?photoUI(i):''}<div class="emg"${emoCat==='Créer'?' hidden':''}>${EMO[emoCat].map(e=>`<button data-e="${e}" aria-pressed="${e===cfg.avs[i]}"${e.startsWith('c:')?` title="${AVS[e.slice(2)].n}"`:''}>${avHTML(e)}</button>`).join('')}</div></div>`:''}`).join('');
   $('#dout').checked=cfg.dout;$('#fat').checked=cfg.fat;$('#dorow').style.display=(cfg.game==='501'||cfg.game==='301')?'':'none';
 }
 const readNames=()=>{while(cfg.avs.length<cfg.names.length)cfg.avs.push(DAV[cfg.avs.length%8]);cfg.names=cfg.names.map((n,i)=>{const el=$('#nm'+i);return(el&&el.value||'').trim()||'Joueur '+(i+1)})};
+$('#names').addEventListener('change',async e=>{const f=e.target.closest('[data-ph]');if(!f||!f.files||!f.files[0])return;const i=+f.dataset.ph;try{readNames();const u=await phLoad(f.files[0]);P.photos=[u].concat((P.photos||[]).filter(x=>x!==u)).slice(0,16);try{saveP()}catch(_){P.photos=P.photos.slice(0,6);saveP()}EMO.Photo=P.photos.map(x=>'p:'+x);cfg.avs[i]='p:'+u;setupUI();toast('Photo enregistrée');SFX.coin&&SFX.coin()}catch(err){toast('Impossible de lire la photo')}});
 $('#names').addEventListener('click',e=>{const a=e.target.closest('.avb'),c=e.target.closest('[data-cat]'),em=e.target.closest('[data-e]');if(!a&&!c&&!em&&!e.target.closest('.snb,[data-k],[data-rnd],[data-ok]'))return;e.preventDefault();readNames();
   const bk=e.target.closest('[data-k]'),rn=e.target.closest('[data-rnd]'),ok=e.target.closest('[data-ok]');
   if(bk||rn||ok){readNames();if(ok){emoOpen=-1;tone(990,.12,'triangle',.1);setupUI();return}const o=rn?rspec(mb32((Math.random()*1e9)|0)):curSpec(emoOpen);if(bk){o[bk.dataset.k]=+bk.dataset.v;if(bk.dataset.k==='g'&&o.g===1)o.bd=0}cfg.avs[emoOpen]=genc(o);tone(rn?700:880,.06,'sine',.08);const sc=document.querySelector('.bop')?.scrollTop;setupUI();const b2=document.querySelector('.bop');if(b2&&sc)b2.scrollTop=sc;return}
@@ -1861,7 +1895,7 @@ function applyTheme(id,anim){
   document.documentElement.dataset.deco=TH.deco||'';document.documentElement.dataset.rays=TH.rays?'1':'';
   const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=TH.bg;
   drawBoard();
-  if(S){S.turn.forEach(h=>drawStuck(h,pcol(S.cur),false));render()}
+  DOV.innerHTML='';DLIST=[];if(S){S.turn.forEach(h=>drawStuck(h,pcol(S.cur),false));render()}
   for(const b of document.querySelectorAll('.th'))b.setAttribute('aria-pressed',b.dataset.t===TH.id);
   if(anim){
     AC();
