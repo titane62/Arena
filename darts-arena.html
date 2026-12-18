@@ -2329,7 +2329,7 @@ function tourWin(){if(!S.tour||!T)return;const t=S.tour,m=T.R[t.r]&&T.R[t.r][t.k
  html:not([data-big]) body #hav{width:clamp(70px,26vh,110px)!important;height:clamp(70px,26vh,110px)!important}
  html body .hero .info{margin-top:2px}html body .hero .bar{margin-top:6px}
 }
-#board{opacity:var(--bop,.8);transition:opacity .3s}
+#board{opacity:var(--bop,1);transition:opacity .3s}
 /* ---- Téléphone en hauteur : tout sur un écran ---- */
 @media(max-width:600px) and (orientation:portrait){
  html body main{padding:8px 8px 0;gap:8px}
@@ -3257,8 +3257,8 @@ window.vpApply=()=>{const m=document.getElementById('vpm');if(!m)return;const la
  if(m.getAttribute('content')!==c){m.setAttribute('content',c);setTimeout(()=>{try{reDarts()}catch(_){}dispatchEvent(new Event('resize'))},250)}};
 vpApply();addEventListener('orientationchange',()=>setTimeout(vpApply,200));matchMedia('(orientation:landscape)').addEventListener&&matchMedia('(orientation:landscape)').addEventListener('change',()=>setTimeout(vpApply,50));
 /* --- Transparence de la cible --- */
-{const bop=()=>document.documentElement.style.setProperty('--bop',P.bop!=null?P.bop:.8);bop();
- setTimeout(()=>{const r=$('#pbop');if(!r)return;r.value=P.bop!=null?P.bop:.8;r.oninput=e=>{P.bop=+e.target.value;bop()};r.onchange=()=>saveP()},0)}
+{if(!P.bopFix){P.bop=1;P.bopFix=1;saveP()}const bop=()=>document.documentElement.style.setProperty('--bop',P.bop!=null?P.bop:1);bop();
+ setTimeout(()=>{const r=$('#pbop');if(!r)return;r.value=P.bop!=null?P.bop:1;r.oninput=e=>{P.bop=+e.target.value;bop()};r.onchange=()=>saveP()},0)}
 window.__mus=MUS;window.__arene={get S(){return S},hit:h=>hit(h),mk,next:()=>next(),award,rankUI};
 applyTheme(P.theme||'classique',false);
 setTimeout(()=>{if(P.attract!==false)attract(true)},500);
