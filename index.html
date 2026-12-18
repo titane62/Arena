@@ -3017,7 +3017,7 @@ function mStep(st,t,step){const D=MDEF[st],q=60/D.bpm/4,bar=Math.floor(step/16)%
   else if(L==='koto'){mn('triangle',f,t,q*3,.08,2600);mn('sine',f*3,t,q,.02)}}}
 function mTick(){const a=AC();if(!a||!MUS.on)return;const D=MDEF[MUS.st],q=60/D.bpm/4;while(MUS.next<a.currentTime+.15){mStep(MUS.st,MUS.next,MUS.step);MUS.step++;MUS.next+=q}}
 function musicApply(){const want=P.music!==false&&!!(TH&&TH.id)&&!document.hidden;const a=want?mInit():AC();if(!a||!MUS.g)return;
- const st=MSTY[TH.id]||'lounge',vol=(P.mvol!=null?P.mvol:.5)*.45,t=a.currentTime;
+ const st=MSTY[TH.id]||'lounge',vol=(P.mvol!=null?P.mvol:.5)*(P.mcalm?.26:.36),t=a.currentTime;
  if(!want){MUS.g.gain.cancelScheduledValues(t);MUS.g.gain.setTargetAtTime(0,t,.3);setTimeout(()=>{if(P.music===false){MUS.on=false;clearInterval(MUS.timer);MUS.timer=0}},1200);return}
  const key=st+'|'+TH.id;if(MUS.key!==key){MUS.key=key;MUS.g.gain.cancelScheduledValues(t);MUS.g.gain.setTargetAtTime(0,t,.25);setTimeout(()=>{MUS.st=st;MUS.mel=mMel(TH.id);MUS.step=0;MUS.next=AC().currentTime+.05;MUS.g.gain.setTargetAtTime(vol,AC().currentTime,.8)},700)}
  else MUS.g.gain.setTargetAtTime(vol,t,.4);
@@ -3385,7 +3385,7 @@ vpApply();addEventListener('orientationchange',()=>setTimeout(vpApply,200));matc
  setTimeout(()=>{const r=$('#pbop');if(!r)return;r.value=P.bop!=null?P.bop:1;r.oninput=e=>{P.bop=+e.target.value;bop()};r.onchange=()=>saveP()},0)}
 
 /* --- Numéro de version visible dans les Réglages --- */
-const AVER='19 déc. 00h30';setTimeout(()=>{const sb=document.querySelector('#sh-menu .sb');if(sb&&!$('#aver')){const p=document.createElement('p');p.id='aver';p.style.cssText='text-align:center;opacity:.55;font-size:12px;margin:14px 0 4px';p.textContent='Arène · version du '+AVER;sb.appendChild(p)}},0);
+const AVER='19 déc. 00h50';setTimeout(()=>{const sb=document.querySelector('#sh-menu .sb');if(sb&&!$('#aver')){const p=document.createElement('p');p.id='aver';p.style.cssText='text-align:center;opacity:.55;font-size:12px;margin:14px 0 4px';p.textContent='Arène · version du '+AVER;sb.appendChild(p)}},0);
 
 /* --- Animations spectaculaires (lot 2) --- */
 {const A2={lastCur:-1,lastScore:null,lastKey:'',crowd:null};
@@ -3532,6 +3532,40 @@ const AVER='19 déc. 00h30';setTimeout(()=>{const sb=document.querySelector('#sh
  pop.addEventListener('click',e=>{if(e.target===pop){close();return}const nb=e.target.closest('.npg button');if(nb){const n=+nb.dataset.n;close();openSetup();setTimeout(()=>{const x=document.querySelector(`#nsel button[data-n="${n}"]`);if(x)x.click();const nm=$('#names');if(nm)nm.scrollIntoView({block:'center',behavior:'smooth'});toast(n+' joueur'+(n>1?'s':'')+' · touchez « Lancer la partie »')},120);return}
   if(e.target.closest('#npr')){close();try{const rb=[...document.querySelectorAll('#sh-menu button')].find(x=>/Mes joueurs/.test(x.textContent));if(rb){rb.click();return}}catch(_){}openSetup()}});
  const _rN=render;render=function(){const r=_rN.apply(this,arguments);try{ico()}catch(e){}return r}}
+
+/* --- Musique évolutive : structure en sections, variations, pauses, son adouci --- */
+{const BASE={};for(const k in MDEF)BASE[k]=MDEF[k];
+ const SEC=128;/* 8 mesures */
+ const SONG=['a','b','a2','br','c','a'],INTER=['br','rest'];
+ const TR=[0,2,-3,5,-2,3];
+ function variant(st,k,v){const key=st+'~'+k+'~'+v+(P.mcalm?'~c':'');if(MDEF[key])return key;const B=BASE[st];if(!B)return st;
+  const rot=(k+(v==='c'?2:0))%4,tr=TR[k%TR.length]+(v==='c'?5:0);
+  const ch=[0,1,2,3].map(i=>B.ch[(i+rot)%4].map(m=>m+tr));
+  const D=Object.assign({},B,{ch,bpm:Math.round(B.bpm*(1+((k%3)-1)*.03))});
+  if(v==='br'||v==='rest'||P.mcalm){D.drum=v==='rest'?'none':(B.drum==='four'||B.drum==='rock'||B.drum==='stomp'?'shk':B.drum==='none'?'none':'shk');if(P.mcalm&&v!=='br'&&v!=='rest')D.drum=B.drum==='none'?'none':'shk'}
+  if(v==='br'){D.bass='slow';if(D.pad==='none'||D.pad==='arp'||D.pad==='stab'||D.pad==='pow')D.pad='str'}
+  if(v==='rest'){D.bass='slow';D.pad='str'}
+  if(v==='b'&&B.pad==='str')D.pad='ep';
+  if(P.mcalm){if(D.lead==='square'||D.lead==='saw')D.lead='sine';if(D.pad==='pow'||D.pad==='stab'||D.pad==='organ')D.pad='ep';if(D.bass==='8th'||D.bass==='oct'||D.bass==='ost')D.bass='walk'}
+  MDEF[key]=D;return key}
+ const NOMEL=Array(32).fill(-1);
+ function melFor(k,v){if(v==='br'||v==='rest')return NOMEL;const m=mMel((TH&&TH.id||'x')+'#'+k+v).slice();
+  if(P.mcalm)for(let i=0;i<m.length;i++)if(i%2)m[i]=-1;
+  if(v==='a2')for(let i=16;i<32;i++)m[i]=m[i-16];/* rappel du thème */
+  return m}
+ const G={base:null,k:0,sec:-1};
+ const _mt=mTick;mTick=function(){try{if(MUS.on&&MUS.st){
+   if(!String(MUS.st).includes('~')){G.base=MUS.st;G.k=Math.floor(Math.random()*6);G.sec=-1;MUS.step=0}
+   const sec=Math.floor(MUS.step/SEC);
+   if(sec!==G.sec){G.sec=sec;const plan=SONG.concat(INTER),L=plan.length,pos=sec%L;if(sec>0&&pos===0)G.k++;
+    const v=plan[pos];MUS.st=variant(G.base,G.k,v);MUS.mel=melFor(G.k,v);
+    if(v==='rest'&&MUS.g){/* respiration : on baisse doucement le volume */const a=AC(),vol=(P.mvol!=null?P.mvol:.5)*(P.mcalm?.26:.36);MUS.g.gain.setTargetAtTime(vol*.45,a.currentTime,2)}
+    else if(MUS.g&&pos===0){const a=AC(),vol=(P.mvol!=null?P.mvol:.5)*(P.mcalm?.26:.36);MUS.g.gain.setTargetAtTime(vol,a.currentTime,1.5)}}}}catch(e){}
+  return _mt.apply(this,arguments)};
+ /* filtre doux sur toute la musique */
+ const _mi=mInit;mInit=function(){const a=_mi.apply(this,arguments);try{if(a&&MUS.g&&!MUS.lp){const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;lp.Q.value=.3;MUS.g.disconnect();MUS.g.connect(lp);AudioNode.prototype.__cn.call(lp,a.destination);MUS.lp=lp}}catch(e){}return a};
+ window.__musv=G;
+ setTimeout(()=>{const m=$('#pmus');if(!m||$('#pmcalm'))return;const lab=m.closest('label');lab.insertAdjacentHTML('afterend','<label class="tg"><span>Musique discrète<small>Plus douce et plus calme : sans batterie marquée ni mélodie insistante</small></span><input type="checkbox" id="pmcalm"></label>');const c=$('#pmcalm');c.checked=!!P.mcalm;c.onchange=e=>{P.mcalm=e.target.checked;saveP();G.sec=-1;try{musicApply()}catch(_){}}},0)}
 window.__mus=MUS;window.__arene={get S(){return S},hit:h=>hit(h),mk,next:()=>next(),award,rankUI};
 applyTheme(P.theme||'classique',false);
 setTimeout(()=>{if(P.attract!==false)attract(true)},500);
