@@ -2320,7 +2320,8 @@ function tourWin(){if(!S.tour||!T)return;const t=S.tour,m=T.R[t.r]&&T.R[t.r][t.k
  else setTimeout(()=>{showTour([wi,t.r]);say(T.pl[wi].name+' passe au tour suivant')},450)}
 /* --- Interface --- */
 {
- const css=document.createElement('style');css.textContent=`@media(orientation:landscape) and (max-height:520px){
+ const css=document.createElement('style');css.textContent=`#board .seg.dead{opacity:1!important}#board.cricket .seg.dead{opacity:.5!important}#board.cricket .seg:not([data-c]){opacity:.5!important}#board.cricket text:not([data-c]){opacity:.5!important}#board .aim{stroke-width:4}
+@media(orientation:landscape) and (max-height:520px){
  html body .strip{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;overflow:visible}
  html body main .strip .pl{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;padding:5px 10px!important;min-height:0!important;height:auto!important;border-radius:14px}
  html body main .strip .pl>span{flex:1;min-width:0;font-size:13px;display:flex!important;align-items:center;gap:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
