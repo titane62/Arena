@@ -2320,7 +2320,18 @@ function tourWin(){if(!S.tour||!T)return;const t=S.tour,m=T.R[t.r]&&T.R[t.r][t.k
  else setTimeout(()=>{showTour([wi,t.r]);say(T.pl[wi].name+' passe au tour suivant')},450)}
 /* --- Interface --- */
 {
- const css=document.createElement('style');css.textContent=`html[data-big] #a3m{bottom:auto;top:calc(80px + env(safe-area-inset-top));right:auto;left:16px;align-items:flex-start;flex-direction:column-reverse}html[data-big] #a3m .a3bub{margin:8px 0 0;border-radius:4px 16px 16px 16px}
+ const css=document.createElement('style');css.textContent=`#npb{position:relative}#npb em{position:absolute;right:-3px;top:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#ff3348;color:#fff;font:800 11px/17px Manrope,sans-serif;font-style:normal;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+#npop{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-start;justify-content:center;padding-top:calc(70px + env(safe-area-inset-top));background:rgba(0,0,0,.35);opacity:0;transition:opacity .2s}
+#npop[hidden]{display:none}#npop.on{opacity:1}
+#npop .npc{width:min(92vw,380px);padding:16px;border-radius:22px;background:rgba(22,24,36,.97);border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 50px rgba(0,0,0,.6);transform:translateY(-10px) scale(.97);transition:transform .25s cubic-bezier(.2,1.3,.4,1)}
+#npop.on .npc{transform:none}
+#npop h3{margin:0 0 12px;font:800 17px Manrope,sans-serif;text-align:center}
+#npop .npg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+#npop .npg button{height:56px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#fff;font:900 24px Unbounded,sans-serif}
+#npop .npg button[aria-pressed=true]{background:#fff;color:#111}
+#npop .sec{width:100%}#npop p{margin:10px 2px 0;font-size:12px;opacity:.65;text-align:center}
+@media(max-width:430px){header .brand{display:none!important}html body header{gap:3px!important;padding-left:6px!important;padding-right:6px!important;justify-content:space-between}html body header .ib,html body header .bt{width:33px!important;min-width:33px!important;height:33px!important}html body header .ib.nxt{width:40px!important}html body header .ib svg{width:17px;height:17px}}
+html[data-big] #a3m{bottom:auto;top:calc(80px + env(safe-area-inset-top));right:auto;left:16px;align-items:flex-start;flex-direction:column-reverse}html[data-big] #a3m .a3bub{margin:8px 0 0;border-radius:4px 16px 16px 16px}
 .a3lock{position:absolute;z-index:5;pointer-events:none;transform:translate(-50%,-50%)}
 .a3lock .a3bd{display:block;font-size:46px;filter:drop-shadow(0 0 12px var(--c)) drop-shadow(0 4px 6px rgba(0,0,0,.6));animation:a3drop .5s cubic-bezier(.2,1.6,.4,1) both}
 .a3lock .a3sh{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px;border-radius:50%;border:3px solid var(--c);box-shadow:0 0 20px var(--c);animation:a3ring .7s ease-out .35s both}
@@ -3374,7 +3385,7 @@ vpApply();addEventListener('orientationchange',()=>setTimeout(vpApply,200));matc
  setTimeout(()=>{const r=$('#pbop');if(!r)return;r.value=P.bop!=null?P.bop:1;r.oninput=e=>{P.bop=+e.target.value;bop()};r.onchange=()=>saveP()},0)}
 
 /* --- Numéro de version visible dans les Réglages --- */
-const AVER='19 déc. 00h10';setTimeout(()=>{const sb=document.querySelector('#sh-menu .sb');if(sb&&!$('#aver')){const p=document.createElement('p');p.id='aver';p.style.cssText='text-align:center;opacity:.55;font-size:12px;margin:14px 0 4px';p.textContent='Arène · version du '+AVER;sb.appendChild(p)}},0);
+const AVER='19 déc. 00h30';setTimeout(()=>{const sb=document.querySelector('#sh-menu .sb');if(sb&&!$('#aver')){const p=document.createElement('p');p.id='aver';p.style.cssText='text-align:center;opacity:.55;font-size:12px;margin:14px 0 4px';p.textContent='Arène · version du '+AVER;sb.appendChild(p)}},0);
 
 /* --- Animations spectaculaires (lot 2) --- */
 {const A2={lastCur:-1,lastScore:null,lastKey:'',crowd:null};
@@ -3508,6 +3519,19 @@ const AVER='19 déc. 00h10';setTimeout(()=>{const sb=document.querySelector('#sh
     if(lvl>0||Math.random()<.5)mascotSay(lvl)}}catch(e){}
   return r};
  window.__a3={lockAnim,replay,mascotSay,weather}}
+
+/* --- Raccourci : nombre de joueurs --- */
+{const b=document.createElement('button');b.className='ib';b.id='npb';b.setAttribute('aria-label','Nombre de joueurs');
+ const ico=()=>{const n=(S&&S.players&&S.players.filter(q=>!/^(Ordinateur|Robo |Cyber |Turbo |Méga )/.test(q.name)).length)||P.names.length;b.innerHTML=`<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c2.6-.3 4.4 1.2 5 4.3"/></svg><em>${n}</em>`};
+ const ng=$('#menu').previousElementSibling;(ng&&ng.getAttribute('aria-label')==='Nouvelle partie'?ng:$('#menu')).before(b);ico();
+ const pop=document.createElement('div');pop.id='npop';pop.hidden=true;
+ pop.innerHTML='<div class="npc"><h3>Combien de joueurs ?</h3><div class="npg">'+[1,2,3,4,5,6,7,8].map(n=>`<button data-n="${n}">${n}</button>`).join('')+'</div><button class="sec" id="npr">👥 Choisir dans mes joueurs</button><p>Une nouvelle partie s\'ouvre avec ce nombre de joueurs : il ne reste qu\'à toucher « Lancer ».</p></div>';
+ document.body.appendChild(pop);
+ const close=()=>{pop.classList.remove('on');setTimeout(()=>pop.hidden=true,220)};
+ b.onclick=e=>{e.stopPropagation();if(!pop.hidden){close();return}const n=(S&&S.players&&S.players.length)||2;pop.querySelectorAll('.npg button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.n===n));pop.hidden=false;requestAnimationFrame(()=>pop.classList.add('on'))};
+ pop.addEventListener('click',e=>{if(e.target===pop){close();return}const nb=e.target.closest('.npg button');if(nb){const n=+nb.dataset.n;close();openSetup();setTimeout(()=>{const x=document.querySelector(`#nsel button[data-n="${n}"]`);if(x)x.click();const nm=$('#names');if(nm)nm.scrollIntoView({block:'center',behavior:'smooth'});toast(n+' joueur'+(n>1?'s':'')+' · touchez « Lancer la partie »')},120);return}
+  if(e.target.closest('#npr')){close();try{const rb=[...document.querySelectorAll('#sh-menu button')].find(x=>/Mes joueurs/.test(x.textContent));if(rb){rb.click();return}}catch(_){}openSetup()}});
+ const _rN=render;render=function(){const r=_rN.apply(this,arguments);try{ico()}catch(e){}return r}}
 window.__mus=MUS;window.__arene={get S(){return S},hit:h=>hit(h),mk,next:()=>next(),award,rankUI};
 applyTheme(P.theme||'classique',false);
 setTimeout(()=>{if(P.attract!==false)attract(true)},500);
