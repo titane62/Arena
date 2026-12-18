@@ -3272,6 +3272,9 @@ vpApply();addEventListener('orientationchange',()=>setTimeout(vpApply,200));matc
 /* --- Transparence de la cible --- */
 {if(!P.bopFix){P.bop=1;P.bopFix=1;saveP()}const bop=()=>document.documentElement.style.setProperty('--bop',P.bop!=null?P.bop:1);bop();
  setTimeout(()=>{const r=$('#pbop');if(!r)return;r.value=P.bop!=null?P.bop:1;r.oninput=e=>{P.bop=+e.target.value;bop()};r.onchange=()=>saveP()},0)}
+
+/* --- Numéro de version visible dans les Réglages --- */
+const AVER='18 déc. 23h20';setTimeout(()=>{const sb=document.querySelector('#sh-menu .sb');if(sb&&!$('#aver')){const p=document.createElement('p');p.id='aver';p.style.cssText='text-align:center;opacity:.55;font-size:12px;margin:14px 0 4px';p.textContent='Arène · version du '+AVER;sb.appendChild(p)}},0);
 window.__mus=MUS;window.__arene={get S(){return S},hit:h=>hit(h),mk,next:()=>next(),award,rankUI};
 applyTheme(P.theme||'classique',false);
 setTimeout(()=>{if(P.attract!==false)attract(true)},500);
