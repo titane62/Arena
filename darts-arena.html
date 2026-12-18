@@ -1144,6 +1144,7 @@ const avHTML=v=>v&&v.startsWith('p:')?`<img class="pho" src="${v.slice(2)}" alt=
 
 let P={snds:[0,1,2,3,4,5,6,7],big:innerWidth>=900,avs:[...DAV],names:['Joueur 1','Joueur 2'],game:'501',dout:true,fat:false,sound:true,led:false,theme:'classique'};
 try{Object.assign(P,JSON.parse(localStorage.getItem('arene-v2')||'{}'))}catch(e){}
+if(!P.fixSp&&P.music===false&&P.voice===false&&P.sound===false){P.music=true;P.voice=true;P.sound=true}P.fixSp=true;try{localStorage.setItem('arene-v2',JSON.stringify(P))}catch(e){}
 DAV=GPRE.slice(0,8);if(!P.avs||P.avs[0]==='c:p1'&&P.avs[1]==='c:p2'||P.avs[0]==='c:knight')P.avs=[...DAV];
 const saveP=()=>{try{localStorage.setItem('arene-v2',JSON.stringify(P))}catch(e){}};
 
@@ -3210,7 +3211,7 @@ setTimeout(()=>{const _suP=setupUI;setupUI=function(){_suP();if(emoCat!=='Photo'
  function vFlash(t,k){const f=$('#spf');f.className='';f.textContent=t;void f.offsetWidth;f.className='on '+k}
  function vData(m){if(!m)return;if(m.t==='av'){VAV=m.a||[];$('#spha').dataset.k='';vDraw()}else if(m.t==='s'){VD=m.d;vSt('● En direct',true);vDraw()}}
  function vSt(t,ok){const e=$('#spst');if(e){e.textContent=t;e.classList.toggle('ok',!!ok)}}
- function vOpen(){if(vEl())return;SP.view=true;SP.orig={music:P.music,voice:P.voice,sound:P.sound,theme:P.theme};P.music=false;P.voice=false;P.sound=false;try{musicApply()}catch(e){}try{speechSynthesis.cancel()}catch(e){}window.__ecoIdle=true;
+ function vOpen(){if(vEl())return;SP.view=true;SP.orig={music:P.music,voice:P.voice,sound:P.sound,theme:P.theme};P.music=false;P.voice=false;P.sound=false;{const _si=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='arene-v2'&&SP.orig){try{const o=JSON.parse(v);Object.assign(o,SP.orig);v=JSON.stringify(o)}catch(e){}}return _si.call(this,k,v)}}try{musicApply()}catch(e){}try{speechSynthesis.cancel()}catch(e){}window.__ecoIdle=true;
   const o=document.createElement('div');o.id='spv';o.innerHTML=`<div class="spt"><b id="spg">Arène</b><span id="spr"></span><span id="spst">Connexion…</span><button id="spx" aria-label="Quitter l'écran spectateur">✕</button></div><div class="spm"><div id="sph"><div id="spha" class="spa"></div><div id="sphn"></div><div id="sphs">–</div><div id="sphd"></div><div id="sphi"></div></div><div id="spl"></div></div><div id="spf"></div><div id="spw" hidden></div>`;
   document.body.appendChild(o);document.documentElement.setAttribute('data-spec','');$('#spx').onclick=vClose}
  function vClose(){try{SP.vconn&&SP.vconn.close()}catch(e){}try{SP.vpeer&&SP.vpeer.destroy()}catch(e){}clearTimeout(SP.retry);if(SP.orig){Object.assign(P,SP.orig);saveP()}location.href=location.origin+location.pathname}
