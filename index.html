@@ -2320,14 +2320,26 @@ function tourWin(){if(!S.tour||!T)return;const t=S.tour,m=T.R[t.r]&&T.R[t.r][t.k
  else setTimeout(()=>{showTour([wi,t.r]);say(T.pl[wi].name+' passe au tour suivant')},450)}
 /* --- Interface --- */
 {
- const css=document.createElement('style');css.textContent=`#board .seg.dead{opacity:1!important}#board.cricket .seg.dead{opacity:.5!important}#board.cricket .seg:not([data-c]){opacity:.5!important}#board.cricket text:not([data-c]){opacity:.5!important}#board .aim{stroke-width:4}
+ const css=document.createElement('style');css.textContent=`@media(max-width:600px) and (orientation:portrait){
+ html:not([data-big]) body main{display:flex!important;flex-direction:column}
+ html:not([data-big]) body main .side{display:contents!important}
+ html:not([data-big]) body main .side>*{order:1}html:not([data-big]) body main .stage{order:3}html:not([data-big]) body main #ct{order:4}
+ html body #ct{padding:4px 8px}html body #ct div{min-height:26px!important}html body #ct .h{min-height:20px!important;font-size:11px}html body #ct .tn{font-size:14px}html body #ct .mk{width:22px;height:22px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ html:not([data-big]) body main{align-items:start!important}
+ html:not([data-big]) body .stage{align-self:start!important;position:sticky!important;top:calc(44px + env(safe-area-inset-top))!important}
+ html:not([data-big]) body .bw{width:min(44vw,calc(100dvh - 60px))!important}
+ html body #ct{padding:4px 8px}html body #ct div{min-height:24px!important}html body #ct .h{min-height:20px!important;font-size:11px}html body #ct .tn{font-size:14px}html body #ct .mk{width:20px;height:20px}
+}
+#board .seg.dead{opacity:1!important}#board.cricket .seg.dead{opacity:.5!important}#board.cricket .seg:not([data-c]){opacity:.5!important}#board.cricket text:not([data-c]){opacity:.5!important}#board .aim{stroke-width:4}
 @media(orientation:landscape) and (max-height:520px){
  html body .strip{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;overflow:visible}
  html body main .strip .pl{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;padding:5px 10px!important;min-height:0!important;height:auto!important;border-radius:14px}
  html body main .strip .pl>span{flex:1;min-width:0;font-size:13px;display:flex!important;align-items:center;gap:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
  html body main .strip .pl .em{width:24px!important;height:24px!important;flex:0 0 24px!important}
  html body main .strip .pl b{font-size:20px!important;grid-column:auto!important;margin-left:auto}
- html:not([data-big]) body #hav{width:clamp(70px,26vh,110px)!important;height:clamp(70px,26vh,110px)!important}
+ html:not([data-big]) body #hav{width:clamp(56px,19vh,84px)!important;height:clamp(56px,19vh,84px)!important}html:not([data-big]) body .hero .sc .odo{font-size:clamp(40px,17vh,64px)!important}html:not([data-big]) body .hero{row-gap:0!important;padding:8px 12px!important}html:not([data-big]) body .hero .info{min-height:0;font-size:12px}html:not([data-big]) body .hero .info .tag{font-size:12px!important;padding:3px 7px!important}html:not([data-big]) body .who small{font-size:11px}
  html body .hero .info{margin-top:2px}html body .hero .bar{margin-top:6px}
 }
 #board{opacity:var(--bop,1);transition:opacity .3s}
