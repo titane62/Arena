@@ -2320,7 +2320,11 @@ function tourWin(){if(!S.tour||!T)return;const t=S.tour,m=T.R[t.r]&&T.R[t.r][t.k
  else setTimeout(()=>{showTour([wi,t.r]);say(T.pl[wi].name+' passe au tour suivant')},450)}
 /* --- Interface --- */
 {
- const css=document.createElement('style');css.textContent=`#npb{position:relative}#npb em{position:absolute;right:-3px;top:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#ff3348;color:#fff;font:800 11px/17px Manrope,sans-serif;font-style:normal;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+ const css=document.createElement('style');css.textContent=`.ivb{margin:10px 0}.ivu{word-break:break-all;font-size:12px;opacity:.7;background:rgba(255,255,255,.06);padding:8px 10px;border-radius:10px;margin:0 0 8px}
+.ivg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ivg .go{grid-column:1/-1}.ivg a.sec{display:flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
+.ivc{display:grid;gap:8px;margin:12px 0}.ivc button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:inherit}
+.ivc button b{font-size:16px}.ivc button small{opacity:.65;font-size:13px}.ivc button:active{transform:scale(.98)}
+#npb{position:relative}#npb em{position:absolute;right:-3px;top:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#ff3348;color:#fff;font:800 11px/17px Manrope,sans-serif;font-style:normal;box-shadow:0 2px 6px rgba(0,0,0,.5)}
 #npop{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-start;justify-content:center;padding-top:calc(70px + env(safe-area-inset-top));background:rgba(0,0,0,.35);opacity:0;transition:opacity .2s}
 #npop[hidden]{display:none}#npop.on{opacity:1}
 #npop .npc{width:min(92vw,380px);padding:16px;border-radius:22px;background:rgba(22,24,36,.97);border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 50px rgba(0,0,0,.6);transform:translateY(-10px) scale(.97);transition:transform .25s cubic-bezier(.2,1.3,.4,1)}
@@ -3385,7 +3389,7 @@ vpApply();addEventListener('orientationchange',()=>setTimeout(vpApply,200));matc
  setTimeout(()=>{const r=$('#pbop');if(!r)return;r.value=P.bop!=null?P.bop:1;r.oninput=e=>{P.bop=+e.target.value;bop()};r.onchange=()=>saveP()},0)}
 
 /* --- Numéro de version visible dans les Réglages --- */
-const AVER='19 déc. 01h20';setTimeout(()=>{const sb=document.querySelector('#sh-menu .sb');if(sb&&!$('#aver')){const p=document.createElement('p');p.id='aver';p.style.cssText='text-align:center;opacity:.55;font-size:12px;margin:14px 0 4px';p.textContent='Arène · version du '+AVER;sb.appendChild(p)}},0);
+const AVER='19 déc. 01h40';setTimeout(()=>{const sb=document.querySelector('#sh-menu .sb');if(sb&&!$('#aver')){const p=document.createElement('p');p.id='aver';p.style.cssText='text-align:center;opacity:.55;font-size:12px;margin:14px 0 4px';p.textContent='Arène · version du '+AVER;sb.appendChild(p)}},0);
 
 /* --- Animations spectaculaires (lot 2) --- */
 {const A2={lastCur:-1,lastScore:null,lastKey:'',crowd:null};
@@ -3681,6 +3685,33 @@ const AVER='19 déc. 01h20';setTimeout(()=>{const sb=document.querySelector('#sh
  const _mi=mInit;mInit=function(){const a=_mi.apply(this,arguments);try{if(a&&MUS.g&&!MUS.lp){const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;lp.Q.value=.3;MUS.g.disconnect();MUS.g.connect(lp);AudioNode.prototype.__cn.call(lp,a.destination);MUS.lp=lp}}catch(e){}return a};
  window.__musv=G;
  setTimeout(()=>{const m=$('#pmus');if(!m||$('#pmcalm'))return;const lab=m.closest('label');lab.insertAdjacentHTML('afterend','<label class="tg"><span>Musique discrète<small>Plus douce et plus calme : sans batterie marquée ni mélodie insistante</small></span><input type="checkbox" id="pmcalm"></label>');const c=$('#pmcalm');c.checked=!!P.mcalm;c.onchange=e=>{P.mcalm=e.target.checked;saveP();G.sec=-1;try{musicApply()}catch(_){}}},0)}
+/* --- Inviter un ami d'un geste --- */
+{const appUrl=()=>{let u=location.origin+location.pathname;u=u.replace(/\/Arena\/[0-9a-f]{7,40}\//,'/Arena/main/');return u};
+ const MSG='🎯 Viens jouer aux fléchettes avec moi sur Arène !';
+ const HOW='(Sur iPhone ou iPad, ouvre le lien dans l\'appli Bluefy. Sur Android ou ordinateur, dans Chrome.)';
+ function shareBox(url,why){const text=MSG+(why?' '+why:'')+'\n'+url+'\n'+HOW;
+  return`<div class="ivb"><p class="ivu">${esc(url)}</p><div class="ivg"><button class="go" data-iv="share">📤 Envoyer…</button><a class="sec" data-iv="wa" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">WhatsApp</a><a class="sec" data-iv="sms" href="sms:&body=${encodeURIComponent(text)}">SMS</a><button class="sec" data-iv="copy">📋 Copier</button></div></div>`.replace('data-iv="share"',`data-iv="share" data-t="${esc(text)}" data-u="${esc(url)}"`)}
+ document.addEventListener('click',async e=>{const b=e.target.closest('[data-iv]');if(!b)return;const box=b.closest('.ivb');const sb=box&&box.querySelector('[data-iv="share"]');const text=sb?sb.dataset.t:'',url=sb?sb.dataset.u:'';
+  if(b.dataset.iv==='share'){e.preventDefault();try{if(navigator.share){await navigator.share({title:'Arène · fléchettes',text:MSG,url});return}}catch(_){return}try{await navigator.clipboard.writeText(text);toast('Invitation copiée : collez-la dans un message')}catch(_){toast('Utilisez WhatsApp, SMS ou Copier')}}
+  else if(b.dataset.iv==='copy'){e.preventDefault();try{await navigator.clipboard.writeText(text);toast('Invitation copiée')}catch(_){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Invitation copiée')}catch(__){}ta.remove()}}});
+ window.inviteBox=shareBox;window.appUrl=appUrl;
+ setTimeout(()=>{
+  /* feuille « Inviter un ami » */
+  const sh=document.createElement('div');sh.className='sheet';sh.id='sh-inv';sh.hidden=true;
+  sh.innerHTML='<div class="sb" style="width:min(100%,560px)"><h2>📤 Inviter un ami</h2><p class="rmh">Choisissez ce que vous voulez faire ensemble. Votre ami recevra un lien : en l\'ouvrant, il arrive directement au bon endroit, sans code à taper.</p><div class="ivc"><button data-ic="rm"><b>🌐 Jouer ensemble à distance</b><small>Chacun chez soi avec sa cible, les fléchettes de l\'autre en direct</small></button><button data-ic="spec"><b>📺 Regarder ma partie</b><small>Il voit les scores en direct sur son téléphone</small></button><button data-ic="app"><b>🎯 Lui donner l\'application</b><small>Le lien d\'Arène, pour qu\'il joue de son côté</small></button></div><div id="ivout"></div><button class="sec" data-close>Fermer</button></div>';
+  document.body.appendChild(sh);sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('[data-close]'))closeSheet(sh)});
+  sh.querySelector('.ivc').addEventListener('click',async e=>{const c=e.target.closest('[data-ic]');if(!c)return;const o=$('#ivout'),k=c.dataset.ic;
+   if(k==='app'){o.innerHTML=shareBox(appUrl(),'');return}
+   if(k==='spec'){closeSheet(sh);setTimeout(()=>{openSheet('spec');$('#sphost').click()},330);return}
+   if(k==='rm'){closeSheet(sh);setTimeout(()=>{openSheet('rm');const n=$('#rmname');if(n&&!n.value)n.value=P.rname||(P.names&&!/^Joueur \d+$/.test(P.names[0])?P.names[0]:'');if(!RM2.host||!RM2.code)rmHost()},330)}});
+  const b=document.createElement('button');b.className='go';b.style.margin='0 0 10px';b.textContent='📤 Inviter un ami';const an=$('#ptourb');if(an)an.before(b);b.onclick=()=>{closeSheet($('#sh-menu'));setTimeout(()=>{$('#ivout').innerHTML='';openSheet('inv')},320)};
+  /* bouton d'invitation dans « Jouer à distance » */
+  const cw=$('#rmcodew');if(cw){cw.insertAdjacentHTML('beforeend','<div id="rminv"></div>');const fill=()=>{if(RM2.code)$('#rminv').innerHTML=shareBox(appUrl()+'?join='+RM2.code,'Partie à distance, code '+RM2.code+'.')};new MutationObserver(fill).observe($('#rmcode'),{childList:true,characterData:true,subtree:true});fill()}
+  /* bouton d'invitation dans « Écran spectateur » */
+  const sc=$('#spcode');if(sc)new MutationObserver(()=>{const c=sc.querySelector('#sycode');if(!c||sc.querySelector('.ivb'))return;const code=c.textContent;const old=sc.querySelector('.splink');if(old)old.remove();const cp=sc.querySelector('#spcopy');if(cp)cp.remove();c.insertAdjacentHTML('afterend',shareBox(appUrl()+'?spec='+code,'Regarde ma partie en direct.'))}).observe(sc,{childList:true});
+  /* arrivée par un lien d'invitation */
+  const m=location.search.match(/[?&]join=([A-Za-z0-9]{4})/);if(m){setTimeout(()=>{openSheet('rm');const j=$('#rmjoin');if(j)j.value=m[1].toUpperCase();const n=$('#rmname');if(n&&!n.value)n.value=P.rname||(P.names&&!/^Joueur \d+$/.test(P.names[0])?P.names[0]:'');if(n&&!n.value){n.focus();toast('Entrez votre prénom puis touchez « Rejoindre »')}else{toast('Connexion à la partie…');$('#rmjb').click()}},900)}
+ },50)}
 window.__mus=MUS;window.__arene={get S(){return S},hit:h=>hit(h),mk,next:()=>next(),award,rankUI};
 applyTheme(P.theme||'classique',false);
 setTimeout(()=>{if(P.attract!==false)attract(true)},500);
