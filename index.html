@@ -2,7 +2,7 @@
 <html lang="fr">
 <head><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Arène">
 <meta charset="utf-8">
-<meta name="viewport" id="vpm" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>try{var f=(JSON.parse(localStorage.getItem("arene-v2")||"{}").fmt)||"auto";if(f!=="auto")document.getElementById("vpm").setAttribute("content",(f==="phone"?"width=430":"width=1180")+",viewport-fit=cover")}catch(e){}</script>
+<meta name="viewport" id="vpm" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>try{var f=(JSON.parse(localStorage.getItem("arene-v2")||"{}").fmt)||"auto";var ph=Math.min(screen.width,screen.height)<500;if(f==="phone"&&ph)f="auto";if(f!=="auto")document.getElementById("vpm").setAttribute("content",(f==="phone"?"width=430":"width=1180")+",viewport-fit=cover")}catch(e){}</script>
 <title>Arène – Fléchettes</title>
 <meta name="claude:search" content="Application de score de fléchettes électroniques en français qui se connecte en Bluetooth à une cible GranBoard. On joue au 501, 301 ou Cricket jusqu'à quatre joueurs ; chaque fléchette vole vers une grande cible animée avec étincelles, anneau lumineux et annonces plein écran. Style sombre et moderne, verre dépoli, lueurs rouges et bleues. Aussi appelée compteur de fléchettes ou tableau de score.">
 <meta name="theme-color" content="#07080d">
@@ -3528,7 +3528,7 @@ setTimeout(()=>{const _suP=setupUI;setupUI=function(){_suP();if(emoCat!=='Photo'
 
 /* --- Viewport selon le format et l'orientation --- */
 window.vpApply=()=>{const m=document.getElementById('vpm');if(!m)return;const land=matchMedia('(orientation:landscape)').matches,f=P.fmt||'auto';
- const c=f==='tab'?'width=1180,viewport-fit=cover':(f==='phone'&&!land)?'width=430,viewport-fit=cover':'width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover';
+ const ph=Math.min(screen.width,screen.height)<500;const c=(f==='tab'&&!ph)?'width=1180,viewport-fit=cover':(f==='phone'&&!land&&!ph)?'width=430,viewport-fit=cover':'width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover';
  if(m.getAttribute('content')!==c){m.setAttribute('content',c);setTimeout(()=>{try{reDarts()}catch(_){}dispatchEvent(new Event('resize'))},250)}};
 vpApply();addEventListener('orientationchange',()=>setTimeout(vpApply,200));matchMedia('(orientation:landscape)').addEventListener&&matchMedia('(orientation:landscape)').addEventListener('change',()=>setTimeout(vpApply,50));
 /* --- Transparence de la cible --- */
@@ -3536,7 +3536,7 @@ vpApply();addEventListener('orientationchange',()=>setTimeout(vpApply,200));matc
  setTimeout(()=>{const r=$('#pbop');if(!r)return;r.value=P.bop!=null?P.bop:1;r.oninput=e=>{P.bop=+e.target.value;bop()};r.onchange=()=>saveP()},0)}
 
 /* --- Numéro de version visible dans les Réglages --- */
-const AVER='19 déc. 07h25';setTimeout(()=>{const sb=document.querySelector('#sh-menu .sb');if(sb&&!$('#aver')){const p=document.createElement('p');p.id='aver';p.style.cssText='text-align:center;opacity:.55;font-size:12px;margin:14px 0 4px';p.textContent='Arène · version du '+AVER;sb.appendChild(p)}},0);
+const AVER='19 déc. 07h40';setTimeout(()=>{const sb=document.querySelector('#sh-menu .sb');if(sb&&!$('#aver')){const p=document.createElement('p');p.id='aver';p.style.cssText='text-align:center;opacity:.55;font-size:12px;margin:14px 0 4px';p.textContent='Arène · version du '+AVER;sb.appendChild(p)}},0);
 
 /* --- Animations spectaculaires (lot 2) --- */
 {const A2={lastCur:-1,lastScore:null,lastKey:'',crowd:null};
