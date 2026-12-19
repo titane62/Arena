@@ -2351,9 +2351,9 @@ function tourWin(){if(!S.tour||!T)return;const t=S.tour,m=T.R[t.r]&&T.R[t.r][t.k
  html:not([data-big]) body #hav .mood{transform:scale(.7);transform-origin:left bottom}
 }
 @media(orientation:landscape) and (max-height:520px){
- html:not([data-big]) body main{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;grid-template-areas:"board side"!important;max-width:none!important;gap:12px!important;padding:6px 60px 6px 10px!important;align-items:start!important}
+ html:not([data-big]) body main{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;grid-template-areas:"board side"!important;max-width:none!important;gap:10px!important;padding:6px calc(env(safe-area-inset-right,0px) + 44px) 6px 4px!important;align-items:start!important}
  html:not([data-big]) body main .stage{grid-area:board!important}html:not([data-big]) body main .side{grid-area:side!important;min-width:0}
- html:not([data-big]) body main .bw{width:min(54vw,calc(100dvh - 18px))!important}
+ html:not([data-big]) body main .bw{width:min(46vw,calc(100dvh - 18px))!important}
  html.pl3:not([data-big]) body main .strip,html:not([data-big]) body main .strip{grid-template-columns:1fr!important}
  html.plmany:not([data-big]) body main .strip{grid-template-columns:1fr 1fr!important}
  html:not([data-big]) body main .strip .pl>span{display:flex!important}
@@ -3502,7 +3502,7 @@ vpApply();addEventListener('orientationchange',()=>setTimeout(vpApply,200));matc
  setTimeout(()=>{const r=$('#pbop');if(!r)return;r.value=P.bop!=null?P.bop:1;r.oninput=e=>{P.bop=+e.target.value;bop()};r.onchange=()=>saveP()},0)}
 
 /* --- Numéro de version visible dans les Réglages --- */
-const AVER='19 déc. 07h00';setTimeout(()=>{const sb=document.querySelector('#sh-menu .sb');if(sb&&!$('#aver')){const p=document.createElement('p');p.id='aver';p.style.cssText='text-align:center;opacity:.55;font-size:12px;margin:14px 0 4px';p.textContent='Arène · version du '+AVER;sb.appendChild(p)}},0);
+const AVER='19 déc. 07h10';setTimeout(()=>{const sb=document.querySelector('#sh-menu .sb');if(sb&&!$('#aver')){const p=document.createElement('p');p.id='aver';p.style.cssText='text-align:center;opacity:.55;font-size:12px;margin:14px 0 4px';p.textContent='Arène · version du '+AVER;sb.appendChild(p)}},0);
 
 /* --- Animations spectaculaires (lot 2) --- */
 {const A2={lastCur:-1,lastScore:null,lastKey:'',crowd:null};
