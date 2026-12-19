@@ -1,0 +1,460 @@
+8	Abuelo
+14	Abuela
+15	Caballero
+16	Robot
+21	Astronauta
+22	Mago
+23	Vaquero
+26	Superhéroe
+27	Guerrera
+28	Bruja
+29	Rapado
+30	Corto
+31	Raya al lado
+32	Peinado hacia atrás
+33	Rizado
+35	Largo ondulado
+36	Melena corta
+37	Moño
+38	Trenzas
+39	Calvo
+40	Género
+41	Hombre
+42	Mujer
+43	Piel
+44	Peinado
+45	Pelo
+46	Ojos
+47	Barba
+48	Ninguna
+49	Corta
+50	Completa
+51	Perilla
+52	Bigote
+53	Gafas
+54	Redondas
+55	Cuadradas
+56	Gafas de sol
+57	Accesorio
+58	Ninguno
+59	Gorra
+60	Gorro
+61	Pendientes
+62	Ropa
+63	Camisa
+64	Sudadera
+65	Chaqueta
+66	Cuello alto
+67	Camiseta
+68	Color
+69	Expresión
+70	Sonrisa
+71	Neutra
+72	Edad
+73	Joven
+74	Adulto
+77	La isla del tesoro
+79	¡TESORO ENCONTRADO!
+80	180 – ¡El cofre rebosa de oro!
+81	★ MAPA DEL TESORO ★ LA X MARCA EL LUGAR ★ MONEDAS DE ORO ★
+82	Pista
+83	Mapa
+84	Cofre
+85	Brújula
+86	¡TESORO!
+87	Te toca, aventurero
+88	¡FALLO!
+89	Tu dardo se hundió en el fondo de la laguna.
+90	Un mono lo escondió en un cocotero.
+91	El tesoro está en otra parte.
+92	Circo
+93	180 – ¡El número del siglo!
+94	Malabares
+95	Acrobacia
+96	Trapecio
+97	Pista
+98	El payaso te robó el dardo.
+99	Se cayó de la cuerda floja.
+100	Se fue con el león.
+101	París de noche
+103	¡OH LÀ LÀ!
+104	180 – ¡La Ciudad de la Luz se ilumina!
+105	★ BONSOIR PARIS ★ CAFÉ-CONCERT ★ BAJO LOS TEJADOS ★
+109	Boina
+110	Te toca, mon cher
+111	Se cayó al Sena.
+112	Una paloma se lo llevó.
+113	¡SACRÉ BLEU!
+114	Ni siquiera en la diana.
+115	180 – ¡Lluvia de pétalos!
+116	MAESTRO ZEN
+117	★ FLORES DE CEREZO ★ ARMONÍA ★ SERENIDAD ★
+118	Pétalo
+119	Bambú
+120	Cerezo
+121	Farolillo
+122	Te toca, con suavidad
+123	Tu dardo se fue con las carpas del estanque.
+124	Respira y vuelve a empezar.
+125	Arrastrado por el viento de primavera.
+126	Desierto de Oriente
+127	180 – ¡El genio te concede tus deseos!
+128	★ CARAVANA ★ DUNAS DORADAS ★ NOCHE ESTRELLADA ★
+129	Grano de arena
+130	Oasis
+131	Lámpara
+132	¡GENIO!
+133	Te toca, viajero
+134	Tu dardo se perdió en las dunas.
+135	La diana no estaba ahí.
+136	El camello se lo comió.
+137	Sabana
+139	180 – ¡Rugido legendario!
+140	Huella
+141	Galope
+142	Rugido
+143	Te toca, explorador
+144	Un elefante pisoteó tu dardo.
+145	La jirafa lo atrapó al vuelo.
+146	Al león no le impresiona.
+147	Refugio de montaña
+148	180 – ¡Una avalancha de puntos!
+149	★ CHALET ★ FUEGO EN LA CHIMENEA ★ CHOCOLATE CALIENTE ★
+150	Copo de nieve
+151	Raqueta de nieve
+152	Cumbre
+153	Cencerro
+154	Te toca, montañero
+155	Tu dardo acabó en la nieve polvo.
+156	Los dedos están congelados.
+157	Una marmota lo escondió.
+158	Ciudad neón
+161	¡NEÓN DESLUMBRANTE!
+162	180 – ¡La ciudad nunca duerme!
+163	LEYENDA DE LA NOCHE
+164	★ MEDIANOCHE ★ LLUVIA SOBRE LA CIUDAD ★ LUCES DE NEÓN ★
+165	Reflejo
+166	Letrero
+167	Neón
+168	Te toca, ave nocturna
+169	El neón se fundió.
+170	Perdido bajo la lluvia.
+171	Un taxi se lo llevó.
+172	Club de jazz
+173	Acorde
+174	Solo de saxo
+175	Contrabajo
+176	El pianista hizo una mueca.
+177	Acabó dentro del saxofón.
+179	180 – ¡El tubo perfecto!
+180	Ola pequeña
+181	Rompiente
+182	Tubo
+183	Tabla
+184	Te toca, surfista
+185	Has tragado agua.
+186	La ola era demasiado grande.
+187	Tu tabla se fue sin ti.
+188	Medieval
+189	180 – ¡Una lluvia de flechas!
+190	Estocada
+191	Golpe maestro
+192	Escudo real
+193	Te toca, noble arquero
+194	Tu flecha acabó en el foso.
+195	Vuelve a cuidar cerdos.
+196	El dragón desvió tu tiro.
+197	Volcán
+198	¡ERUPCIÓN!
+199	180 – ¡El volcán explota!
+200	MAESTRO DEL FUEGO
+201	★ ALERTA DE ERUPCIÓN ★ LAVA FUNDIDA ★
+202	Brasa
+203	Colada
+204	Magma
+205	Cráter
+206	Te toca, esto quema
+207	Tu dardo se derritió en la lava.
+208	Hasta el volcán se ríe.
+209	No has encendido nada.
+210	Playa
+211	180 – ¡Puesta de sol perfecta!
+212	Concha
+213	Castillo de arena
+214	Boya
+215	Te toca, bañista
+216	Tu dardo se fue mar adentro.
+217	Un cangrejo lo robó.
+218	Ponte la gorra.
+219	Tormenta
+220	180 – ¡Ha caído un rayo!
+221	MAESTRO DE LA TORMENTA
+222	★ ALERTA DE TORMENTA ★ RAYOS ★ TRUENOS ★
+223	Gota
+224	Chaparrón
+225	Rayo
+226	Ojo del huracán
+227	Te toca, bajo la tormenta
+228	Tu dardo resbaló con la lluvia.
+229	El viento se lo llevó todo.
+230	¡FULMINADO!
+231	Pero no en el buen sentido.
+232	180 – ¡El público enloquece!
+233	Solo de guitarra
+234	Amplificador
+235	En el escenario
+236	El público silba.
+237	Se te rompió una cuerda.
+238	Vuelve a afinar la guitarra.
+240	180 – ¡Hat trick!
+241	Pase
+242	Disparo
+243	Gol
+244	Saque neutral
+245	Sobre el hielo
+246	El disco se coló bajo la valla.
+247	¡PENALIZACIÓN!
+248	Dos minutos al banquillo.
+249	¡PARADA!
+250	El portero lo paró todo.
+251	Tenis
+252	Peloteo
+253	Revés
+254	Remate
+255	Saque
+256	La bola salió fuera.
+257	Hay que apuntar al cuadro.
+258	Repetir… o no.
+259	Unicornios
+260	180 – ¡Arcoíris perfecto!
+261	Purpurina
+262	Nube
+263	Te toca, estrellita
+264	El unicornio se comió tu dardo.
+265	Un pequeño esfuerzo más.
+266	Pero no en la diana.
+267	¡EL DRAGÓN DESPIERTA!
+268	★ FIESTA DE LOS FAROLILLOS ★ AÑO DEL DRAGÓN ★
+269	Abanico
+270	Dragón
+271	Moneda de oro
+272	Te toca, honorable jugador
+273	El dragón sopló sobre tu dardo.
+274	Se fue volando con los farolillos.
+275	El sabio espera su momento.
+276	Robots
+278	¡SISTEMA SOBRECARGADO!
+279	180 – ¡Precisión robótica!
+280	ROBOT SUPREMO
+281	★ BIP BUP ★ CALCULANDO ★ PRECISIÓN 100 % ★
+282	Bip
+283	Láser
+284	Núcleo
+285	Siguiente unidad
+286	Reiniciando el brazo.
+287	Auroras boreales
+288	¡MÁGICO!
+289	180 – ¡El cielo se ilumina!
+290	Destello
+291	Velo
+292	Aurora
+293	Estrella polar
+294	Te toca, viajero
+295	Perdido en la noche polar.
+296	Demasiado frío para apuntar.
+297	Un zorro ártico se lo llevó.
+298	Fiesta de la cerveza
+299	180 – ¡Ronda para todos!
+300	REY DE LA FIESTA
+301	★ PROSIT ★ SALUD ★ RONDA PARA TODOS ★
+302	Sorbo
+303	Pinta
+304	Jarra
+305	Pretzel
+306	¡RONDA!
+307	Salud, te toca
+308	Has volcado la jarra.
+309	Quizá sea hora de un descanso.
+310	Tu dardo acabó en la espuma.
+311	Rally
+312	¡DERRAPE CONTROLADO!
+313	★ TRAMO ★ DERRAPE ★ CRONO ★
+314	Curva
+315	Horquilla
+316	Salto
+317	Punto de control
+318	En la salida del tramo
+319	Tu coche está boca abajo.
+320	Directo a la cuneta.
+321	Has perdido a tu copiloto.
+322	Zombis
+323	180 – ¡Horda exterminada!
+324	Mordisco
+325	Golpe de pala
+326	Disparo en la cabeza
+327	Cerebro
+328	Sobrevive si puedes
+329	Un zombi se comió tu dardo.
+330	Te acaban de morder.
+331	Te haría falta algo más.
+332	Piratas
+333	¡AL ABORDAJE!
+334	180 – ¡Tesoro encontrado!
+335	★ AL ABORDAJE ★ TESORO ESCONDIDO ★ BANDERA NEGRA ★
+336	Sablazo
+337	Andanada
+338	Bala de cañón
+339	Cofre del tesoro
+340	Todos a cubierta
+341	Tu dardo se hunde en el fondo del mar.
+342	El loro se burla de ti.
+343	Vuelve a fregar la cubierta.
+344	Baloncesto
+345	180 – ¡Triples de locura!
+346	★ BOCINA ★ TRIPLE DE 3 PUNTOS ★ MATE ★
+347	Canasta de 2
+348	Triple de 3 puntos
+349	Tu balón
+350	Ni el aro…
+351	El balón salió fuera.
+352	¡TAPÓN!
+353	La pared hizo un tapón.
+355	Escalofrío
+356	Hechizo
+357	Maldición
+358	Calabaza
+359	¡TERROR!
+360	Te toca, si te atreves
+361	Un fantasma desvió tu dardo.
+362	La calabaza sigue riéndose.
+363	Tu dardo está embrujado.
+364	Navidad
+365	180 – ¡Papá Noel está orgulloso!
+366	REY DE LA NAVIDAD
+367	★ FELIZ NAVIDAD ★ JO JO JO ★ FELICES FIESTAS ★
+368	Guirnalda
+369	Regalo
+370	Estrella del árbol
+371	Te toca
+372	Un reno se comió tu dardo.
+373	Se fue por la chimenea.
+374	No hay regalo para este tiro.
+375	★ SEMÁFORO APAGADO ★ ¡ARRANCAMOS! ★ BANDERA A CUADROS ★
+376	Adelantamiento
+377	Parada en boxes
+378	En la parrilla
+379	Directo a la grava.
+380	Vuelta a boxes.
+381	Ha salido la bandera amarilla.
+383	180 – ¡El más rápido del Oeste!
+384	SHERIFF
+385	★ SE BUSCA ★ SALOON ★ DUELO A MEDIODÍA ★
+386	Lazo
+387	Tiro de precisión
+388	Estrella de sheriff
+389	Desenfunda
+390	La bola de heno sigue rodando.
+391	¡FUERA!
+392	Hasta el enterrador se aburre.
+393	Vuelve al saloon.
+394	180 – ¡Flota enemiga aniquilada!
+395	MAESTRO DE LA GALAXIA
+396	★ ALERTA ROJA ★ ESCUDOS ACTIVADOS ★ FUEGO A DISCRECIÓN ★
+397	Torpedo
+398	Objetivo fijado
+399	¡Reactor destruido!
+400	Piloto, te toca
+401	El láser se pierde en el espacio.
+402	Hasta un asteroide lo habría hecho mejor.
+403	El objetivo esquivó tu tiro.
+404	Tenemos un problema de puntería.
+405	Dinosaurios
+406	¡METEORITO!
+407	Garra
+408	Coletazo
+409	Huevo encontrado
+410	Te toca cazar
+411	¡ZAMPADO!
+412	Un T-rex se comió tu dardo.
+413	Hasta un diplodocus apunta mejor.
+414	Tu dardo cayó en el pantano.
+415	Lo encontraremos dentro de 65 millones de años.
+416	Boxeo
+417	★ ASALTO 1 ★ COMBATE DEL SIGLO ★ CINTURÓN EN JUEGO ★ K.O.
+418	Directo
+419	Gancho
+421	En el blanco
+422	Sube al ring
+423	Esquivó tu dardo.
+424	Vuelve a tu esquina…
+425	¡AY!
+426	La pared golpeó bajo el cinturón.
+427	Fútbol
+428	★ SAQUE INICIAL ★ EL PÚBLICO ENLOQUECE ★ ¡GOL! ★
+429	Disparo
+430	Escuadra
+431	Penalti
+432	El banderín está levantado.
+433	El poste aún tiembla…
+434	Un aficionado se llevó el dardo.
+435	Por intento de tiro a la pared.
+436	Tradicional
+438	Clásica
+439	180 puntos, ¡la banca salta!
+440	Pinball neón
+441	MEGABONO
+442	PARTIDA GANADA
+443	Galaxia
+444	Arcade retro
+445	Oro imperial
+446	Ruleta
+447	¡No va más!
+448	BONO ×2 ★ BOLA EXTRA ★ SÚPER BOTE ★ TILT ★
+450	¡La pista es tuya!
+452	OBJETIVO DESTRUIDO
+453	MISIÓN CUMPLIDA
+454	Golosinas
+455	¡Demasiado dulce!
+456	Océano
+457	¡Maremoto!
+458	Hielo
+459	Lava
+460	ERUPCIÓN
+461	INSERTE MONEDA ★ JUGADOR 1 LISTO ★
+462	Tropical
+464	La pared te da las gracias.
+465	Hay una diana, ¿sabes?
+466	Mira láser… averiada.
+467	Hasta el gato lo esquivó.
+468	¿Apuntabas a la nevera?
+469	¿HOLA?
+470	La diana no responde…
+471	El papel pintado ha sufrido.
+472	Digamos que fue un tiro de calentamiento.
+473	Los vecinos lo han oído.
+474	¡EH, TÚ!
+475	La diana es esa cosa redonda del medio.
+476	¡TRIPLETE DE PARED!
+477	Campeón del mundo de la pared 🏆
+478	La pared empieza a tener miedo…
+479	Fallo
+480	Bull
+483	Simple
+485	Moneda
+486	Bajo
+487	Cristal
+488	NÚMERO DE LA SUERTE
+489	Acierta el
+490	¡para el bote!
+491	¡Número de la suerte acertado!
+492	LANZA UN DARDO
+493	NÚMERO DE LA SUERTE EN JUEGO
+494	¿ESTÁIS LISTOS?
+495	¡Buena partida!
+497	Vuelta al reloj
+499	Mitades
+501	Globos
+502	Entrenamiento
+503	Béisbol
+506	Tres en raya
+507	Estrellas (niños)

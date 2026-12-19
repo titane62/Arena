@@ -1,0 +1,330 @@
+330	You just got bitten.
+331	You'd need a bit more than that.
+332	=
+333	BOARD THEM!
+334	180 – Treasure found!
+335	★ BOARD THEM ★ HIDDEN TREASURE ★ JOLLY ROGER ★
+336	Sabre slash
+337	Broadside
+338	Cannonball
+339	Treasure chest
+340	All hands on deck
+341	Your dart sinks to the bottom of the sea.
+342	The parrot is laughing at you.
+343	Go back to swabbing the deck.
+344	Basketball
+345	180 – Insane three-pointers!
+346	★ BUZZER ★ THREE-POINTER ★ DUNK ★
+347	Two-pointer
+348	Three-pointer
+349	Your ball
+350	Not even the rim…
+351	The ball went out of bounds.
+352	BLOCKED!
+353	The wall blocked it.
+354	=
+355	Shiver
+356	Spell
+357	Curse
+358	Pumpkin
+359	TERROR!
+360	Your turn, if you dare
+361	A ghost deflected your dart.
+362	The pumpkin is still laughing.
+363	Your dart is bewitched.
+364	Christmas
+365	180 – Santa is proud!
+366	KING OF CHRISTMAS
+367	★ MERRY CHRISTMAS ★ HO HO HO ★ HAPPY HOLIDAYS ★
+368	Tinsel
+369	Present
+370	Tree-top star
+371	Your turn
+372	A reindeer ate your dart.
+373	It went down the chimney.
+374	No present for that throw.
+375	★ LIGHTS OUT ★ AWAY WE GO ★ CHEQUERED FLAG ★
+376	Overtake
+377	Pit stop
+378	On the grid
+379	Straight into the gravel trap.
+380	Back to the pits.
+381	The yellow flag is out.
+382	=
+383	180 – Fastest in the West!
+384	SHERIFF
+385	★ WANTED ★ SALOON ★ HIGH NOON DUEL ★
+386	=
+387	Sharpshooting
+388	Sheriff's star
+389	Draw
+390	The tumbleweed keeps rolling.
+391	WIDE!
+392	Even the undertaker is bored.
+393	Back to the saloon.
+394	180 – Enemy fleet destroyed!
+395	MASTER OF THE GALAXY
+396	★ RED ALERT ★ SHIELDS UP ★ FIRE AT WILL ★
+397	Torpedo
+398	Target locked
+399	Reactor destroyed!
+400	Pilot, your turn
+401	The laser vanishes into deep space.
+402	Even an asteroid would have done better.
+403	The target dodged your shot.
+404	We have an aiming problem.
+405	Dinosaurs
+406	METEORITE!
+407	Claw
+408	Tail swipe
+409	Egg found
+410	Your turn to hunt
+411	CHOMPED!
+412	A T-rex ate your dart.
+413	Even a diplodocus aims better.
+414	Your dart fell into the swamp.
+415	We'll find it in 65 million years.
+416	Boxing
+417	★ ROUND 1 ★ FIGHT OF THE CENTURY ★ TITLE ON THE LINE ★ K.O.
+418	Jab
+419	Hook
+420	=
+421	Bullseye
+422	Step into the ring
+423	It dodged your dart.
+424	Back to your corner…
+425	OUCH!
+426	The wall hit below the belt.
+427	=
+428	★ KICK-OFF ★ THE CROWD GOES WILD ★ GOAL! ★
+429	Strike
+430	Top corner
+431	=
+432	The flag is up.
+433	The post is still shaking…
+434	A fan walked off with the dart.
+435	For attempting to shoot at the wall.
+436	Traditional
+437	=
+438	Classic
+439	180 points, you broke the bank!
+440	Neon Pinball
+441	MEGA BONUS
+442	GAME WON
+443	Galaxy
+444	Retro Arcade
+445	Imperial Gold
+446	=
+447	No more bets!
+448	BONUS ×2 ★ EXTRA BALL ★ SUPER JACKPOT ★ TILT ★
+449	=
+450	The floor is yours!
+451	=
+452	TARGET DESTROYED
+453	MISSION ACCOMPLISHED
+454	Sweets
+455	Too sweet!
+456	Ocean
+457	Tidal wave!
+458	Ice
+459	Lava
+460	ERUPTION
+461	INSERT COIN ★ PLAYER 1 READY ★
+462	=
+463	=
+464	The wall says thank you.
+465	There's a board, you know?
+466	Laser sight… out of order.
+467	Even the cat dodged it.
+468	Were you aiming at the fridge?
+469	HELLO?
+470	The board isn't answering…
+471	The wallpaper took a beating.
+472	Let's call that a warm-up throw.
+473	The neighbours heard that.
+474	HEY THERE!
+475	The board is the round thing in the middle.
+476	WALL HAT TRICK!
+477	World wall champion 🏆
+478	The wall is starting to get scared…
+479	Miss
+480	Bull
+481	=
+482	=
+483	Single
+484	=
+485	Coin
+486	Bass
+487	Crystal
+488	LUCKY NUMBER
+489	Hit
+490	for the jackpot!
+491	Lucky number hit!
+492	THROW A DART
+493	LUCKY NUMBER TO WIN
+494	ARE YOU READY?
+495	Have a good game!
+496	=
+497	Around the clock
+498	=
+499	Halve-it
+500	=
+501	Balloons
+502	Practice
+503	=
+504	=
+505	=
+506	Noughts & crosses
+507	Stars (kids)
+508	a double
+509	a triple
+510	the bull
+511	HIT!
+512	can attack the others
+513	OUCH, ON YOURSELF!
+514	is eliminated!
+515	star
+516	SURE SHOT!
+517	drops back to zero!
+518	Accuracy
+519	=
+520	BUST!
+521	With double out, you must finish on a double or the bullseye. Score reset to
+522	You can't finish 1 on a double. Score reset to
+523	Score reset to
+524	Instant win!
+525	Triple bull!
+526	Perfect visit!
+527	CLOSED
+528	Superb visit!
+529	Nice visit!
+530	Bust
+531	HALVED!
+532	loses half of their points
+533	Hole
+534	ELIMINATED!
+535	has no points left
+536	missed
+537	Aim for
+538	Aim for
+539	Again
+540	visit
+541	Nothing to undo
+542	Last action undone
+543	{0} target{1} out of 21 · {2} dart{3}
+544	{0} hits per visit
+545	Average {0} · {1} dart{2}
+546	target to aim at
+547	Game over
+548	Bust ·
+549	{0}Visit over
+550	To finish
+551	To close
+552	Everything is closed, score points!
+553	· dart {1}/3
+554	single, double and triple = Shanghai
+555	otherwise score is halved
+556	Become a Killer: aim for your
+557	Pop
+558	Visit {0}/5 · hit the board to win
+559	★ stars
+560	Round {0} · aim for
+561	Hole {0} · aim for
+562	{0} left
+563	· accuracy {2}%
+564	Dart {0} of 3
+565	Combo ×{0}
+566	{0}{1} dart
+567	Then tap here: {0}'s turn
+568	Then tap here for the next visit
+569	Hits per visit
+570	Targets hit
+571	Average per visit
+572	Best visit
+573	New game
+574	Next player
+575	wins the game!
+576	finishes in {0} darts!
+577	targets out of 21
+578	Board connected
+579	Connect the board
+580	=
+581	No board selected
+582	Bluetooth is blocked in this preview. Open the app from its own address in Bluefy.
+583	data channel not found
+584	Board connected, your turn!
+585	Board disconnected
+586	inner single
+587	outer single
+588	Create
+589	Your saved photos:
+590	Take a photo of the player: their face will be cropped into a circle automatically.
+591	📷 Take a photo
+592	🖼️ Choose from photos
+593	Confirm
+594	=
+595	Choose player {2}'s avatar
+596	Player {6} name
+597	Change player {8}'s sound
+598	Player
+599	Photo saved
+600	Couldn't read the photo
+601	Will work once the board is connected
+602	No board is connected
+603	Undo last dart
+604	Missed dart
+605	Next
+606	Big screen
+607	Big screen on: scores readable from afar
+608	Full screen
+609	Exit full screen
+610	Full screen: tap the screen to show the buttons
+611	Choose the board
+612	Themes
+613	Default voice
+614	Stadium announcer
+615	Hyper arcade
+616	Epic trailer
+617	Normal
+618	Welcome to the Arena!
+619	Let the game begin!
+620	Get your darts ready!
+621	No announcement yet
+622	Last announcement “
+623	”: played ✓
+624	”: blocked (
+625	”: not started
+626	=
+627	=
+628	Epic
+629	=
+630	=
+631	Electro
+632	Hit a 180
+633	Visit of fire
+634	Score 140 or more in one visit
+635	Score 100 or more in one visit
+636	Hit the bullseye
+637	Eagle eye
+638	Three bulls in the same visit
+639	Hit triple 20
+640	Hat trick
+641	Three triples in the same visit
+642	Finish a game with a checkout of 100 or more
+643	Single, double and triple in the same visit in Shanghai
+644	First win
+645	Win a multiplayer game
+646	Win without a single dart off the board
+647	Legend
+648	Regular
+649	Tournament champion
+650	Win a tournament
+651	Trophy unlocked
+652	Trophy for
+653	Leading
+654	Trailing
+655	takes the lead!
+656	Bust! You must finish on a double.
+657	Bust! That would leave one point.
+658	Bust!
+659	Huge!

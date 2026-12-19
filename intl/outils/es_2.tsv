@@ -1,0 +1,472 @@
+508	un doble
+509	un triple
+510	el centro
+511	¡TOCADO!
+512	puede atacar a los demás
+513	¡AY, A SÍ MISMO!
+514	queda eliminado!
+515	estrella
+516	¡TIRO SEGURO!
+517	vuelve a cero!
+518	Precisión
+520	¡PASADO!
+521	Con salida doble hay que terminar en un doble o en el centro. Puntuación devuelta a
+522	No se puede cerrar 1 con un doble. Puntuación devuelta a
+523	Puntuación devuelta a
+524	¡Victoria inmediata!
+525	¡Triple centro!
+526	¡Tirada perfecta!
+527	CERRADO
+528	¡Tirada magnífica!
+529	¡Buena tirada!
+530	Pasado
+531	¡MITAD!
+532	pierde la mitad de sus puntos
+533	Hoyo
+534	¡ELIMINADO!
+535	no tiene más puntos
+536	fallo
+537	Apunta al
+538	Apunta al
+539	Otra vez
+540	tirada
+541	Nada que deshacer
+542	Última acción deshecha
+543	{0} objetivo{1} de 21 · {2} dardo{3}
+544	{0} aciertos por tirada
+545	Media {0} · {1} dardo{2}
+546	objetivo
+547	Partida terminada
+548	Pasado ·
+549	{0}Tirada terminada
+550	Para cerrar
+551	Por cerrar
+552	¡Todo cerrado, suma puntos!
+553	· dardo {1}/3
+554	simple, doble y triple = Shanghai
+555	si no, la puntuación se divide entre 2
+556	Conviértete en Killer: apunta a tu
+557	Revienta
+558	Tirada {0}/5 · acierta la diana para ganar
+559	★ estrellas
+560	Ronda {0} · apunta al
+561	Hoyo {0} · apunta al
+562	quedan {0}
+563	· precisión {2} %
+564	Dardo {0} de 3
+565	Combo ×{0}
+566	{0}{1} dardo
+567	Luego toca aquí: turno de {0}
+568	Luego toca aquí para la siguiente tirada
+569	Aciertos por tirada
+570	Objetivos acertados
+571	Media por tirada
+572	Mejor tirada
+573	Nueva partida
+574	Siguiente jugador
+575	gana la partida!
+576	cierra en {0} dardos!
+577	objetivos de 21
+578	Diana conectada
+579	Conectar la diana
+581	Ninguna diana seleccionada
+582	El Bluetooth está bloqueado en esta vista previa. Abre la aplicación desde su propia dirección en Bluefy.
+583	canal de datos no encontrado
+584	Diana conectada, ¡te toca!
+585	Diana desconectada
+586	simple interior
+587	simple exterior
+588	Crear
+589	Tus fotos guardadas:
+590	Haz una foto al jugador: su cara se recortará en redondo automáticamente.
+591	📷 Hacer una foto
+592	🖼️ Elegir de las fotos
+593	Aceptar
+594	Foto
+595	Elegir el avatar del jugador {2}
+596	Nombre del jugador {6}
+597	Cambiar el sonido del jugador {8}
+598	Jugador
+599	Foto guardada
+600	No se puede leer la foto
+601	Funcionará cuando la diana esté conectada
+602	No hay ninguna diana conectada
+603	Deshacer el último dardo
+604	Dardo fallado
+605	Siguiente
+606	Pantalla grande
+607	Pantalla grande activada: puntuaciones legibles de lejos
+608	Pantalla completa
+609	Salir de pantalla completa
+610	Pantalla completa: toca la pantalla para ver los botones
+611	Elegir la diana
+612	Temas
+613	Voz predeterminada
+614	Locutor de estadio
+615	Arcade a tope
+616	Tráiler épico
+617	Normal
+618	¡Bienvenidos a la Arena!
+619	¡Que empiece la partida!
+620	¡Preparad los dardos!
+621	Ningún anuncio por ahora
+622	Último anuncio «
+623	»: reproducido ✓
+624	»: bloqueado (
+625	»: no iniciado
+626	Fanfarria
+628	Épica
+631	Electro
+632	Hacer un 180
+633	Tirada de fuego
+634	Hacer 140 puntos o más en una tirada
+635	Hacer 100 puntos o más en una tirada
+636	Acertar el centro
+637	Ojo de lince
+638	Tres centros en la misma tirada
+639	Acertar el triple 20
+640	Hat trick
+641	Tres triples en la misma tirada
+642	Terminar una partida con un cierre de 100 o más
+643	Simple, doble y triple en la misma tirada en Shanghai
+644	Primera victoria
+645	Ganar una partida a varios
+646	Ganar sin un solo dardo fuera de la diana
+647	Leyenda
+648	Habitual
+649	Campeón de torneo
+650	Ganar un torneo
+651	Trofeo desbloqueado
+652	Trofeo para
+653	En cabeza
+654	Rezagado
+655	se pone en cabeza!
+656	¡Pasado! Hay que terminar en un doble.
+657	¡Pasado! Quedaría un punto.
+658	¡Pasado!
+659	¡Enorme!
+660	¡Qué tirada!
+661	Ay.
+662	Habrá que despertarse.
+663	No muy allá.
+664	Entrada en escena
+665	Te toca,
+666	Toca para saltar
+667	¡Que gane el mejor!
+668	! ¡Que gane el mejor!
+669	Victoria de
+670	Bravo
+671	Jugadores guardados
+672	Fotos guardadas
+673	está listo!
+674	Bienvenido
+675	Maestro
+676	Experto
+677	Avanzado
+678	Aficionado
+679	Principiante
+680	Subida de nivel
+681	Nivel
+682	sube al nivel
+683	Recompensa desbloqueada
+684	Dardos
+685	Nuevos dardos desbloqueados:
+686	Acertar 3 triples 20
+687	Acertar 5 veces el centro
+688	Acertar 10 dobles
+689	Hacer una tirada de 100 puntos o más
+690	Acertar 3 triples 19
+691	Acertar 8 triples
+692	Hacer 3 tiradas de 60 puntos o más
+693	Ganar una partida
+694	Reventar 10 globos
+695	Acertar 5 triples 18
+696	Reto del día superado
+697	· racha
+698	¡Reto del día superado! Racha de
+699	🎯 Reto del día:
+700	Clásicos
+701	Carbono
+702	Diamante
+703	Desbloqueado en el nivel
+704	COMBO ×
+705	¡Imparable!
+706	¡Esto quema!
+707	Cerrar
+708	Los mejores momentos de la partida
+709	Una partida más para ver la curva.
+710	Clasificación
+711	Trofeos
+712	Niveles y reto
+713	Progreso
+714	Mapa de calor
+715	Liga del mes
+716	Lanza unos dardos para ver dónde da cada uno.
+717	Liga de {0}
+718	División {1}
+719	Ninguna partida este mes.
+720	¡Superado! ✅
+721	· racha de
+722	🏋️ Plan de entrenamiento · día {0}/7
+723	Empezar el ejercicio del día
+724	🎯 Reto del día
+725	Referencias: principiante ≈ 25 · jugador de bar ≈ 40 · jugador de club ≈ 60 · profesional ≈ 95 a 100 de media por tirada
+726	Juega partidas de 501, 301 o Puntuación máxima para seguir tu progreso.
+727	Juega una partida para llenar la clasificación.
+728	Victorias
+729	Partidas
+730	Media
+731	Récord
+732	Final
+733	Cuartos de final
+734	Octavos
+735	Exento
+736	Próximamente
+737	Campeón
+738	Campeón del torneo:
+739	pasa a la siguiente ronda
+741	Editar jugador
+742	Nombre
+743	Nombre del jugador
+744	Pronunciación del nombre
+745	🔊 Escuchar
+746	Cancelar
+748	Formato teléfono
+749	Estilo de dardos · se desbloquean al subir de nivel
+750	Clasificación y trofeos
+751	Reiniciar la clasificación
+752	¿Borrar toda la clasificación y todos los trofeos?
+753	Clasificación reiniciada
+754	Torneo
+755	Empezar
+756	Salir del torneo
+757	¿Salir del torneo en curso?
+758	Torneo terminado
+759	Continuar el torneo
+760	🏆 Clasificación y trofeos
+761	🏟️ Cuadro del torneo
+762	💾 Copia de seguridad y sincronización
+763	Tus jugadores, fotos, trofeos y clasificaciones se guardan en este navegador en este dispositivo. Haz una copia para no perder nada.
+764	Exportar una copia
+765	Restaurar una copia
+766	Copiar a otro dispositivo
+767	En este dispositivo: «Enviar». En el otro: escribe el código y «Recibir». Los perfiles se fusionan.
+768	Recibir
+769	Una sola
+770	Al mejor de 2
+771	Al mejor de 3
+772	Al mejor de 5
+773	pts en el 501
+774	Hándicap
+775	🎡 Rueda de la fortuna
+776	🎉 Modo fiesta
+777	Una prenda al azar cuando un dardo falla la diana
+778	📺 Para ver el juego en la tele: abre el Centro de control del iPad, toca «Duplicar pantalla» y elige tu Apple TV o tele compatible con AirPlay.
+779	¡Modo fiesta activado! Cuidado con las prendas.
+780	🌐 Jugar a distancia
+781	Cada uno juega en su propia diana, en su casa. Los dardos del otro jugador aparecen en directo en tu pantalla. El modo de juego es el que elige quien crea la partida.
+782	Tu nombre
+783	Crear una partida
+784	Da este código al otro jugador:
+785	Unirse
+786	Detener el juego a distancia
+787	Volumen de efectos
+788	Una música distinta para cada tema, independiente de los efectos de sonido
+789	Volumen de la música
+790	Anuncia en voz alta cada dardo, las tiradas y el siguiente jugador
+791	En 501 y 301, anuncia cómo cerrar («quedan 81: triple 19 y doble 12»)
+792	De vez en cuando, una pregunta: respuesta correcta = puntos extra
+793	🪶 Modo ligero
+794	Menos efectos, para una tableta antigua o para ahorrar batería
+795	🔋 Ahorro de batería
+796	Animaciones de fondo algo menos fluidas, menos confeti y fuegos artificiales, tema en pausa tras 1 minuto sin jugar. Puntuaciones, voz, sonidos y escenas sin cambios. También con el botón 🔋 de arriba.
+797	Transparencia de la diana
+798	Hacia la izquierda, la diana deja ver el tema de detrás
+799	Escenas animadas
+800	Pequeña animación del tema en cada doble, triple y centro
+801	Zoom en el dardo
+802	Hace zoom donde se ha clavado el dardo
+803	Cambio de jugador animado
+804	La diana desaparece y reaparece con un efecto en cada jugador
+805	Presentación de jugadores
+806	Cada jugador aparece en grande con su cara al empezar la partida
+807	Música de entrada
+808	Cada jugador sale a escena con su música, como los profesionales
+809	Estilo del comentarista
+810	Cambia el tono: estadio, arcade, tráiler
+811	Voz del comentarista
+812	Las voces ★ son las más naturales
+813	🔊 Probar la voz del comentarista
+814	Buenas noches, soy vuestro comentarista. ¡Triple veinte!
+815	La voz no está disponible en este navegador
+816	Activa primero los efectos de sonido
+817	Voz en español encontrada
+818	No hay voz en español, se prueba la voz predeterminada
+819	Error de voz:
+820	Comentarista activado
+821	Número de mangas
+822	Modo equipos
+823	4 jugadores: 1 y 3 contra 2 y 4, puntuación común (501, 301, Puntuación máxima)
+824	Cuadro de eliminación directa con partidos uno contra uno, a partir de 3 jugadores
+825	Olvidar {4}
+826	Jugadores guardados · toca para añadir
+827	Cambiar la música de entrada del jugador {1}
+828	🎵 Entrada: {2}
+829	8 jugadores como máximo
+830	Foto de
+831	encontrada
+832	Nueva cara para
+833	: toca el avatar para hacerle una foto
+834	El torneo necesita al menos 3 jugadores
+835	está conectado!
+836	✅ Conectado con
+837	Partida a distancia contra
+838	Conexión perdida con
+839	⏳ Esperando al otro jugador…
+840	❌ Error de red (
+841	). Inténtalo de nuevo.
+842	❌ No se pudo cargar el módulo de red. Comprueba Internet.
+843	Introduce el código de 4 caracteres
+844	ℹ️ Este código es el tuyo: es el otro jugador quien debe escribirlo en su tableta.
+845	❌ Código no encontrado. Comprueba el código.
+846	Juego a distancia detenido
+847	Es el turno de
+848	Le toca a
+849	pasar el turno
+850	Petición de revancha enviada
+852	Mega Titán
+853	Buen jugador
+854	Campeón del mundo
+855	Prenda para
+856	Imita a un animal
+857	Canta el estribillo que quieras
+858	Cuenta un chiste
+859	Habla con acento hasta tu próxima tirada
+860	Haz un cumplido a cada jugador
+861	Lanza el próximo dardo con un ojo cerrado
+862	Pon tu mejor mueca
+863	Aplaude al mejor jugador
+864	Da una vuelta a la habitación dando saltitos
+865	Grita muy fuerte «soy el rey de los dardos»
+866	EQUIPOS
+867	¡PARTIDO GANADO!
+868	MANGA GANADA
+869	Revancha
+870	📸 Resumen de la noche
+871	Rueda de la fortuna
+872	Girar la rueda
+873	en el tema
+874	! En el tema
+876	Resumen de la noche ·
+877	jugada
+878	Mejor tirada de la noche:
+879	Dardos conectados
+880	Resumen de la noche
+881	Mantén pulsada la imagen para guardarla o compartirla.
+882	Compartir
+883	Resumen Arène
+884	Mantén pulsada la imagen para guardarla
+885	Copia de Arène
+886	Copia descargada
+887	¿Fusionar con los datos actuales?\nAceptar = fusionar · Cancelar = reemplazar todo
+888	Copia restaurada
+889	Archivo de copia no válido
+890	⏳ En el otro dispositivo: Recibir y escribe este código.
+891	✅ ¡Perfiles enviados!
+892	❌ Módulo de red no disponible
+893	Introduce el código
+894	⏳ Recibiendo…
+895	✅ ¡Perfiles recibidos y fusionados!
+896	❌ Datos no válidos
+897	❌ Error de red
+898	El dardo de la victoria
+899	¿Cuántos números hay en una diana?
+900	¿Cuánto vale el centro (diana)?
+901	¿Cuántos dardos se lanzan por turno?
+902	¿Qué número está arriba del todo en la diana?
+903	¿Cuántas patas tiene una araña?
+904	¿Cuál es la capital de Francia?
+905	París
+908	¿Cuánto es 7 × 8?
+909	¿Qué planeta está más cerca del Sol?
+910	Mercurio
+911	Marte
+912	Venus
+913	¿Cuántos días tiene un año normal?
+914	¿Qué animal es el rey de la sabana?
+915	El elefante
+916	¿De qué color es una esmeralda?
+917	Verde
+918	Azul
+919	Roja
+920	¿Cuántos jugadores tiene un equipo de fútbol en el campo?
+921	¿Cuántos continentes hay en la Tierra?
+922	¿Cuál es el océano más grande?
+923	Pacífico
+924	Atlántico
+925	Índico
+926	¿Cuántos lados tiene un hexágono?
+927	¿Cuál es la puntuación inicial en el 501?
+928	¿Cuánto vale un triple 20?
+929	❓ Pregunta extra para {0}
+930	¡Respuesta correcta! Bono de
+931	estrellas
+932	¡Fallo! La respuesta era
+933	¡Inténtalo otra vez, lo vas a conseguir!
+934	¡Bravo por intentarlo!
+935	¡La próxima es la buena!
+936	Precisión: 10 tiradas con un objetivo fijo
+937	Dobles: Bob's 27
+938	Vuelta al reloj lo más rápido posible
+939	Cricket contra el ordenador (Buen jugador)
+940	Shanghai: regularidad en cada número
+941	Golf: 9 hoyos de precisión
+942	sueles irte a la izquierda del 20, al 5
+943	sueles irte a la derecha del 20, al 1
+944	% de triples
+945	número favorito:
+946	dardo
+947	📊 Análisis de la partida
+948	«Te toca…» (seguido del nombre)
+949	«Triple…» (seguido del número)
+950	«Doble…» (seguido del número)
+951	Dardo fuera de la diana
+952	Buena tirada
+953	Tirada de 100 a 139
+954	Tirada enorme
+955	Tirada de 140 o más
+956	Puntuación pasada
+957	Combo
+958	Tres buenos tiros seguidos
+959	Se pone en cabeza
+960	Un jugador pasa primero (seguido del nombre)
+961	Que gane el mejor
+962	Trofeo
+963	Se desbloquea un trofeo
+964	Un jugador sube de nivel
+965	Reto del día
+966	Prenda
+967	Modo fiesta (seguido de la prenda)
+968	Respuesta correcta
+969	Pregunta extra acertada
+970	Respuesta incorrecta
+971	Pregunta extra fallada
+972	Victoria
+973	«Victoria de…» (seguido del nombre)
+974	Campeón del torneo
+975	Fin del torneo (seguido del nombre)
+976	Escuchar
+977	Grabar
+978	Importar un sonido
+979	Eliminar
+980	Escena:
+981	Por ejemplo «¡POW!» para el boxeo, «¡GOL!» para el fútbol
+982	Pon nombre a los jugadores en «Nueva partida» para verlos aquí.
+983	Anuncios
+984	Escenas animadas de los temas
+985	Un sonido durante la escena animada (dobles, triples, centros). Elige un tema de la lista. {1} tema(s) con sonido.
+986	Nombres de los jugadores
+987	Graba el nombre de cada jugador: se dirá con tu voz en todos los anuncios.
+988	Números (opcional) · {5}/21 grabados
+989	Si grabas los números, todos los anuncios se harán con tu voz.
+990	El micrófono no está disponible aquí: importa un archivo de sonido

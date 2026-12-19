@@ -1,0 +1,330 @@
+0	=
+1	=
+2	=
+3	=
+4	=
+5	=
+6	=
+7	=
+8	Grandpa
+9	=
+10	=
+11	=
+12	=
+13	=
+14	Grandma
+15	Knight
+16	=
+17	=
+18	=
+19	=
+20	=
+21	Astronaut
+22	Wizard
+23	=
+24	=
+25	=
+26	Superhero
+27	Warrior
+28	Witch
+29	Shaved
+30	Short
+31	Side part
+32	Slicked back
+33	Curly
+34	=
+35	Long wavy
+36	Bob
+37	Bun
+38	Braids
+39	Bald
+40	Gender
+41	Man
+42	Woman
+43	Skin
+44	Hairstyle
+45	Hair
+46	Eyes
+47	Beard
+48	None
+49	Short
+50	Full
+51	Goatee
+52	Moustache
+53	Glasses
+54	Round
+55	Square
+56	Sunglasses
+57	Accessory
+58	None
+59	Cap
+60	Beanie
+61	Earrings
+62	Outfit
+63	Shirt
+64	Sweatshirt
+65	Jacket
+66	Turtleneck
+67	Jersey
+68	Colour
+69	=
+70	Smile
+71	Neutral
+72	Age
+73	Young
+74	Adult
+75	=
+76	=
+77	Treasure Island
+78	=
+79	TREASURE FOUND!
+80	180 – The chest is overflowing with gold!
+81	★ TREASURE MAP ★ X MARKS THE SPOT ★ GOLD COINS ★
+82	Clue
+83	Map
+84	Chest
+85	Compass
+86	TREASURE!
+87	Your turn, adventurer
+88	MISSED!
+89	Your dart sank to the bottom of the lagoon.
+90	A monkey hid it in a coconut tree.
+91	The treasure is elsewhere.
+92	Circus
+93	180 – The act of the century!
+94	Juggling
+95	Acrobatics
+96	Trapeze
+97	Ring
+98	The clown stole your dart.
+99	Fell off the tightrope.
+100	It ran off with the lion.
+101	Paris by night
+102	=
+103	OOH LA LA!
+104	180 – The City of Light lights up!
+105	★ BONSOIR PARIS ★ CAFÉ-CONCERT ★ UNDER THE ROOFTOPS ★
+106	=
+107	=
+108	=
+109	Beret
+110	Your turn, mon cher
+111	It fell into the Seine.
+112	A pigeon carried it off.
+113	SACRÉ BLEU!
+114	Not even on the board.
+115	180 – A shower of petals!
+116	ZEN MASTER
+117	★ CHERRY BLOSSOMS ★ HARMONY ★ SERENITY ★
+118	Petal
+119	Bamboo
+120	Cherry tree
+121	Lantern
+122	Your turn, gently
+123	Your dart joined the carp in the pond.
+124	Breathe, and try again.
+125	Carried away by the spring breeze.
+126	Desert of the East
+127	180 – The genie grants your wishes!
+128	★ CARAVAN ★ GOLDEN DUNES ★ STARRY NIGHT ★
+129	Grain of sand
+130	=
+131	Lamp
+132	GENIE!
+133	Your turn, traveller
+134	Your dart got lost in the dunes.
+135	The board wasn't there.
+136	The camel ate it.
+137	Savannah
+138	=
+139	180 – Legendary roar!
+140	Footprint
+141	Gallop
+142	Roar
+143	Your turn, explorer
+144	An elephant trampled your dart.
+145	The giraffe caught it in mid-air.
+146	The lion is not impressed.
+147	Mountain chalet
+148	180 – An avalanche of points!
+149	★ CHALET ★ LOG FIRE ★ HOT CHOCOLATE ★
+150	Snowflake
+151	Snowshoe
+152	Summit
+153	Bell
+154	Your turn, mountaineer
+155	Your dart ended up in the powder.
+156	Fingers are frozen.
+157	A marmot hid it.
+158	Neon city
+159	=
+160	=
+161	DAZZLING NEON!
+162	180 – The city never sleeps!
+163	LEGEND OF THE NIGHT
+164	★ MIDNIGHT ★ RAIN ON THE CITY ★ NEON LIGHTS ★
+165	Reflection
+166	Sign
+167	Neon
+168	Your turn, night owl
+169	The neon burnt out.
+170	Lost in the rain.
+171	A taxi took it away.
+172	Jazz club
+173	Chord
+174	Sax solo
+175	Double bass
+176	The pianist winced.
+177	It ended up in the saxophone.
+178	=
+179	180 – The perfect barrel!
+180	Ripple
+181	Roller
+182	Barrel
+183	Board
+184	Your turn, surfer
+185	You swallowed a wave.
+186	The wave was too big.
+187	Your board left without you.
+188	Medieval
+189	180 – A rain of arrows!
+190	Sword strike
+191	Masterstroke
+192	Royal crest
+193	Your turn, noble archer
+194	Your arrow ended up in the moat.
+195	Go back to herding pigs.
+196	The dragon deflected your shot.
+197	Volcano
+198	ERUPTION!
+199	180 – The volcano explodes!
+200	MASTER OF FIRE
+201	★ ERUPTION ALERT ★ MOLTEN LAVA ★
+202	Ember
+203	Lava flow
+204	=
+205	Crater
+206	Your turn, it's heating up
+207	Your dart melted in the lava.
+208	Even the volcano is laughing.
+209	You didn't set anything on fire.
+210	Beach
+211	180 – Perfect sunset!
+212	Seashell
+213	Sandcastle
+214	Buoy
+215	Your turn, beachcomber
+216	Your dart went out to sea.
+217	A crab stole it.
+218	Put your cap on.
+219	Storm
+220	180 – Lightning has struck!
+221	STORM MASTER
+222	★ STORM ALERT ★ LIGHTNING ★ THUNDER ★
+223	Raindrop
+224	Downpour
+225	Lightning
+226	Eye of the storm
+227	Your turn, in the storm
+228	Your dart slipped in the rain.
+229	The wind blew everything away.
+230	THUNDERSTRUCK!
+231	But not the right way.
+232	180 – The crowd goes wild!
+233	Guitar solo
+234	Amp
+235	On stage
+236	The crowd is booing.
+237	Your string snapped.
+238	Go and tune your guitar.
+239	=
+240	180 – Hat trick!
+241	Pass
+242	Slapshot
+243	Goal
+244	Face-off
+245	On the ice
+246	The puck slid under the boards.
+247	PENALTY!
+248	Two minutes in the box.
+249	SAVE!
+250	The goalie stopped everything.
+251	=
+252	Rally
+253	Backhand
+254	=
+255	Serve
+256	The ball is out.
+257	You have to hit the box.
+258	Let… or not.
+259	Unicorns
+260	180 – Perfect rainbow!
+261	Glitter
+262	Cloud
+263	Your turn, little star
+264	The unicorn ate your dart.
+265	Just a little more effort.
+266	But not on the board.
+267	THE DRAGON AWAKENS!
+268	★ LANTERN FESTIVAL ★ YEAR OF THE DRAGON ★
+269	Fan
+270	=
+271	Gold coin
+272	Your turn, honourable player
+273	The dragon blew on your dart.
+274	It flew away with the lanterns.
+275	The sage bides his time.
+276	=
+277	=
+278	SYSTEM OVERLOAD!
+279	180 – Robotic precision!
+280	SUPREME ROBOT
+281	★ BEEP BOOP ★ COMPUTING ★ 100% PRECISION ★
+282	Beep
+283	=
+284	Core
+285	Next unit
+286	Rebooting arm.
+287	Northern lights
+288	MAGICAL!
+289	180 – The sky lights up!
+290	Glow
+291	Veil
+292	Aurora
+293	North Star
+294	Your turn, traveller
+295	Lost in the polar night.
+296	Too cold to aim.
+297	An arctic fox carried it off.
+298	Beer festival
+299	180 – A round for everyone!
+300	KING OF THE PARTY
+301	★ PROST ★ CHEERS ★ ROUND FOR EVERYONE ★
+302	Sip
+303	Pint
+304	Stein
+305	Pretzel
+306	ROUND!
+307	Cheers, your turn
+308	You knocked over your stein.
+309	Maybe it's time for a break.
+310	Your dart ended up in the froth.
+311	=
+312	CONTROLLED DRIFT!
+313	★ SPECIAL STAGE ★ DRIFT ★ STOPWATCH ★
+314	Bend
+315	Hairpin
+316	Jump
+317	Checkpoint
+318	At the start of the stage
+319	Your car is on its roof.
+320	Straight into the ditch.
+321	You lost your co-driver.
+322	=
+323	180 – Horde exterminated!
+324	Bite
+325	Shovel strike
+326	Headshot
+327	Brain
+328	Survive if you can
+329	A zombie ate your dart.

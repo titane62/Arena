@@ -1,0 +1,456 @@
+8	Opa
+14	Oma
+15	Ritter
+21	Astronaut
+22	Zauberer
+26	Superheld
+27	Kriegerin
+28	Hexe
+29	Rasiert
+30	Kurz
+31	Seitenscheitel
+32	Zurückgekämmt
+33	Lockig
+35	Lang gewellt
+36	Bob
+37	Dutt
+38	Zöpfe
+39	Glatze
+40	Geschlecht
+41	Mann
+42	Frau
+43	Haut
+44	Frisur
+45	Haare
+46	Augen
+47	Bart
+48	Keiner
+49	Kurz
+50	Voll
+51	Kinnbart
+52	Schnurrbart
+53	Brille
+54	Rund
+55	Eckig
+56	Sonnenbrille
+57	Accessoire
+58	Keins
+59	Kappe
+60	Mütze
+61	Ohrringe
+62	Kleidung
+63	Hemd
+64	Sweatshirt
+65	Jacke
+66	Rollkragen
+67	Trikot
+68	Farbe
+69	Ausdruck
+70	Lächeln
+71	Neutral
+72	Alter
+73	Jung
+74	Erwachsen
+75	=
+76	=
+77	Schatzinsel
+79	SCHATZ GEFUNDEN!
+80	180 – Die Truhe quillt über vor Gold!
+81	★ SCHATZKARTE ★ X MARKIERT DIE STELLE ★ GOLDMÜNZEN ★
+82	Hinweis
+83	Karte
+84	Truhe
+85	Kompass
+86	SCHATZ!
+87	Du bist dran, Abenteurer
+88	DANEBEN!
+89	Dein Pfeil ist in der Lagune versunken.
+90	Ein Affe hat ihn in einer Kokospalme versteckt.
+91	Der Schatz liegt woanders.
+92	Zirkus
+93	180 – Die Nummer des Jahrhunderts!
+94	Jonglage
+95	Akrobatik
+96	Trapez
+97	Manege
+98	Der Clown hat deinen Pfeil geklaut.
+99	Vom Hochseil gefallen.
+100	Er ist mit dem Löwen abgehauen.
+101	Paris bei Nacht
+103	OH LÀ LÀ!
+104	180 – Die Stadt der Lichter erstrahlt!
+105	★ BONSOIR PARIS ★ CAFÉ-CONCERT ★ UNTER DEN DÄCHERN ★
+109	Baskenmütze
+110	Du bist dran, mon cher
+111	Er ist in die Seine gefallen.
+112	Eine Taube hat ihn mitgenommen.
+113	SACRÉ BLEU!
+114	Nicht mal auf der Scheibe.
+115	180 – Ein Blütenregen!
+116	ZEN-MEISTER
+117	★ KIRSCHBLÜTEN ★ HARMONIE ★ GELASSENHEIT ★
+118	Blütenblatt
+119	Bambus
+120	Kirschbaum
+121	Laterne
+122	Du bist dran, ganz sanft
+123	Dein Pfeil ist bei den Karpfen im Teich.
+124	Atme durch und versuch es nochmal.
+125	Vom Frühlingswind davongetragen.
+126	Wüste des Orients
+127	180 – Der Dschinn erfüllt deine Wünsche!
+128	★ KARAWANE ★ GOLDENE DÜNEN ★ STERNENNACHT ★
+129	Sandkorn
+130	Oase
+131	Lampe
+132	DSCHINN!
+133	Du bist dran, Reisender
+134	Dein Pfeil hat sich in den Dünen verirrt.
+135	Die Scheibe war nicht da.
+136	Das Kamel hat ihn gefressen.
+137	Savanne
+139	180 – Legendäres Gebrüll!
+140	Fußspur
+141	Galopp
+142	Gebrüll
+143	Du bist dran, Entdecker
+144	Ein Elefant ist auf deinen Pfeil getreten.
+145	Die Giraffe hat ihn im Flug geschnappt.
+146	Der Löwe ist nicht beeindruckt.
+147	Berghütte
+148	180 – Eine Lawine aus Punkten!
+149	★ HÜTTE ★ KAMINFEUER ★ HEISSE SCHOKOLADE ★
+150	Schneeflocke
+151	Schneeschuh
+152	Gipfel
+153	Glocke
+154	Du bist dran, Bergsteiger
+155	Dein Pfeil liegt im Pulverschnee.
+156	Die Finger sind eingefroren.
+157	Ein Murmeltier hat ihn versteckt.
+158	Neonstadt
+161	GRELLES NEON!
+162	180 – Die Stadt schläft nie!
+163	LEGENDE DER NACHT
+164	★ MITTERNACHT ★ REGEN ÜBER DER STADT ★ NEONLICHTER ★
+165	Spiegelung
+166	Leuchtschild
+167	Neon
+168	Du bist dran, Nachteule
+169	Die Neonröhre ist durchgebrannt.
+170	Im Regen verloren.
+171	Ein Taxi hat ihn mitgenommen.
+172	Jazzclub
+173	Akkord
+174	Saxofonsolo
+175	Kontrabass
+176	Der Pianist hat das Gesicht verzogen.
+177	Er ist im Saxofon gelandet.
+179	180 – Die perfekte Tube!
+180	Kleine Welle
+181	Brecher
+182	Tube
+183	Brett
+184	Du bist dran, Surfer
+185	Du hast Wasser geschluckt.
+186	Die Welle war zu groß.
+187	Dein Brett ist ohne dich weg.
+188	Mittelalter
+189	180 – Ein Pfeilhagel!
+190	Schwerthieb
+191	Meisterstreich
+192	Königswappen
+193	Du bist dran, edler Bogenschütze
+194	Dein Pfeil ist im Burggraben gelandet.
+195	Geh zurück und hüte die Schweine.
+196	Der Drache hat deinen Wurf abgelenkt.
+197	Vulkan
+198	AUSBRUCH!
+199	180 – Der Vulkan explodiert!
+200	MEISTER DES FEUERS
+201	★ AUSBRUCHSALARM ★ GESCHMOLZENE LAVA ★
+202	Glut
+203	Lavastrom
+204	Magma
+205	Krater
+206	Du bist dran, es wird heiß
+207	Dein Pfeil ist in der Lava geschmolzen.
+208	Sogar der Vulkan lacht.
+209	Du hast nichts entzündet.
+210	Strand
+211	180 – Perfekter Sonnenuntergang!
+212	Muschel
+213	Sandburg
+214	Boje
+215	Du bist dran, Strandgast
+216	Dein Pfeil ist aufs Meer hinaus.
+217	Ein Krebs hat ihn geklaut.
+218	Setz deine Kappe auf.
+219	Gewitter
+220	180 – Der Blitz hat eingeschlagen!
+221	MEISTER DES STURMS
+222	★ STURMWARNUNG ★ BLITZE ★ DONNER ★
+223	Tropfen
+224	Platzregen
+225	Blitz
+226	Auge des Sturms
+227	Du bist dran, im Gewitter
+228	Dein Pfeil ist im Regen abgerutscht.
+229	Der Wind hat alles weggeweht.
+230	VOM BLITZ GETROFFEN!
+231	Aber nicht so, wie gedacht.
+232	180 – Das Publikum tobt!
+233	Gitarrensolo
+234	Verstärker
+235	Auf der Bühne
+236	Das Publikum pfeift.
+237	Deine Saite ist gerissen.
+238	Geh deine Gitarre stimmen.
+240	180 – Hattrick!
+241	Pass
+242	Schlagschuss
+243	Tor
+244	Bully
+245	Auf dem Eis
+246	Der Puck ist unter die Bande gerutscht.
+247	STRAFE!
+248	Zwei Minuten auf die Strafbank.
+249	PARADE!
+250	Der Torwart hält alles.
+252	Ballwechsel
+253	Rückhand
+255	Aufschlag
+256	Der Ball ist im Aus.
+257	Du musst ins Feld treffen.
+258	Wiederholen… oder auch nicht.
+259	Einhörner
+260	180 – Perfekter Regenbogen!
+261	Glitzer
+262	Wolke
+263	Du bist dran, kleiner Stern
+264	Das Einhorn hat deinen Pfeil gefressen.
+265	Noch ein kleines bisschen.
+266	Aber nicht auf der Scheibe.
+267	DER DRACHE ERWACHT!
+268	★ LATERNENFEST ★ JAHR DES DRACHEN ★
+269	Fächer
+270	Drache
+271	Goldmünze
+272	Du bist dran, ehrenwerter Spieler
+273	Der Drache hat auf deinen Pfeil gepustet.
+274	Er ist mit den Laternen davongeflogen.
+275	Der Weise wartet ab.
+276	Roboter
+278	SYSTEM ÜBERLASTET!
+279	180 – Roboterpräzision!
+280	SUPER-ROBOTER
+281	★ PIEP PIEP ★ BERECHNUNG LÄUFT ★ PRÄZISION 100 % ★
+282	Piep
+283	Laser
+284	Kern
+285	Nächste Einheit
+286	Arm wird neu gestartet.
+287	Polarlichter
+288	ZAUBERHAFT!
+289	180 – Der Himmel leuchtet!
+290	Schimmer
+291	Schleier
+292	Polarlicht
+293	Polarstern
+294	Du bist dran, Reisender
+295	In der Polarnacht verloren.
+296	Zu kalt zum Zielen.
+297	Ein Polarfuchs hat ihn mitgenommen.
+298	Bierfest
+299	180 – Eine Runde für alle!
+300	KÖNIG DER PARTY
+301	★ PROSIT ★ PROST ★ LOKALRUNDE ★
+302	Schluck
+303	Pint
+304	Maßkrug
+305	Brezel
+306	RUNDE!
+307	Prost, du bist dran
+308	Du hast deinen Krug umgeworfen.
+309	Vielleicht ist es Zeit für eine Pause.
+310	Dein Pfeil ist im Schaum gelandet.
+312	KONTROLLIERTER DRIFT!
+313	★ WERTUNGSPRÜFUNG ★ DRIFT ★ STOPPUHR ★
+314	Kurve
+315	Haarnadelkurve
+316	Sprung
+317	Kontrollpunkt
+318	Am Start der Prüfung
+319	Dein Auto liegt auf dem Dach.
+320	Ab in den Graben.
+321	Du hast deinen Beifahrer verloren.
+323	180 – Horde ausgelöscht!
+324	Biss
+325	Schaufelhieb
+326	Kopfschuss
+327	Gehirn
+328	Überleb, wenn du kannst
+329	Ein Zombie hat deinen Pfeil gefressen.
+330	Du wurdest gerade gebissen.
+331	Da bräuchte es schon etwas mehr.
+332	Piraten
+333	ENTERN!
+334	180 – Schatz gefunden!
+335	★ ENTERN ★ VERSTECKTER SCHATZ ★ TOTENKOPFFLAGGE ★
+336	Säbelhieb
+337	Breitseite
+338	Kanonenkugel
+339	Schatztruhe
+340	Alle Mann an Deck
+341	Dein Pfeil sinkt auf den Meeresgrund.
+342	Der Papagei lacht dich aus.
+343	Geh das Deck schrubben.
+344	Basketball
+345	180 – Wahnsinnige Dreier!
+346	★ BUZZER ★ DREIER ★ DUNK ★
+347	Zweier
+348	Dreier
+349	Dein Ball
+350	Nicht mal der Ring…
+351	Der Ball ist im Aus.
+352	GEBLOCKT!
+353	Die Wand hat geblockt.
+355	Schauder
+356	Zauberspruch
+357	Fluch
+358	Kürbis
+359	GRUSEL!
+360	Du bist dran, wenn du dich traust
+361	Ein Geist hat deinen Pfeil abgelenkt.
+362	Der Kürbis lacht immer noch.
+363	Dein Pfeil ist verhext.
+364	Weihnachten
+365	180 – Der Weihnachtsmann ist stolz!
+366	WEIHNACHTSKÖNIG
+367	★ FROHE WEIHNACHTEN ★ HO HO HO ★ FROHE FESTTAGE ★
+368	Girlande
+369	Geschenk
+370	Christbaumspitze
+371	Du bist dran
+372	Ein Rentier hat deinen Pfeil gefressen.
+373	Er ist durch den Kamin verschwunden.
+374	Kein Geschenk für diesen Wurf.
+375	★ LICHTER AUS ★ LOS GEHT'S ★ ZIELFLAGGE ★
+376	Überholmanöver
+377	Boxenstopp
+378	In der Startaufstellung
+379	Ab ins Kiesbett.
+380	Zurück an die Box.
+381	Die gelbe Flagge ist draußen.
+383	180 – Der Schnellste im Westen!
+384	SHERIFF
+385	★ WANTED ★ SALOON ★ DUELL UM HIGH NOON ★
+387	Präzisionsschuss
+388	Sheriffstern
+389	Ziehen
+390	Der Steppenläufer rollt weiter.
+391	DANEBEN!
+392	Sogar der Totengräber langweilt sich.
+393	Zurück in den Saloon.
+394	180 – Feindliche Flotte vernichtet!
+395	MEISTER DER GALAXIS
+396	★ ALARMSTUFE ROT ★ SCHILDE AKTIV ★ FEUER FREI ★
+397	Torpedo
+398	Ziel erfasst
+399	Reaktor zerstört!
+400	Pilot, du bist dran
+401	Der Laser verschwindet im All.
+402	Sogar ein Asteroid hätte besser getroffen.
+403	Das Ziel ist ausgewichen.
+404	Wir haben ein Zielproblem.
+405	Dinosaurier
+406	METEORIT!
+407	Kralle
+408	Schwanzhieb
+409	Ei gefunden
+410	Du bist dran mit Jagen
+411	GEFRESSEN!
+412	Ein T-Rex hat deinen Pfeil gefressen.
+413	Sogar ein Diplodocus zielt besser.
+414	Dein Pfeil ist in den Sumpf gefallen.
+415	Wir finden ihn in 65 Millionen Jahren.
+416	Boxen
+417	★ RUNDE 1 ★ KAMPF DES JAHRHUNDERTS ★ TITEL IN GEFAHR ★ K.O.
+418	Gerade
+419	Haken
+421	Volltreffer
+422	Ab in den Ring
+423	Er ist deinem Pfeil ausgewichen.
+424	Zurück in deine Ecke…
+425	AUA!
+426	Die Wand hat unter die Gürtellinie geschlagen.
+427	Fußball
+428	★ ANSTOSS ★ DAS PUBLIKUM TOBT ★ TOR! ★
+429	Schuss
+430	Winkel
+431	Elfmeter
+432	Die Fahne ist oben.
+433	Der Pfosten wackelt noch…
+434	Ein Fan ist mit dem Pfeil abgehauen.
+435	Für versuchten Schuss auf die Wand.
+436	Traditionell
+438	Klassisch
+439	180 Punkte, die Bank ist gesprengt!
+440	Neon-Flipper
+441	MEGA-BONUS
+442	SPIEL GEWONNEN
+443	Galaxie
+444	Retro-Arcade
+445	Kaisergold
+447	Nichts geht mehr!
+448	BONUS ×2 ★ EXTRABALL ★ SUPER-JACKPOT ★ TILT ★
+450	Die Tanzfläche gehört dir!
+452	ZIEL ZERSTÖRT
+453	MISSION ERFÜLLT
+454	Süßigkeiten
+455	Zu süß!
+456	Ozean
+457	Flutwelle!
+458	Eis
+459	Lava
+460	AUSBRUCH
+461	MÜNZE EINWERFEN ★ SPIELER 1 BEREIT ★
+462	Tropisch
+464	Die Wand sagt danke.
+465	Da hängt eine Scheibe, weißt du?
+466	Laservisier… kaputt.
+467	Sogar die Katze ist ausgewichen.
+468	Hast du auf den Kühlschrank gezielt?
+469	HALLO?
+470	Die Scheibe antwortet nicht mehr…
+471	Die Tapete hat einiges abbekommen.
+472	Sagen wir, das war ein Aufwärmwurf.
+473	Das haben die Nachbarn gehört.
+474	HEY!
+475	Die Scheibe ist das runde Ding in der Mitte.
+476	WAND-HATTRICK!
+477	Wand-Weltmeister 🏆
+478	Die Wand bekommt langsam Angst…
+479	Daneben
+480	Bull
+481	=
+482	=
+483	Single
+484	Marimba
+485	Münze
+486	Bass
+487	Kristall
+488	GLÜCKSZAHL
+489	Triff die
+490	für den Jackpot!
+491	Glückszahl getroffen!
+492	WIRF EINEN PFEIL
+493	GLÜCKSZAHL ZU GEWINNEN
+494	SEID IHR BEREIT?
+495	Viel Spaß beim Spiel!
+497	Rund um die Uhr
+499	Halve-it
+501	Luftballons
+502	Training
+506	Drei gewinnt
+507	Sterne (Kinder)

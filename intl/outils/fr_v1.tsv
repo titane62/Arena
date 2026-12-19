@@ -1,0 +1,1690 @@
+0	Léo
+1	Emma
+2	Karim
+3	Aïcha
+4	Marco
+5	Chloé
+6	Hugo
+7	Inès
+8	Papy
+9	Malik
+10	Yuki
+11	Sam
+12	Lina
+13	Tom
+14	Mamie
+15	Chevalier
+16	Robot
+17	Ninja
+18	Alien
+19	Pirate
+20	Viking
+21	Astronaute
+22	Magicien
+23	Cowboy
+24	Zombie
+25	Vampire
+26	Super-héros
+27	Guerrière
+28	Sorcière
+29	Rasé
+30	Court
+31	Raie côté
+32	En arrière
+33	Bouclé
+34	Afro
+35	Long ondulé
+36	Carré
+37	Chignon
+38	Tresses
+39	Chauve
+40	Genre
+41	Homme
+42	Femme
+43	Peau
+44	Coiffure
+45	Cheveux
+46	Yeux
+47	Barbe
+48	Aucune
+49	Courte
+50	Pleine
+51	Bouc
+52	Moustache
+53	Lunettes
+54	Rondes
+55	Carrées
+56	Soleil
+57	Accessoire
+58	Aucun
+59	Casquette
+60	Bonnet
+61	Boucles
+62	Tenue
+63	Chemise
+64	Sweat
+65	Veste
+66	Col roulé
+67	Maillot
+68	Couleur
+69	Expression
+70	Sourire
+71	Neutre
+72	Âge
+73	Jeune
+74	Adulte
+75	Senior
+76	Avatar
+77	Île au trésor
+78	Bungee
+79	TRÉSOR DÉCOUVERT !
+80	180 – Le coffre déborde d'or !
+81	★ CARTE AU TRÉSOR ★ X MARQUE L'ENDROIT ★ PIÈCES D'OR ★
+82	Indice
+83	Carte
+84	Coffre
+85	Boussole
+86	TRÉSOR !
+87	À toi, aventurier
+88	RATÉ !
+89	Ta fléchette a coulé au fond du lagon.
+90	Un singe l'a cachée dans un cocotier.
+91	Le trésor est ailleurs.
+92	Cirque
+93	180 – Le numéro du siècle !
+94	Jonglage
+95	Acrobatie
+96	Trapèze
+97	Piste
+98	Le clown a piqué ta fléchette.
+99	Chute du fil de fer.
+100	Elle est partie avec le lion.
+101	Paris la nuit
+102	Cinzel
+103	OH LÀ LÀ !
+104	180 – La ville lumière s'illumine !
+105	★ BONSOIR PARIS ★ CAFÉ-CONCERT ★ SOUS LES TOITS ★
+106	Croissant
+107	Baguette
+108	Champagne
+109	Béret
+110	À vous, mon cher
+111	Elle est tombée dans la Seine.
+112	Un pigeon l'a emportée.
+113	SACRÉ BLEU !
+114	Même pas dans la cible.
+115	180 – Pluie de pétales !
+116	MAÎTRE ZEN
+117	★ FLEURS DE CERISIER ★ HARMONIE ★ SÉRÉNITÉ ★
+118	Pétale
+119	Bambou
+120	Cerisier
+121	Lanterne
+122	À vous, en douceur
+123	Ta fléchette a rejoint les carpes du bassin.
+124	Respire, et recommence.
+125	Emportée par le vent du printemps.
+126	Désert d'Orient
+127	180 – Le génie exauce tes vœux !
+128	★ CARAVANE ★ DUNES DORÉES ★ NUIT ÉTOILÉE ★
+129	Grain de sable
+130	Oasis
+131	Lampe
+132	GÉNIE !
+133	À vous, voyageur
+134	Ta fléchette s'est perdue dans les dunes.
+135	La cible n'était pas là.
+136	Le chameau l'a mangée.
+137	Savane
+138	Anton
+139	180 – Rugissement légendaire !
+140	Empreinte
+141	Galop
+142	Rugissement
+143	À toi, explorateur
+144	Un éléphant a piétiné ta fléchette.
+145	La girafe l'a attrapée au vol.
+146	Le lion n'est pas impressionné.
+147	Chalet de montagne
+148	180 – Avalanche de points !
+149	★ CHALET ★ FEU DE CHEMINÉE ★ CHOCOLAT CHAUD ★
+150	Flocon
+151	Raquette
+152	Sommet
+153	Cloche
+154	À toi, montagnard
+155	Ta fléchette a fini dans la poudreuse.
+156	Les doigts sont gelés.
+157	Une marmotte l'a cachée.
+158	Ville néon
+159	Monoton
+160	Audiowide
+161	NÉON ÉCLATANT !
+162	180 – La ville ne dort jamais !
+163	LÉGENDE DE LA NUIT
+164	★ MINUIT ★ PLUIE SUR LA VILLE ★ LUMIÈRES NÉON ★
+165	Reflet
+166	Enseigne
+167	Néon
+168	À toi, oiseau de nuit
+169	Le néon a grillé.
+170	Perdue sous la pluie.
+171	Un taxi l'a emportée.
+172	Club de jazz
+173	Accord
+174	Solo de sax
+175	Contrebasse
+176	Le pianiste a grimacé.
+177	Elle a fini dans le saxophone.
+178	Surf
+179	180 – Le tube parfait !
+180	Vaguelette
+181	Rouleau
+182	Tube
+183	Planche
+184	À toi, surfeur
+185	Tu as bu la tasse.
+186	La vague était trop grosse.
+187	Ta planche est partie sans toi.
+188	Médiéval
+189	180 – Une pluie de flèches !
+190	Coup d'épée
+191	Coup de maître
+192	Écu royal
+193	À vous, noble archer
+194	Ta flèche a fini dans les douves.
+195	Retourne garder les cochons.
+196	Le dragon a dévié ton tir.
+197	Volcan
+198	ÉRUPTION !
+199	180 – Le volcan explose !
+200	MAÎTRE DU FEU
+201	★ ALERTE ÉRUPTION ★ LAVE EN FUSION ★
+202	Braise
+203	Coulée
+204	Magma
+205	Cratère
+206	À toi, ça chauffe
+207	Ta fléchette a fondu dans la lave.
+208	Même le volcan rigole.
+209	Tu n'as rien enflammé.
+210	Plage
+211	180 – Coucher de soleil parfait !
+212	Coquillage
+213	Château de sable
+214	Bouée
+215	À toi, plagiste
+216	Ta fléchette est partie à la mer.
+217	Un crabe l'a volée.
+218	Mets ta casquette.
+219	Orage
+220	180 – La foudre est tombée !
+221	MAÎTRE DE L'ORAGE
+222	★ ALERTE ORAGE ★ ÉCLAIRS ★ TONNERRE ★
+223	Goutte
+224	Averse
+225	Éclair
+226	Œil du cyclone
+227	À toi, sous l'orage
+228	Ta fléchette a glissé sous la pluie.
+229	Le vent a tout emporté.
+230	FOUDROYÉ !
+231	Mais pas dans le bon sens.
+232	180 – La foule est en délire !
+233	Solo de guitare
+234	Ampli
+235	Sur scène
+236	Le public siffle.
+237	Ta corde a cassé.
+238	Retourne accorder ta guitare.
+239	Hockey
+240	180 – Tour du chapeau !
+241	Passe
+242	Lancer frappé
+243	But
+244	Mise en jeu
+245	Sur la glace
+246	Le palet a glissé sous la bande.
+247	PÉNALITÉ !
+248	Deux minutes au banc.
+249	ARRÊT !
+250	Le gardien a tout pris.
+251	Tennis
+252	Échange
+253	Revers
+254	Smash
+255	Service
+256	La balle est sortie.
+257	Il faut viser le carré.
+258	À rejouer… ou pas.
+259	Licornes
+260	180 – Arc-en-ciel parfait !
+261	Paillette
+262	Nuage
+263	À toi, petite étoile
+264	La licorne a mangé ta fléchette.
+265	Encore un petit effort.
+266	Mais pas dans la cible.
+267	LE DRAGON S'ÉVEILLE !
+268	★ FÊTE DES LANTERNES ★ ANNÉE DU DRAGON ★
+269	Éventail
+270	Dragon
+271	Pièce d'or
+272	À vous, honorable joueur
+273	Le dragon a soufflé sur ta fléchette.
+274	Elle s'est envolée avec les lanternes.
+275	Le sage attend son heure.
+276	Robots
+277	Orbitron
+278	SYSTÈME SURCHARGÉ !
+279	180 – Précision robotique !
+280	ROBOT SUPRÊME
+281	★ BIP BOUP ★ CALCUL EN COURS ★ PRÉCISION 100 % ★
+282	Bip
+283	Laser
+284	Noyau
+285	Unité suivante
+286	Redémarrage du bras en cours.
+287	Aurores boréales
+288	FÉERIQUE !
+289	180 – Le ciel s'illumine !
+290	Lueur
+291	Voile
+292	Aurore
+293	Étoile polaire
+294	À toi, voyageur
+295	Perdue dans la nuit polaire.
+296	Trop froid pour viser.
+297	Un renard polaire l'a emportée.
+298	Fête de la bière
+299	180 – Tournée générale !
+300	ROI DE LA FÊTE
+301	★ PROSIT ★ SANTÉ ★ TOURNÉE GÉNÉRALE ★
+302	Gorgée
+303	Pinte
+304	Chope
+305	Bretzel
+306	TOURNÉE !
+307	Santé, c'est à toi
+308	Tu as renversé ta chope.
+309	Il faudrait peut-être faire une pause.
+310	Ta fléchette a fini dans la mousse.
+311	Rallye
+312	DÉRAPAGE CONTRÔLÉ !
+313	★ SPÉCIALE ★ DÉRAPAGE ★ CHRONO ★
+314	Virage
+315	Épingle
+316	Saut
+317	Point de contrôle
+318	Au départ de la spéciale
+319	Ta voiture est sur le toit.
+320	Direction le fossé.
+321	Tu as perdu ton copilote.
+322	Zombies
+323	180 – Horde exterminée !
+324	Morsure
+325	Coup de pelle
+326	Tir en pleine tête
+327	Cerveau
+328	Survis si tu peux
+329	Un zombie a mangé ta fléchette.
+330	Tu viens de te faire mordre.
+331	Il t'en faudrait un peu plus.
+332	Pirates
+333	À L'ABORDAGE !
+334	180 – Trésor trouvé !
+335	★ À L'ABORDAGE ★ TRÉSOR CACHÉ ★ PAVILLON NOIR ★
+336	Coup de sabre
+337	Bordée
+338	Boulet de canon
+339	Coffre au trésor
+340	À l'abordage
+341	Ta fléchette coule au fond de la mer.
+342	Le perroquet se moque de toi.
+343	Retourne frotter le pont.
+344	Basket
+345	180 – Trois points de folie !
+346	★ BUZZER ★ PANIER À 3 POINTS ★ DUNK ★
+347	Panier à 2
+348	Panier à 3 points
+349	Ballon à toi
+350	Même pas le cercle…
+351	Le ballon est sorti des limites.
+352	CONTRÉ !
+353	Le mur a fait un contre.
+354	Halloween
+355	Frisson
+356	Sortilège
+357	Malédiction
+358	Citrouille
+359	ÉPOUVANTE !
+360	À toi, si tu oses
+361	Un fantôme a dévié ta fléchette.
+362	La citrouille rigole encore.
+363	Ta fléchette est ensorcelée.
+364	Noël
+365	180 – Le père Noël est fier !
+366	ROI DE NOËL
+367	★ JOYEUX NOËL ★ HO HO HO ★ BONNES FÊTES ★
+368	Guirlande
+369	Cadeau
+370	Étoile du sapin
+371	À toi de jouer
+372	Un renne a mangé ta fléchette.
+373	Elle est partie dans la cheminée.
+374	Pas de cadeau pour ce tir.
+375	★ FEUX ÉTEINTS ★ C'EST PARTI ★ DRAPEAU À DAMIER ★
+376	Dépassement
+377	Arrêt au stand
+378	Au départ
+379	Direction le bac à graviers.
+380	Retour aux stands.
+381	Le drapeau jaune est sorti.
+382	Western
+383	180 – Le plus rapide de l'Ouest !
+384	SHÉRIF
+385	★ WANTED ★ SALOON ★ DUEL À MIDI ★
+386	Lasso
+387	Tir de précision
+388	Étoile de shérif
+389	Dégaine
+390	La balle de foin roule toujours.
+391	À CÔTÉ !
+392	Même le croque-mort s'ennuie.
+393	Retourne au saloon.
+394	180 – Flotte ennemie anéantie !
+395	MAÎTRE DE LA GALAXIE
+396	★ ALERTE ROUGE ★ BOUCLIERS ACTIVÉS ★ FEU À VOLONTÉ ★
+397	Torpille
+398	Cible verrouillée
+399	Réacteur détruit !
+400	Pilote, à vous
+401	Le laser file dans le vide spatial.
+402	Même un astéroïde aurait fait mieux.
+403	La cible a dévié ton tir.
+404	On a un problème de visée.
+405	Dinosaures
+406	MÉTÉORITE !
+407	Griffe
+408	Coup de queue
+409	Œuf trouvé
+410	À toi de chasser
+411	CROQUÉ !
+412	Un T-rex a mangé ta fléchette.
+413	Même un diplodocus vise mieux.
+414	Ta fléchette est tombée dans le marais.
+415	On la retrouvera dans 65 millions d'années.
+416	Boxe
+417	★ ROUND 1 ★ COMBAT DU SIÈCLE ★ CEINTURE EN JEU ★ K.-O.
+418	Direct
+419	Crochet
+420	Uppercut
+421	Dans le mille
+422	Montez sur le ring
+423	Il a esquivé ta fléchette.
+424	Retourne dans ton coin…
+425	AÏE !
+426	Coup sous la ceinture du mur.
+427	Football
+428	★ COUP D'ENVOI ★ LA FOULE EN DÉLIRE ★ BUT ! ★
+429	Frappe
+430	Lucarne
+431	Penalty
+432	Le drapeau est levé.
+433	Le poteau a tremblé…
+434	Un supporter repart avec la fléchette.
+435	Pour tentative de tir sur le mur.
+436	Traditionnelle
+437	Unbounded
+438	Classique
+439	180 points, la banque saute !
+440	Flipper Néon
+441	MÉGA BONUS
+442	PARTIE GAGNÉE
+443	Galaxie
+444	Rétro Arcade
+445	Or Impérial
+446	Roulette
+447	Rien ne va plus !
+448	BONUS ×2 ★ BALLE EN PLUS ★ SUPER JACKPOT ★ TILT ★
+449	Disco
+450	La piste est à vous !
+451	Radar
+452	CIBLE DÉTRUITE
+453	MISSION RÉUSSIE
+454	Bonbons
+455	Trop sucré !
+456	Océan
+457	Raz-de-marée !
+458	Glace
+459	Lave
+460	ÉRUPTION
+461	INSÉREZ UNE PIÈCE ★ JOUEUR 1 PRÊT ★
+462	Tropical
+463	callx on
+464	Le mur te dit merci.
+465	Il y a une cible, tu sais ?
+466	Visée laser… en panne.
+467	Même le chat a esquivé.
+468	Tu visais le frigo ?
+469	ALLÔ ?
+470	La cible ne répond plus…
+471	Le papier peint a pris cher.
+472	On va dire que c'était un tir d'échauffement.
+473	Les voisins ont entendu ça.
+474	HÉ HO !
+475	La cible, c'est le truc rond au milieu.
+476	TRIPLÉ DE MURS !
+477	Champion du monde du mur 🏆
+478	Le mur commence à avoir peur…
+479	Raté
+480	Centre
+481	Triple
+482	Double
+483	Simple
+484	Marimba
+485	Pièce
+486	Basse
+487	Cristal
+488	NUMÉRO CHANCE
+489	Touchez le
+490	pour le jackpot !
+491	Numéro chance touché !
+492	LANCEZ UNE FLÉCHETTE
+493	NUMÉRO CHANCE À GAGNER
+494	ÊTES-VOUS PRÊTS ?
+495	Bonne partie !
+496	Cricket
+497	Tour de l'horloge
+498	Shanghai
+499	Coupe-moitié
+500	Killer
+501	Ballons
+502	Entraînement
+503	Baseball
+504	Golf
+505	Gotcha
+506	Morpion
+507	Étoiles (enfants)
+508	un double
+509	un triple
+510	le centre
+511	TOUCHÉ !
+512	peut attaquer les autres
+513	AÏE, SUR SOI !
+514	est éliminé !
+515	étoile
+516	COUP SÛR !
+517	retombe à zéro !
+518	Précision
+519	.tvp.on b
+520	DÉPASSÉ !
+521	En sortie double, il faut finir sur un double ou le plein centre. Score remis à
+522	Impossible de finir 1 sur un double. Score remis à
+523	Score remis à
+524	Victoire immédiate !
+525	Triplé au centre !
+526	Volée parfaite !
+527	FERMÉ
+528	Superbe volée !
+529	Belle volée !
+530	Dépassé
+531	MOITIÉ !
+532	perd la moitié de ses points
+533	Trou
+534	ÉLIMINÉ !
+535	n'a plus de points
+536	raté
+537	Visez le
+538	Visez
+539	Encore
+540	volée
+541	Rien à annuler
+542	Dernière action annulée
+543	{0} cible{1} sur 21 · {2} fléchette{3}
+544	{0} touches par volée
+545	Moyenne {0} · {1} fléchette{2}
+546	cible à viser
+547	Partie terminée
+548	Dépassé ·
+549	{0}Volée terminée
+550	Pour finir
+551	À fermer
+552	Tout est fermé, marquez des points !
+553	· fléchette {1}/3
+554	simple, double et triple = Shanghai
+555	sinon score divisé par 2
+556	Devenez Killer : visez votre
+557	Éclatez
+558	Volée {0}/5 · touche la cible pour gagner des
+559	★ étoiles
+560	Manche {0} · visez le
+561	Trou {0} · visez le
+562	il reste {0}
+563	· précision {2} %
+564	Fléchette {0} sur 3
+565	Combo ×{0}
+566	{0}{1} fléchette
+567	Puis touchez ici : au tour de {0}
+568	Puis touchez ici pour la volée suivante
+569	Touches par volée
+570	Cibles touchées
+571	Moyenne par volée
+572	Meilleure volée
+573	Nouvelle partie
+574	Joueur suivant
+575	remporte la partie !
+576	termine en {0} fléchettes !
+577	cibles sur 21
+578	Cible connectée
+579	Connecter la cible
+580	Gran
+581	Aucune cible sélectionnée
+582	Le Bluetooth est bloqué dans cet aperçu. Ouvrez l'application depuis sa propre adresse dans Bluefy.
+583	canal de données introuvable
+584	Cible connectée, à vous de jouer !
+585	Cible déconnectée
+586	simple intérieur
+587	simple extérieur
+588	Créer
+589	Vos photos enregistrées :
+590	Prenez le joueur en photo : son visage sera recadré en rond automatiquement.
+591	📷 Prendre une photo
+592	🖼️ Choisir dans les photos
+593	Valider
+594	Photo
+595	Choisir l'avatar du joueur {2}
+596	Nom du joueur {6}
+597	Changer le son du joueur {8}
+598	Joueur
+599	Photo enregistrée
+600	Impossible de lire la photo
+601	Sera actif une fois la cible connectée
+602	Aucune cible n'est connectée
+603	Annuler la dernière fléchette
+604	Fléchette ratée
+605	Suivant
+606	Grand écran
+607	Grand écran activé : scores lisibles de loin
+608	Plein écran
+609	Quitter le plein écran
+610	Plein écran : touchez l’écran pour afficher les boutons
+611	Choisir la cible
+612	Décors
+613	Voix par défaut
+614	Présentateur de stade
+615	Arcade survoltée
+616	Bande-annonce épique
+617	Normale
+618	Bienvenue dans l'Arène !
+619	Que la partie commence !
+620	Préparez vos fléchettes !
+621	Aucune annonce pour l’instant
+622	Dernière annonce «
+623	» : jouée ✓
+624	» : bloquée (
+625	» : pas démarrée
+626	Fanfare
+627	Rock
+628	Épique
+629	Arcade
+630	Casino
+631	Électro
+632	Réussir un 180
+633	Volée de feu
+634	Faire 140 points ou plus en une volée
+635	Faire 100 points ou plus en une volée
+636	Toucher le plein centre
+637	Œil de lynx
+638	Trois centres dans la même volée
+639	Toucher le triple 20
+640	Tour du chapeau
+641	Trois triples dans la même volée
+642	Finir une partie avec 100 points ou plus d'un coup
+643	Simple, double et triple dans la même volée au Shanghai
+644	Première victoire
+645	Gagner une partie à plusieurs
+646	Gagner sans une seule fléchette hors de la cible
+647	Légende
+648	Habitué
+649	Champion de tournoi
+650	Remporter un tournoi
+651	Trophée débloqué
+652	Trophée pour
+653	En tête
+654	À la traîne
+655	prend la tête !
+656	Dépassé ! Il faut finir sur un double.
+657	Dépassé ! Il resterait un point.
+658	Dépassé !
+659	Énorme !
+660	Quelle volée !
+661	Aïe.
+662	Il va falloir se réveiller.
+663	Pas terrible.
+664	Entrée en scène
+665	À vous,
+666	Touchez pour passer
+667	Que le meilleur gagne !
+668	! Que le meilleur gagne !
+669	Victoire de
+670	Bravo
+671	Joueurs enregistrés
+672	Photos enregistrées
+673	est prêt !
+674	Bienvenue
+675	Maître
+676	Expert
+677	Confirmé
+678	Amateur
+679	Débutant
+680	Niveau supérieur
+681	Niveau
+682	passe au niveau
+683	Récompense débloquée
+684	Fléchettes
+685	Nouvelles fléchettes débloquées :
+686	Réussir 3 triples 20
+687	Toucher 5 fois le centre
+688	Réussir 10 doubles
+689	Faire une volée de 100 points ou plus
+690	Réussir 3 triples 19
+691	Réussir 8 triples
+692	Faire 3 volées de 60 points ou plus
+693	Gagner une partie
+694	Éclater 10 ballons
+695	Réussir 5 triples 18
+696	Défi du jour réussi
+697	· série
+698	Défi du jour réussi ! Série de
+699	🎯 Défi du jour :
+700	Classiques
+701	Carbone
+702	Diamant
+703	Débloqué au niveau
+704	COMBO ×
+705	Inarrêtable !
+706	Ça chauffe !
+707	Fermer
+708	Les meilleurs moments de la partie
+709	Encore une partie pour voir la courbe.
+710	Classement
+711	Trophées
+712	Niveaux et défi
+713	Progression
+714	Carte de chaleur
+715	Ligue du mois
+716	Lancez quelques fléchettes pour voir où chacun tape.
+717	Ligue de {0}
+718	Division {1}
+719	Aucune partie ce mois-ci.
+720	Réussi ! ✅
+721	· série de
+722	🏋️ Plan d'entraînement · jour {0}/7
+723	Lancer l'exercice du jour
+724	🎯 Défi du jour
+725	Repères : débutant ≈ 25 · joueur de café ≈ 40 · joueur de club ≈ 60 · professionnel ≈ 95 à 100 de moyenne par volée
+726	Jouez des parties de 501, 301 ou Score max pour suivre votre progression.
+727	Jouez une partie pour remplir le classement.
+728	Victoires
+729	Parties
+730	Moyenne
+731	Record
+732	Finale
+733	Quarts de finale
+734	Huitièmes
+735	Qualifié d'office
+736	À venir
+737	Champion
+738	Champion du tournoi :
+739	passe au tour suivant
+740	.odo .c{align-items:center}.odo .c i{display:block}.odo .d{overflow:hidden}\n#lscore{display:none}\nhtml.phl:not([data-big]) #lscore{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 8px 8px;border-radius:18px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,rgba(20,22,34,.85)),rgba(14,16,26,.85));border:1px solid color-mix(in srgb,var(--c) 60%,transparent);margin-top:2px}\nhtml.phl:not([data-big]) #lscore .lsn{font-weight:800;font-size:13px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}\nhtml.phl:not([data-big]) #lscore .lsv{font:900 clamp(54px,24vh,120px)/1 Unbounded,sans-serif;letter-spacing:-.03em;color:#fff;text-shadow:0 0 24px color-mix(in srgb,var(--c) 70%,transparent),0 4px 0 rgba(0,0,0,.35);white-space:nowrap}\nhtml.phl:not([data-big]) #lscore .lsl{font-size:11px;opacity:.6}\nhtml.phl:not([data-big]) .hero .sc{display:none!important}\nhtml.phl:not([data-big]) .hero{grid-template-areas:"av who" "info info" "bar bar"!important}\nhtml.phl body,html.phl body main{padding-left:0!important;padding-right:0!important}html.phl:not([data-big]) body main{padding:6px 8px 6px 6px!important;margin:0!important;width:100%!important}\nhtml.phl:not([data-big]) body .hero{padding-right:48px!important}html.phl:not([data-big]) body .hero .sc{margin-right:-36px}\n@media(orientation:landscape) and (max-height:520px){\n html:not([data-big]) body main .stage{width:auto!important;max-width:none!important;justify-self:start!important;display:block!important}\n html:not([data-big]) body .hero{grid-template-columns:auto minmax(0,1fr)!important;grid-template-areas:"av who" "sc sc" "info info" "bar bar"!important;row-gap:2px!important}\n html:not([data-big]) body #hav{width:clamp(48px,15vh,64px)!important;height:clamp(48px,15vh,64px)!important}\n html:not([data-big]) body .hero .sc{justify-content:flex-end!important;align-items:flex-end!important;width:100%!important}\n html:not([data-big]) body .hero .sc .odo{font-size:clamp(44px,18vh,78px)!important}\n html:not([data-big]) body #hav .mood{transform:scale(.7);transform-origin:left bottom}\n}\n@media(orientation:landscape) and (max-height:520px){\n html:not([data-big]) body main{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;grid-template-areas:"board side"!important;max-width:none!important;gap:10px!important;padding:6px 8px 6px 4px!important;align-items:start!important}\n html:not([data-big]) body main .stage{grid-area:board!important}html:not([data-big]) body main .side{grid-area:side!important;min-width:0}\n html:not([data-big]) body main .bw{width:min(46vw,calc(100dvh - 18px))!important}\n html.pl3:not([data-big]) body main .strip,html:not([data-big]) body main .strip{grid-template-columns:1fr!important}\n html.plmany:not([data-big]) body main .strip{grid-template-columns:1fr 1fr!important}\n html:not([data-big]) body main .strip .pl>span{display:flex!important}\n}\n@media(orientation:landscape) and (max-height:520px){html:not([data-big]) body .hero .mode{display:none!important}html:not([data-big]) body .hero .who small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}html:not([data-big]) body .hero .who b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html:not([data-big]) body .hero{grid-template-columns:auto minmax(0,1fr)!important;grid-template-areas:"av who" "av sc" "info info" "bar bar"!important}html body main .strip .pl b{font-size:18px!important}html body main .strip .pl{gap:6px!important;padding:5px 8px!important}html[data-imm]:not([data-big]) body .stage{top:8px!important}html[data-imm]:not([data-big]) body main{padding-top:6px!important}html[data-imm]:not([data-big]) body .bw{width:min(46vw,calc(100dvh - 22px))!important}header .brand div,header .brand h1,header .brand small{display:none!important}#a3m{display:none!important}#spchip{top:auto;bottom:10px;right:10px}}\n.msg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.msg button,.rdl button{min-height:42px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#fff;font:700 13px Manrope,sans-serif;padding:4px 6px}\n.msg button[aria-pressed=true],.rdl button[aria-pressed=true]{background:#fff;color:#111}\n.rdl{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin:8px 0}\n#pmsrcx .rmh{font-size:12px;opacity:.7;margin:6px 0 0}\n#prurl{text-transform:none!important;letter-spacing:normal!important;font:600 14px Manrope,sans-serif!important;text-align:left!important}\nhtml[data-spec] body>*:not(#spv):not(#toast):not(#cf):not(#tvscan){display:none!important}\nhtml[data-mirror] header,html[data-mirror] .thpk,html[data-mirror] #npop,html[data-mirror] #a3m,html[data-mirror] #spchip,html[data-mirror] #nobf{display:none!important}\n#mirc{position:fixed;right:12px;top:10px;z-index:200;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 14px;border-radius:99px;background:rgba(10,12,20,.75);border:1px solid rgba(255,255,255,.15);font:700 13px Manrope,sans-serif;color:#fff}\n#mirc button{height:30px;padding:0 10px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;font:700 13px Manrope,sans-serif}\nhtml[data-mq=fluide] *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}\nhtml[data-mq=fluide] #amb,html[data-mq=fluide] #a2crowd,html[data-mq=fluide] #a3storm,html[data-mq=fluide] .a2sh,html[data-mq=fluide] .a2shard,html[data-mq=fluide] #rays,html[data-mq=fluide] .deco{display:none!important}\nhtml[data-mq=fluide] .tvs,html[data-mq=fluide] .odo{text-shadow:none!important}\nhtml[data-mq=fluide] .tspr.amb,html[data-mq=fluide] #a3m{display:none!important}\n#spbw{position:relative;aspect-ratio:1;flex:none}\n#spbw .spbi,#spbw .spdv{position:absolute;inset:0}#spbw .spboard{width:100%;height:100%;display:block;filter:drop-shadow(0 16px 30px rgba(0,0,0,.55))}\n.spdart{position:absolute;width:7%;height:26%;transform:translate(-50%,-100%);transform-origin:50% 100%;pointer-events:none}\n.spdart>div{width:100%;height:100%;transform:rotate(var(--l));transform-origin:50% 100%;animation:spdin2 .35s cubic-bezier(.2,1.3,.4,1)}.spdart svg{width:100%;height:100%;display:block}\n@keyframes spdin2{from{transform:rotate(var(--l)) translateY(-60%) scale(1.8);opacity:0}}\n.spimp{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;border:3px solid var(--c);box-shadow:0 0 14px var(--c);animation:a2wave .65s cubic-bezier(.1,.8,.3,1) forwards;pointer-events:none}\n@media (orientation:landscape){#spv .spm{display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"b h" "b l";gap:14px 20px;align-items:start}\n #spbw{grid-area:b;height:min(calc(100dvh - 90px),48vw);width:auto;align-self:center}#sph{grid-area:h}#spl{grid-area:l;justify-content:flex-start!important}\n #sphs{font-size:clamp(60px,10vw,150px)!important}.spa{width:clamp(80px,11vw,170px)!important}}\n@media (orientation:portrait){#spv .spm{display:flex;flex-direction:column}#spbw{width:min(78vw,36vh);margin:0 auto;order:2}#sph{order:1}#spl{order:3}}\n#drv{position:fixed;inset:0;z-index:140;display:flex;flex-direction:column;background:radial-gradient(120% 80% at 50% 0%,rgba(47,107,255,.22),transparent 60%),linear-gradient(180deg,#0b0e1a,#070912);color:#fff;padding:max(10px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom));opacity:0;transition:opacity .25s;overflow:auto}\n#drv[hidden]{display:none}#drv.on{opacity:1}\n.drt{display:flex;align-items:center;gap:10px;margin-bottom:10px}.drt b{font:800 clamp(17px,2.6vw,24px) Unbounded,sans-serif;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.drt select{height:38px;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18);padding:0 10px;font:700 14px Manrope,sans-serif;max-width:42vw}\n.drpn{font-weight:800;opacity:.75}.drx{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:18px;flex:none}\n.drg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}\n.drc{padding:14px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:10px}\n.drch{display:flex;gap:12px;align-items:flex-start}.dri{font-size:34px;line-height:1;flex:none;width:44px;text-align:center}.drch b{font-size:17px;display:block}.drch small{opacity:.7;font-size:13px;line-height:1.35;display:block;margin-top:3px}\n.drlv{display:flex;flex-wrap:wrap;gap:6px}.drlv button{flex:1 1 80px;min-height:58px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#fff;font:800 14px Manrope,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px}\n.drlv button small{font-weight:600;font-size:11px;opacity:.65}.drlv button em{font-style:normal;font-size:11px;color:#ffd23f}.drlv button.cur{border-color:#ffd23f;box-shadow:0 0 0 1px #ffd23f}.drlv button:disabled{opacity:.4}\n.drst{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;opacity:.85}.drsp{width:100%;height:60px}\n.drh{font-size:12px;opacity:.55;margin:2px 0}\n.drm{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center;min-height:0}\n.drbw{display:flex;align-items:center;justify-content:center;min-height:0}.drb{width:min(100%,calc(100dvh - 120px));height:auto;aspect-ratio:1;display:block}\n.drb .seg{cursor:pointer}.draimseg{fill:none!important;stroke:#fff;stroke-width:4;animation:aim 1.2s ease-in-out infinite;pointer-events:none}\n.drdot{fill:#ffd23f;stroke:#000;stroke-width:2;animation:drdot .35s cubic-bezier(.2,1.6,.4,1)}@keyframes drdot{from{r:16;opacity:0}}\n.drhud{display:flex;flex-direction:column;gap:8px}\n.drbl{font-weight:700;opacity:.7;font-size:clamp(14px,1.8vw,18px)}.drbig{font:900 clamp(70px,13vw,170px)/1 Unbounded,sans-serif;letter-spacing:-.03em;text-shadow:0 0 40px rgba(47,107,255,.6)}\n.drline{font-weight:800;font-size:clamp(15px,1.9vw,20px)}.drvis{display:flex;gap:8px}.drvis span{flex:1;height:52px;border-radius:12px;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.2);display:grid;place-items:center;font:800 17px Unbounded,sans-serif}\n.drvis span.k{background:rgba(47,107,255,.25);border:1px solid #2f6bff}.drhint{color:#ffd23f;font-weight:800;min-height:20px}.drsc{font-size:15px}\n.drbtn{display:flex;gap:8px;flex-wrap:wrap}.drbtn>*{flex:1 1 30%;min-height:48px}\n.drfl{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;padding:16px 26px;border-radius:20px;font:900 clamp(22px,4vw,40px) Unbounded,sans-serif;background:rgba(0,0,0,.8);white-space:nowrap;z-index:2}\n.drfl.on{animation:drfl 1.4s cubic-bezier(.2,1.4,.3,1) forwards}.drfl.ok{color:#7dffae;box-shadow:0 0 40px rgba(60,220,120,.5)}.drfl.bad{color:#ff7a8a}\n@keyframes drfl{15%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0}}\n.drend{grid-column:1/-1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:460px;margin:0 auto;width:100%}\n.drmed{font-size:90px;animation:a2boom .9s cubic-bezier(.2,1.6,.3,1)}.drend h2{font:900 clamp(48px,10vw,90px) Unbounded,sans-serif;margin:0}.drup{color:#7dffae;font-weight:800;font-size:18px}\n@media(max-width:700px),(orientation:portrait){.drm{grid-template-columns:1fr;align-content:start}.drb{width:min(100%,46vh)}.drbig{font-size:clamp(56px,18vw,110px)}.drhud{gap:6px}}\n.drday{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;margin-bottom:12px;background:linear-gradient(135deg,rgba(255,51,72,.25),rgba(255,138,61,.2));border:1px solid rgba(255,140,80,.5)}\n.drday div{flex:1;min-width:0}.drday b{display:block;font-size:16px}.drday small{opacity:.8;font-size:13px}.drday .go{flex:0 0 auto!important;width:auto!important;min-height:44px;padding:0 22px;margin:0!important}.drday>div{flex:1 1 auto!important}\n.drcoach{padding:14px 16px;border-radius:18px;margin-bottom:12px;background:rgba(47,107,255,.12);border:1px solid rgba(47,107,255,.4)}.drcoach b{display:block;margin-bottom:6px;font-size:16px}\n.drcoach p{display:flex;gap:10px;margin:6px 0;font-size:14px;line-height:1.4}.drcoach p span{flex:none}\n.drtip{background:rgba(47,107,255,.15);border:1px solid rgba(47,107,255,.4);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;text-align:left}\n#spsnd{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:18px}#spsnd.on{background:rgba(60,220,120,.25);border-color:rgba(60,220,120,.7)}\n#tvw{position:absolute;inset:64px 0 0 0;z-index:5;display:flex;align-items:center;justify-content:center;gap:5vw;padding:5vw;background:radial-gradient(circle at 30% 40%,rgba(47,107,255,.25),rgba(7,9,18,.97) 70%)}\n#tvw[hidden]{display:none}\n#tvw .tvq{width:min(40vw,62vh);aspect-ratio:1;border-radius:24px;overflow:hidden;box-shadow:0 0 0 10px #fff,0 0 60px rgba(255,255,255,.35);flex:none}\n#tvw .tvq svg{width:100%;height:100%;display:block}\n#tvw .tvi{max-width:44vw;color:#fff}#tvw h2{font:900 clamp(22px,3.4vw,46px) Unbounded,sans-serif;margin:0 0 .6em}\n#tvw ol{font-size:clamp(15px,1.8vw,26px);line-height:1.45;padding-left:1.2em;margin:0}#tvw li{margin-bottom:.5em}\n#tvw .tvc{font:900 clamp(54px,9vw,140px)/1 Unbounded,sans-serif;letter-spacing:.15em;color:#ffd23f;text-shadow:0 0 30px rgba(255,180,0,.6);margin:.15em 0 .25em}\n#tvw p{font-size:clamp(13px,1.4vw,20px);opacity:.7}\n@media(orientation:portrait){#tvw{flex-direction:column;gap:20px}#tvw .tvq{width:min(70vw,45vh)}#tvw .tvi{max-width:90vw;text-align:center}#tvw ol{text-align:left}}\n#tvscan{position:fixed;inset:0;z-index:330;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.85);padding:16px}\n#tvscan .tvsb{width:min(100%,440px);display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:22px;background:#151826;border:1px solid rgba(255,255,255,.12)}\n#tvscan h3{margin:0;font:800 17px Manrope,sans-serif;text-align:center}\n#tvscan video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:#000;border:3px solid #2f6bff}\n#tvscan p{margin:0;text-align:center;font-size:13px;opacity:.75}\n.tvbtns{display:grid;gap:8px;margin-bottom:6px}\n#nobf{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:150;display:flex;gap:12px;padding:14px;border-radius:20px;background:rgba(20,22,34,.97);border:1px solid rgba(47,107,255,.6);box-shadow:0 18px 50px rgba(0,0,0,.6);transform:translateY(130%);transition:transform .4s cubic-bezier(.2,1.2,.4,1);max-width:560px;margin:0 auto}\n#nobf.on{transform:none}#nobf .nbi{font-size:30px;flex:none;width:36px}#nobf .nbt{display:flex;flex-direction:column;gap:6px;min-width:0}#nobf b{font-size:16px}#nobf small{font-size:13px;opacity:.75;line-height:1.35}\n#nobf .nbb{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}#nobf .nbb>*{flex:1 1 auto;min-height:40px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:inherit;padding:0 12px}#nobf .nbh{opacity:.6;font-size:12px}\n.ivb{margin:10px 0}.ivu{word-break:break-all;font-size:12px;opacity:.7;background:rgba(255,255,255,.06);padding:8px 10px;border-radius:10px;margin:0 0 8px}\n.ivg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ivg .go{grid-column:1/-1}.ivg a.sec{display:flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}\n.ivc{display:grid;gap:8px;margin:12px 0}.ivc button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:inherit}\n.ivc button b{font-size:16px}.ivc button small{opacity:.65;font-size:13px}.ivc button:active{transform:scale(.98)}\n#npb{position:relative}#npb em{position:absolute;right:-3px;top:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#ff3348;color:#fff;font:800 11px/17px Manrope,sans-serif;font-style:normal;box-shadow:0 2px 6px rgba(0,0,0,.5)}\n#npop{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-start;justify-content:center;padding-top:calc(70px + env(safe-area-inset-top));background:rgba(0,0,0,.35);opacity:0;transition:opacity .2s}\n#npop[hidden]{display:none}#npop.on{opacity:1}\n#npop .npc{width:min(92vw,380px);padding:16px;border-radius:22px;background:rgba(22,24,36,.97);border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 50px rgba(0,0,0,.6);transform:translateY(-10px) scale(.97);transition:transform .25s cubic-bezier(.2,1.3,.4,1)}\n#npop.on .npc{transform:none}\n#npop h3{margin:0 0 12px;font:800 17px Manrope,sans-serif;text-align:center}\n#npop .npg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}\n#npop .npg button{height:56px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#fff;font:900 24px Unbounded,sans-serif}\n#npop .npg button[aria-pressed=true]{background:#fff;color:#111}\n#npop .sec{width:100%}#npop p{margin:10px 2px 0;font-size:12px;opacity:.65;text-align:center}\n@media(max-width:430px){header .brand{display:none!important}html body header{gap:3px!important;padding-left:6px!important;padding-right:6px!important;justify-content:space-between}html body header .ib,html body header .bt{width:33px!important;min-width:33px!important;height:33px!important}html body header .ib.nxt{width:40px!important}html body header .ib svg{width:17px;height:17px}}\nhtml[data-big] #a3m{bottom:auto;top:calc(80px + env(safe-area-inset-top));right:auto;left:16px;align-items:flex-start;flex-direction:column-reverse}html[data-big] #a3m .a3bub{margin:8px 0 0;border-radius:4px 16px 16px 16px}\n.a3lock{position:absolute;z-index:5;pointer-events:none;transform:translate(-50%,-50%)}\n.a3lock .a3bd{display:block;font-size:46px;filter:drop-shadow(0 0 12px var(--c)) drop-shadow(0 4px 6px rgba(0,0,0,.6));animation:a3drop .5s cubic-bezier(.2,1.6,.4,1) both}\n.a3lock .a3sh{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px;border-radius:50%;border:3px solid var(--c);box-shadow:0 0 20px var(--c);animation:a3ring .7s ease-out .35s both}\n.a3lock.out{transition:opacity .4s,transform .4s;opacity:0;transform:translate(-50%,-50%) scale(.4)}\n@keyframes a3drop{0%{transform:translateY(-120px) scale(1.6) rotate(-20deg);opacity:0}60%{transform:translateY(0) scale(1) rotate(6deg);opacity:1}80%{transform:rotate(-4deg)}100%{transform:none}}\n@keyframes a3ring{from{transform:scale(.2);opacity:1}to{transform:scale(1.8);opacity:0}}\n.a3lb{position:absolute;z-index:4;pointer-events:none;transform:translate(-50%,-50%);font-size:20px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.7));opacity:.9}\n#a3rep{position:fixed;inset:0;z-index:96;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(0,0,0,.88);opacity:0;transition:opacity .3s;pointer-events:none}\n#a3rep.on{opacity:1}#a3rep.out{opacity:0}\n#a3rep .a3tag{font:800 clamp(14px,3vmin,22px) Unbounded,sans-serif;letter-spacing:.12em;color:#ffd23f;animation:a3blink 1s steps(2) infinite}\n@keyframes a3blink{50%{opacity:.4}}\n#a3rep .a3vp{position:relative;width:min(78vmin,560px);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px rgba(255,255,255,.15),0 0 60px rgba(255,210,63,.35);background:#000}\n#a3rep .a3zoom{position:absolute;inset:0}#a3rep .a3zoom svg{width:100%;height:100%;display:block}\n#a3rep .a3dart{position:absolute;left:50%;top:50%;width:13%;height:48%;transform:translate(-50%,-100%);opacity:0;filter:drop-shadow(0 10px 12px rgba(0,0,0,.6))}\n#a3rep .a3dart svg{width:100%;height:100%}\n#a3rep .a3ring{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px;border-radius:50%;border:4px solid #fff;opacity:0}\n#a3rep .a3ring.go{animation:a3ring .8s ease-out}\n#a3rep .a3nm{font:900 clamp(26px,6vmin,52px) Unbounded,sans-serif;text-shadow:0 0 30px currentColor}\n#a3rep::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 4px)}\n#a3m{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:55;pointer-events:none;display:flex;flex-direction:column;align-items:flex-end}\n#a3m[hidden]{display:none}\n#a3m .a3face{font-size:44px;line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5));animation:a3idle 3s ease-in-out infinite;transform-origin:50% 100%}\n@keyframes a3idle{50%{transform:translateY(-3px) rotate(-3deg)}}\n#a3m .a3bub{position:relative;margin-bottom:8px;padding:8px 12px;border-radius:16px 16px 4px 16px;background:#fff;color:#111;font:800 14px Manrope,sans-serif;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.4);opacity:0;transform:translateY(8px) scale(.8);transition:.25s cubic-bezier(.2,1.4,.4,1)}\n#a3m.talk .a3bub{opacity:1;transform:none}\n#a3m.talk.l3 .a3face{animation:a3jump .4s ease-in-out 4}#a3m.talk.l2 .a3face{animation:a3jump .45s ease-in-out 2}#a3m.talk.l1 .a3face{animation:a3nod .5s ease-in-out 2}#a3m.talk.l0 .a3face{animation:a3shake .4s ease-in-out 2}\n#a3m.l3 .a3bub{background:#ffd23f}#a3m.l0 .a3bub{background:#dfe3ea}\n@keyframes a3jump{50%{transform:translateY(-22px) scale(1.15)}}@keyframes a3nod{50%{transform:rotate(10deg)}}@keyframes a3shake{25%{transform:translateX(-6px) rotate(-8deg)}75%{transform:translateX(6px) rotate(8deg)}}\n@media(max-width:600px){#a3m .a3face{font-size:34px}#a3m .a3bub{font-size:12px;padding:6px 10px}#a3m{right:8px}}\n#a3storm{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 1.2s}\nhtml[data-storm] #a3storm{opacity:1}\n#a3storm .r1,#a3storm .r2{position:absolute;inset:-20% 0 0;background:repeating-linear-gradient(100deg,transparent 0 22px,rgba(180,200,255,.16) 22px 23px,transparent 23px 47px);animation:a3rain .55s linear infinite}\n#a3storm .r2{background:repeating-linear-gradient(100deg,transparent 0 37px,rgba(200,215,255,.12) 37px 38px,transparent 38px 61px);animation-duration:.8s}\n@keyframes a3rain{to{transform:translate(-30px,20%)}}\n#a3storm .fl{position:absolute;inset:0;background:rgba(220,230,255,.5);opacity:0;animation:a3flash 7s steps(1) infinite}\n@keyframes a3flash{0%,91%{opacity:0}92%{opacity:.6}93%{opacity:0}95%{opacity:.4}96%,100%{opacity:0}}\nhtml[data-storm] body{box-shadow:inset 0 0 160px rgba(10,20,60,.7)}\n.a3sun{box-shadow:0 0 0 2px #ffd23f,0 0 34px rgba(255,200,40,.75)!important}\n.a3sun::before{content:"☀️";position:absolute;top:-14px;left:-8px;font-size:22px;z-index:3;animation:a3spin 6s linear infinite;pointer-events:none}\n@keyframes a3spin{to{transform:rotate(360deg)}}\nhtml[data-eco] #a3storm .r2{display:none}\n#trq .tri{display:inline-block;animation:a3troph 2.6s cubic-bezier(.2,.8,.3,1);filter:drop-shadow(0 0 10px rgba(255,200,40,.8));position:relative}\n@keyframes a3troph{0%{transform:perspective(400px) rotateY(0) scale(.3)}40%{transform:perspective(400px) rotateY(540deg) scale(1.25)}70%{transform:perspective(400px) rotateY(700deg) scale(1)}100%{transform:perspective(400px) rotateY(720deg)}}\n#trq{overflow:hidden}\n#trq::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,240,180,.55),transparent);animation:a3sheen 1.6s ease-in-out .6s 2;pointer-events:none}\n@keyframes a3sheen{to{left:130%}}\n.a2wave{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:3px solid var(--c);box-shadow:0 0 18px var(--c),inset 0 0 10px var(--c);pointer-events:none;z-index:4;animation:a2wave .65s cubic-bezier(.1,.8,.3,1) forwards}\n@keyframes a2wave{to{transform:scale(9);opacity:0;border-width:1px}}\n.a2shard{position:absolute;width:6px;height:6px;border-radius:2px;pointer-events:none;z-index:4;box-shadow:0 0 8px currentColor}\n#a2spot{position:fixed;inset:0;pointer-events:none;z-index:57;opacity:0;overflow:hidden}\n#a2spot.on{animation:a2spf 2.2s ease-out forwards}\n#a2spot i{position:absolute;bottom:-10%;width:34vmax;height:130vmax;margin-left:-17vmax;transform-origin:50% 100%;background:linear-gradient(to top,color-mix(in srgb,var(--c) 70%,#fff),transparent 80%);clip-path:polygon(44% 100%,56% 100%,100% 0,0 0);mix-blend-mode:screen;opacity:.55;filter:blur(6px)}\n#a2spot i:nth-child(1){left:12%;animation:a2sw1 2.2s ease-in-out}#a2spot i:nth-child(2){left:50%;animation:a2sw2 2.2s ease-in-out}#a2spot i:nth-child(3){left:88%;animation:a2sw3 2.2s ease-in-out}\n@keyframes a2spf{10%,70%{opacity:1}100%{opacity:0}}\n@keyframes a2sw1{0%{transform:rotate(35deg)}50%{transform:rotate(-25deg)}100%{transform:rotate(15deg)}}\n@keyframes a2sw2{0%{transform:rotate(-30deg)}50%{transform:rotate(30deg)}100%{transform:rotate(-10deg)}}\n@keyframes a2sw3{0%{transform:rotate(-35deg)}50%{transform:rotate(25deg)}100%{transform:rotate(-15deg)}}\n#a2c180{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--c) 30%,rgba(0,0,0,.75)),rgba(0,0,0,.94) 70%);opacity:0;transition:opacity .35s}\n#a2c180.on{opacity:1}#a2c180.out{opacity:0;transition:opacity .5s}\n#a2c180 .a2n{font:900 clamp(120px,34vmin,360px)/1 Unbounded,sans-serif;color:#fff;letter-spacing:-.04em;text-shadow:0 0 40px var(--c),0 0 90px var(--c);font-variant-numeric:tabular-nums}\n#a2c180 .a2n.boom{animation:a2boom .9s cubic-bezier(.2,1.6,.3,1);color:#ffd23f;text-shadow:0 0 30px #ff7a00,0 0 80px #ff3348,0 0 140px #ffd23f}\n@keyframes a2boom{0%{transform:scale(1)}30%{transform:scale(1.45)}100%{transform:scale(1)}}\n#a2c180 .a2who{font:800 clamp(22px,5vmin,48px) Unbounded,sans-serif;color:#fff;opacity:.9;margin-top:8px;letter-spacing:.04em}\n.a2bolt{position:absolute;inset:0;background:linear-gradient(105deg,transparent 46%,rgba(255,255,255,.95) 48%,transparent 50%),linear-gradient(75deg,transparent 60%,color-mix(in srgb,var(--c) 70%,#fff) 61%,transparent 62.5%);opacity:0;animation:a2bolt 1.6s steps(1) infinite}\n.a2bolt.b2{transform:scaleX(-1);animation-delay:.45s}\n@keyframes a2bolt{0%,8%{opacity:1}9%,40%{opacity:0}41%,44%{opacity:.8}45%,100%{opacity:0}}\nhtml[data-clutch] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:56;background:radial-gradient(ellipse 60% 58% at 50% 55%,transparent 55%,rgba(0,0,0,.78));animation:a2clv 1.8s ease-in-out infinite}\n@keyframes a2clv{50%{background:radial-gradient(ellipse 52% 50% at 50% 55%,transparent 50%,rgba(60,0,0,.85))}}\nhtml[data-clutch] #board{animation:a2beat .9s ease-in-out infinite}\n@keyframes a2beat{0%,40%,100%{scale:1}10%{scale:1.025}25%{scale:1.012}}\n.a2pod{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:12px auto 10px;max-width:420px;width:100%}.a2blk{font-size:24px!important}\n.a2st{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;animation:a2rise .8s cubic-bezier(.2,1.3,.4,1) both;animation-delay:var(--d)}\n.a2st b{font-weight:800;font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.a2pa{width:52px;height:52px;border-radius:30%;overflow:hidden;display:grid;place-items:center;font-size:38px;border:3px solid var(--c);box-shadow:0 0 20px var(--c);background:rgba(0,0,0,.3)}\n.a2pa img,.a2pa svg{width:100%;height:100%;object-fit:cover}\n.a2st.s1 .a2pa{width:66px;height:66px;border-color:#ffd23f;box-shadow:0 0 30px #ffb300}\n.a2blk{width:100%;display:grid;place-items:center;font:900 30px Unbounded,sans-serif;color:#fff;border-radius:12px 12px 0 0;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 60%,#fff 10%),color-mix(in srgb,var(--c) 35%,#000));box-shadow:inset 0 2px 0 rgba(255,255,255,.35)}\n.a2st.s1 .a2blk{height:70px;background:linear-gradient(180deg,#ffe27a,#c98a00)}.a2st.s2 .a2blk{height:50px;background:linear-gradient(180deg,#f2f4f8,#8a93a6)}.a2st.s3 .a2blk{height:36px;background:linear-gradient(180deg,#f0a868,#8a4b1c)}\n@keyframes a2rise{from{transform:translateY(80px);opacity:0}}\n#a2crowd{position:fixed;left:0;right:0;bottom:0;height:62px;z-index:1;pointer-events:none;display:flex;align-items:flex-end;justify-content:space-around;opacity:.0;transition:opacity .4s}\n#a2crowd.c1,#a2crowd.c2,#a2crowd.c3{opacity:.92}\n#a2crowd span{position:relative;width:calc(100%/26);height:calc(56px*var(--s));display:block}\n#a2crowd span::before{content:"";position:absolute;left:50%;bottom:calc(28px*var(--s));width:calc(18px*var(--s));height:calc(18px*var(--s));margin-left:calc(-9px*var(--s));border-radius:50%;background:hsl(var(--h) 18% 12%)}\n#a2crowd span::after{content:"";position:absolute;left:50%;bottom:0;width:calc(36px*var(--s));height:calc(30px*var(--s));margin-left:calc(-18px*var(--s));border-radius:50% 50% 0 0;background:hsl(var(--h) 22% 14%)}\n#a2crowd span i{position:absolute;left:50%;bottom:calc(30px*var(--s));width:calc(48px*var(--s));height:calc(26px*var(--s));margin-left:calc(-24px*var(--s));border-left:calc(6px*var(--s)) solid hsl(var(--h) 22% 14%);border-right:calc(6px*var(--s)) solid hsl(var(--h) 22% 14%);border-radius:40% 40% 0 0;opacity:0}\n#a2crowd.c1 span{animation:a2bob .5s ease-in-out 2 var(--d)}\n#a2crowd.c2 span{animation:a2jump .45s ease-in-out 3 var(--d)}#a2crowd.c2 span i{opacity:1}\n#a2crowd.c3 span{animation:a2jump .38s ease-in-out 6 var(--d)}#a2crowd.c3 span i{opacity:1}\n@keyframes a2bob{50%{transform:translateY(-4px)}}\n@keyframes a2jump{50%{transform:translateY(-16px)}}\n.a2fire{position:relative}\n.a2fire::after{content:"";position:absolute;inset:-3px;border-radius:inherit;pointer-events:none;z-index:2;box-shadow:0 0 0 2px #ff9a1f,0 -6px 22px #ff5a00,0 0 34px rgba(255,120,0,.7);animation:a2fl 1.1s ease-in-out infinite alternate}\n.a2fire::before{content:"🔥";position:absolute;top:-14px;right:-6px;font-size:22px;z-index:3;animation:a2fe .6s ease-in-out infinite alternate;pointer-events:none}\n@keyframes a2fl{to{box-shadow:0 0 0 2px #ffd23f,0 -10px 30px #ff3300,0 0 44px rgba(255,170,0,.8)}}\n@keyframes a2fe{to{transform:scale(1.2) rotate(8deg)}}\n.a2sh{position:fixed;z-index:59;pointer-events:none;display:flex;align-items:center;justify-content:flex-start;white-space:nowrap}\n#board .seg.a2wv{animation:a2wv .6s ease-out}\n@keyframes a2wv{35%{fill:var(--wc,#fff)}}\nhtml[data-eco] #a2spot i{filter:none}\n@media(max-width:600px) and (orientation:portrait){\n html:not([data-big]) body main{display:flex!important;flex-direction:column}\n html:not([data-big]) body main .side{display:contents!important}\n html:not([data-big]) body main .side>*{order:1}html:not([data-big]) body main .stage{order:3}html:not([data-big]) body main #ct{order:4}\n html body #ct{padding:4px 8px}html body #ct div{min-height:26px!important}html body #ct .h{min-height:20px!important;font-size:11px}html body #ct .tn{font-size:14px}html body #ct .mk{width:22px;height:22px}\n}\n@media(orientation:landscape) and (max-height:520px){\n html:not([data-big]) body main{align-items:start!important}\n html:not([data-big]) body .stage{align-self:start!important;position:sticky!important;top:calc(44px + env(safe-area-inset-top))!important}\n html:not([data-big]) body .bw{width:min(44vw,calc(100dvh - 60px))!important}\n html body #ct{padding:4px 8px}html body #ct div{min-height:24px!important}html body #ct .h{min-height:20px!important;font-size:11px}html body #ct .tn{font-size:14px}html body #ct .mk{width:20px;height:20px}\n}\n#board .seg.dead{opacity:1!important}#board.cricket .seg.dead{opacity:.5!important}#board.cricket .seg:not([data-c]){opacity:.5!important}#board.cricket text:not([data-c]){opacity:.5!important}#board .aim{stroke-width:4}\n@media(orientation:landscape) and (max-height:520px){\n html body .strip{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;overflow:visible}\n html body main .strip .pl{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;padding:5px 10px!important;min-height:0!important;height:auto!important;border-radius:14px}\n html body main .strip .pl>span{flex:1;min-width:0;font-size:13px;display:flex!important;align-items:center;gap:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}\n html body main .strip .pl .em{width:24px!important;height:24px!important;flex:0 0 24px!important}\n html body main .strip .pl b{font-size:20px!important;grid-column:auto!important;margin-left:auto}\n html:not([data-big]) body #hav{width:clamp(56px,19vh,84px)!important;height:clamp(56px,19vh,84px)!important}html:not([data-big]) body .hero .sc .odo{font-size:clamp(40px,17vh,64px)!important}html:not([data-big]) body .hero{row-gap:0!important;padding:8px 12px!important}html:not([data-big]) body .hero .info{min-height:0;font-size:12px}html:not([data-big]) body .hero .info .tag{font-size:12px!important;padding:3px 7px!important}html:not([data-big]) body .who small{font-size:11px}\n html body .hero .info{margin-top:2px}html body .hero .bar{margin-top:6px}\n}\n#board{opacity:var(--bop,1);transition:opacity .3s}\n/* ---- Téléphone en hauteur : tout sur un écran ---- */\n@media(max-width:600px) and (orientation:portrait){\n html body main{padding:8px 8px 0;gap:8px}\n html body main .side{display:flex;flex-direction:column;gap:8px}\n html body .hero{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"av who mode" "av sc sc" "info info info" "bar bar bar";column-gap:12px;row-gap:2px;align-items:center;padding:10px 12px!important;border-radius:20px}\n html body .hero .hrow{display:contents}\n html body #hav{grid-area:av;width:clamp(64px,19vw,84px)!important;height:clamp(64px,19vw,84px)!important;border-radius:20px;font-size:40px;align-self:center}\n html body #hav>*:not(.mood){width:100%;height:100%;border-radius:18px;overflow:hidden}\n html body .who{grid-area:who;min-width:0}html body .who b{font-size:18px}html body .who small{font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n html body .mode{grid-area:mode;font-size:11px;padding:4px 8px;max-width:92px;align-self:start}\n html body .hero .sc{grid-area:sc;display:flex;flex-direction:row;align-items:baseline;justify-content:flex-start;gap:8px;margin:0;container-type:normal;width:auto}\n html body .hero .sc .odo{font-size:clamp(50px,17vw,74px)!important;line-height:1}\n html body .hero .sl{display:none}\n html body .hero .info{grid-area:info;min-height:0;margin-top:6px;font-size:13px;gap:6px}\n html body .hero .info .tag{font-size:13px;padding:4px 8px}\n html body .hero .bar{grid-area:bar;height:5px;margin-top:8px}\n html body .strip{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;overflow:visible}\n html body main .strip .pl{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;padding:6px 10px!important;min-height:0!important;height:auto!important;border-radius:14px}\n html body main .strip .pl>span{flex:1;min-width:0;font-size:13px}\n html body main .strip .pl .em{width:26px!important;height:26px!important;flex:0 0 26px!important}\n html body main .strip .pl b{font-size:22px!important;grid-column:auto!important;margin-left:auto}\n html body .stage{display:flex;justify-content:center}\n html body .bw{width:min(94vw,max(240px,var(--bwfit,calc(100dvh - 330px))))!important;margin:0 auto}\n}\n#spv{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--c) 30%,transparent),transparent 70%),linear-gradient(180deg,rgba(7,9,18,.86),rgba(7,9,18,.95));color:#fff;overflow:hidden;-webkit-user-select:none;user-select:none}\nhtml[data-spec] body>*:not(#spv):not(#toast):not(#cf){visibility:hidden}\nhtml[data-spec] #cf{z-index:310!important}html[data-spec] #toast{z-index:320!important}\n#spv .spt{display:flex;align-items:center;gap:10px;font-weight:800}\n#spg{font:900 clamp(18px,5vw,30px) Unbounded,sans-serif;letter-spacing:.02em}\n#spr{opacity:.7;font-size:clamp(13px,3.4vw,18px)}\n#spst{margin-left:auto;font-size:13px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15)}\n#spst.ok{color:#7dffae;border-color:rgba(60,220,120,.5);animation:spblink 2s ease-in-out infinite}\n@keyframes spblink{50%{opacity:.55}}\n#spx{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:18px}\n#spv .spm{flex:1;display:flex;flex-direction:column;gap:14px;min-height:0;margin-top:12px}\n#sph{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"a n" "a s" "d d" "i i";column-gap:16px;align-items:center;padding:16px;border-radius:24px;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 34%,rgba(20,22,36,.9)),rgba(16,18,30,.92));border:2px solid color-mix(in srgb,var(--c) 70%,#fff 0%);box-shadow:0 0 40px color-mix(in srgb,var(--c) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.12)}\n.spa{grid-area:a;width:clamp(84px,26vw,170px);aspect-ratio:1;border-radius:26%;overflow:hidden;display:grid;place-items:center;font-size:clamp(48px,14vw,96px);background:rgba(0,0,0,.3);border:3px solid var(--c);box-shadow:0 0 26px var(--c)}\n.spa img,.spa svg,.spav img,.spav svg,.spwa img,.spwa svg{width:100%;height:100%;object-fit:cover;display:block}\n#sphn{grid-area:n;align-self:end;font:800 clamp(20px,6vw,38px) Unbounded,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n#sphs{grid-area:s;align-self:start;font:900 clamp(64px,24vw,170px)/1 Unbounded,sans-serif;letter-spacing:-.03em;text-shadow:0 0 30px color-mix(in srgb,var(--c) 70%,transparent),0 4px 0 rgba(0,0,0,.35)}\n#sphd{grid-area:d;display:flex;gap:8px;margin-top:14px;align-items:stretch}\n.spdt{flex:1;min-height:64px;border-radius:14px;background:rgba(255,255,255,.07);border:1px dashed rgba(255,255,255,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px}\n.spdt.k{background:color-mix(in srgb,var(--c) 26%,rgba(255,255,255,.06));border:1px solid color-mix(in srgb,var(--c) 70%,transparent);animation:spdin .45s cubic-bezier(.2,1.5,.4,1)}\n@keyframes spdin{from{transform:scale(.6);opacity:0}}\n.spdt em{font:800 clamp(14px,4vw,22px) Unbounded,sans-serif;font-style:normal}.spdt small{opacity:.7;font-size:12px}.spdt i{opacity:.35;font-style:normal;font-size:22px}\n.sptl{display:grid;place-items:center;min-width:70px;padding:0 10px;border-radius:14px;background:#fff;color:#111;font:900 clamp(20px,6vw,32px) Unbounded,sans-serif}\n#sphi{grid-area:i;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px;font-size:15px}\n#sphi:empty{display:none}\n#spl{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}\n.spp{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);transition:.3s}\n.spp.on{background:color-mix(in srgb,var(--c) 28%,rgba(255,255,255,.05));border-color:var(--c);box-shadow:0 0 18px color-mix(in srgb,var(--c) 40%,transparent)}\n.spav{width:46px;height:46px;flex:none;border-radius:30%;overflow:hidden;display:grid;place-items:center;font-size:28px;border:2px solid var(--c);background:rgba(0,0,0,.3)}\n.sppn{flex:1;font-weight:800;font-size:clamp(16px,4.4vw,22px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.spp b{font:900 clamp(22px,7vw,36px) Unbounded,sans-serif}\n#spf{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.4);opacity:0;pointer-events:none;font:900 clamp(40px,13vw,110px) Unbounded,sans-serif;white-space:nowrap;text-align:center;color:#fff;-webkit-text-stroke:2px rgba(0,0,0,.35);text-shadow:0 0 40px var(--c)}\n#spf.on{animation:spfl 1.6s cubic-bezier(.2,1.4,.3,1) forwards}\n#spf.t{color:#ffd23f;text-shadow:0 0 50px #ff3348,0 0 20px #ffb300}#spf.d{color:#7fd0ff;text-shadow:0 0 50px #2f6bff}#spf.x{color:#ff6b7a;text-shadow:0 0 50px #ff0030}\n@keyframes spfl{15%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}25%{transform:translate(-50%,-50%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}\n#spw{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:radial-gradient(circle at 50% 40%,rgba(255,210,63,.3),rgba(7,9,18,.92) 65%);animation:spdin .6s cubic-bezier(.2,1.3,.4,1)}\n#spw[hidden]{display:none}\n.spwa{width:min(46vw,46vh,260px);aspect-ratio:1;border-radius:30%;overflow:hidden;display:grid;place-items:center;font-size:110px;border:5px solid #ffd23f;box-shadow:0 0 60px #ffb300}\n#spw h2{font:900 clamp(34px,10vw,72px) Unbounded,sans-serif;margin:14px 0 0}#spw p{font-size:clamp(18px,5vw,28px);font-weight:800;opacity:.85;margin:0}\n@media (orientation:landscape) and (min-width:700px){#spv .spm{flex-direction:row}#sph{flex:1.3;align-content:center}#spl{flex:1;justify-content:center}.spa{width:clamp(110px,18vw,220px)}#sphs{font-size:clamp(80px,15vw,200px)}}\n@media (orientation:landscape) and (max-height:500px){#sph{grid-template-areas:"a n" "a s" "a d";}#sphi{display:none}.spa{width:110px}#sphs{font-size:clamp(50px,16vh,90px)}#sphd{margin-top:6px}.spdt{min-height:44px}#spv .spm{flex-direction:row}#spl{flex:1}#sph{flex:1.4}}\n.splink{word-break:break-all;font-size:13px;opacity:.75;background:rgba(255,255,255,.06);padding:8px 10px;border-radius:10px}\n.spbtns{display:flex;gap:8px;flex-wrap:wrap}.spbtns .sec{flex:1}\n#spchip{position:fixed;right:12px;top:calc(76px + env(safe-area-inset-top));z-index:60;padding:8px 12px;border-radius:99px;background:rgba(60,220,120,.22);border:1px solid rgba(60,220,120,.6);color:#fff;font-weight:800}\n#spchip[hidden]{display:none}\n#ecob{font-size:18px;line-height:1}#ecob[aria-pressed=true]{background:rgba(60,220,120,.25);border-color:rgba(60,220,120,.7);box-shadow:0 0 12px rgba(60,220,120,.45)}html[data-eco][data-idle] *,html[data-eco][data-idle] *::before,html[data-eco][data-idle] *::after{animation-play-state:paused!important}\n.phx{position:absolute;top:-4px;right:-4px;width:26px;height:26px;border-radius:50%;background:#ff3348;color:#fff;font:900 17px/26px system-ui;text-align:center;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.6);border:2px solid #fff;z-index:2}\n.rmb{display:inline-flex;align-items:center;gap:4px;margin:6px 0 2px 8px;height:34px;padding:0 12px;border-radius:10px;background:rgba(255,51,72,.18);border:1px solid rgba(255,51,72,.55);color:#ffb3bc;font-weight:800;font-size:13px}\n\n.rsb{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:10px}.rsb .go,.rsb .sec{margin:0}\n#rsl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-height:50vh;overflow:auto;margin-bottom:10px;padding:2px}\n.rsc{position:relative;display:grid;justify-items:center;gap:6px;padding:12px 8px;border-radius:18px;background:rgba(255,255,255,.05);border:2px solid var(--line);cursor:pointer;text-align:center}\n.rsc.on{border-color:#3ad86a;background:rgba(58,216,106,.14)}.rsc .em{width:64px;height:64px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:34px;background:rgba(0,0,0,.3)}\n.rsc .em svg,.rsc .em img{width:100%;height:100%}.rsc b{font-weight:900;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}\n.rsc i{position:absolute;top:8px;left:8px;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-weight:900}.rsc.on i{background:#3ad86a;border-color:#3ad86a;color:#06210f}\n.rse{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:14px}\n#rfav{width:96px;height:96px;flex:none;border-radius:26px;overflow:hidden;display:grid;place-items:center;font-size:56px;background:rgba(255,255,255,.08)}#rfav svg,#rfav img{width:100%;height:100%}#rfav .pho{border-radius:0}\n#rfn{flex:1;min-width:0;height:58px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:inherit;font:800 22px Manrope,sans-serif;padding:0 16px}\n#rform[hidden],#rmain[hidden]{display:none}\n.prn{display:grid;grid-template-columns:1fr auto;gap:8px;margin:0 0 10px}.prn input{height:48px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:inherit;font:700 16px Manrope,sans-serif;padding:0 14px}.prn .sec{margin:0;padding:0 16px}\n\n.vpsel{width:100%;height:48px;border-radius:14px;background:rgba(255,255,255,.08);color:inherit;border:1px solid var(--line);padding:0 12px;font:800 16px Manrope,sans-serif;margin:0 0 8px}.vpn{margin-top:14px}.vpn summary{font:900 16px Unbounded,sans-serif;cursor:pointer;padding:10px 0}\n.vpr{display:grid;grid-template-columns:1fr repeat(4,48px);gap:6px;align-items:center;padding:8px 10px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line);margin-bottom:6px}\n.vpr.on{border-color:#3ad86a;background:rgba(58,216,106,.1)}.vpr b{display:block;font-weight:900}.vpr small{color:var(--mut);font-size:12px}\n.vpr button,.vpf{height:44px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:18px;display:grid;place-items:center;cursor:pointer}\n.vpr button:disabled{opacity:.3}.vpr button.rec{background:#d81818;color:#fff;animation:tmc 1s infinite}\n\n#qz{position:fixed;inset:0;z-index:89;display:grid;place-items:center;background:rgba(4,5,10,.75);animation:tagin .4s both;transition:opacity .4s}#qz.out{opacity:0}\n.qzc{width:min(92vw,620px);padding:22px;border-radius:26px;background:linear-gradient(135deg,#1d2240,#2a1440);border:2px solid #8c5aff;box-shadow:0 0 60px rgba(140,90,255,.5);display:grid;gap:12px;text-align:center}\n.qzc small{color:#c8b0ff;font-weight:800}.qzc b{font:900 clamp(20px,3vw,30px) Unbounded,sans-serif}.qzc div{display:grid;gap:8px}\n.qzc button{min-height:56px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-weight:800;font-size:18px}.qzc button.ok{background:#2a9a4a}.qzc button.ko{background:#a02a2a}\n#wana{margin:6px 0;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.06);text-align:left;font-size:14px;max-width:560px}#wana small{color:#ffc24a;font-weight:800}#wana p{margin:4px 0}#wana:empty{display:none}\n.plan{background:linear-gradient(135deg,rgba(47,107,255,.22),rgba(140,90,255,.15));border-color:rgba(120,140,255,.5)}.plan span{color:#9ab8ff}.plan .go{margin:4px 0 0}\n.pld{display:flex;gap:6px}.pld i{flex:1;height:30px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-weight:900;background:rgba(255,255,255,.08)}.pld i.cur{outline:2px solid #fff}.pld i.ok{background:#2a9a4a}\n.bkl{display:flex;align-items:center;justify-content:center;cursor:pointer}.bkh{margin:18px 0 4px;font:900 18px Unbounded,sans-serif}\n#sycode{font:900 52px/1.2 Unbounded,sans-serif;letter-spacing:.15em;text-align:center;color:#ffc24a}#syst{text-align:center;font-weight:800;min-height:20px}\nhtml[data-lite] #bandc,html[data-lite] #amb,html[data-lite] #rays,html[data-lite] .deco,html[data-lite] .pir,html[data-lite] #tour::before{display:none!important}\nhtml[data-lite] *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}\nhtml[data-lite] .tvs,html[data-lite] .odo{animation:none!important}html[data-lite] *:not(.rec):not(.scx):not(.hld){animation-iteration-count:1!important}html[data-lite] #att{display:none!important}\n\n.mgrid{display:inline-grid;grid-template-columns:repeat(3,auto);gap:3px;vertical-align:middle}.mgrid b{min-width:2em;padding:.15em .3em;border-radius:6px;background:rgba(255,255,255,.12);text-align:center;font-weight:900}\n.srow{margin:10px 0}.srow p{margin:0 0 8px;color:var(--mut);font-weight:800;font-size:13px}\n#pbot,#plegs{display:flex;flex-wrap:wrap;gap:6px}#pbot button,#plegs button{min-height:42px;padding:0 12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-weight:800;font-size:13px}\n#pbot button[aria-pressed=true],#plegs button[aria-pressed=true]{background:linear-gradient(135deg,var(--b1),var(--b2));border:0;color:#fff}\n.hcb{display:inline-flex;align-items:center;gap:6px;margin:6px 0 2px 8px;height:34px;padding:0 12px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-weight:800;font-size:13px}\n.rkh2{color:var(--mut);font-size:13px;font-weight:700;margin:0 0 10px;line-height:1.4}\n.dvh{margin:12px 0 6px;font:900 14px Unbounded,sans-serif}.dvh.d1{color:#ffc24a}.dvh.d2{color:#cfd6e0}.dvh.d3{color:#d08a4a}\n.hmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.hms{width:100%;aspect-ratio:1}\n#whl,#bil{position:fixed;inset:0;z-index:88;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;overflow:hidden;justify-items:center;align-items:center;gap:10px;padding:calc(18px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 30%,rgba(255,194,74,.22),transparent 60%),rgba(4,5,10,.96);opacity:0;transition:opacity .4s}\n#whl[hidden],#bil[hidden]{display:none}#whl.on,#bil.on{opacity:1}\n#whl h2,#bil h2{margin:0;font:900 clamp(26px,4.5vw,48px) Unbounded,sans-serif;color:#ffc24a}\n.whw{position:relative;width:min(86vw,calc(100dvh - 300px),640px);aspect-ratio:1;align-self:center}#whl,#bil,#hlo,#tour{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#whs{width:100%;height:100%;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6))}\n.whp{position:absolute;left:50%;top:-6px;width:0;height:0;border:18px solid transparent;border-top:34px solid #fff;transform:translateX(-50%);filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}\n#whr{font:800 clamp(18px,2.6vw,28px) Manrope,sans-serif;min-height:1.4em;text-align:center}#whr b{color:#ffc24a}\n.whb{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,520px)}.whb .go,.whb .sec{margin:0}\n#bil img{max-height:62vh;max-width:92vw;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.6)}\n#attL{margin-top:24px;display:grid;gap:6px;justify-items:center;font-weight:800;color:#fff;font-size:clamp(14px,2vw,22px);animation:tagin .6s both}#attL b{color:#ffc24a}\n.tg input.vsl{appearance:auto;-webkit-appearance:auto;width:46%;height:28px;background:transparent;border-radius:0;accent-color:var(--b1)}.tg input.vsl::before,.tg input.vsl::after{display:none!important;content:none!important}\n\n.rmh{color:var(--mut);font-size:14px;margin:4px 0 12px;line-height:1.4}\n.rml{display:grid;gap:6px;font-weight:800;margin-bottom:10px}.rml input,.rmj input{height:54px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:inherit;font:800 20px Manrope,sans-serif;padding:0 14px}\n.rmj{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px}.rmj input{text-transform:uppercase;letter-spacing:.3em;text-align:center}.rmj .go{margin:0;padding:0 22px}\n#rmcode{font:900 64px/1 Unbounded,sans-serif;letter-spacing:.15em;text-align:center;color:#ffc24a;text-shadow:0 0 30px rgba(255,194,74,.6);margin:4px 0 8px}\n#rmst{min-height:22px;font-weight:800;text-align:center}\n#rmchip{height:36px;padding:0 12px;border-radius:99px;background:rgba(58,216,106,.2);border:1px solid #3ad86a;color:#bfffd2;font-weight:800;font-size:13px;white-space:nowrap}\n#rmchip[hidden]{display:none}\n\n#pskin{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}\n#pskin button{min-height:48px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-weight:800;font-size:13px;display:grid;place-items:center;line-height:1.1}\n#pskin button small{font-size:10px;color:var(--mut)}#pskin button.lk{opacity:.5}\n#pskin button[aria-pressed=true]{background:linear-gradient(135deg,var(--b1),var(--b2));border:0;color:#fff}\n@media(max-width:600px){#pskin{grid-template-columns:repeat(3,1fr)}#rktabs{flex-wrap:wrap}#rktabs button{flex:1 1 45%}}\nhtml[data-skin=carbone] .sd svg,html[data-skin=carbone] .fly svg{filter:grayscale(1) brightness(.75) contrast(1.5)}\nhtml[data-skin=or] .sd svg,html[data-skin=or] .fly svg{filter:sepia(1) saturate(5) hue-rotate(-12deg) brightness(1.08) drop-shadow(0 0 4px rgba(255,200,60,.8))}\nhtml[data-skin=neon] .sd svg,html[data-skin=neon] .fly svg{filter:saturate(2.2) brightness(1.2) drop-shadow(0 0 4px #0ff) drop-shadow(0 0 9px #f0f)}\nhtml[data-skin=diamant] .sd svg,html[data-skin=diamant] .fly svg{filter:saturate(.3) brightness(1.6) hue-rotate(170deg) drop-shadow(0 0 6px #fff) drop-shadow(0 0 12px #9ef)}\n.dly{padding:16px;border-radius:20px;background:linear-gradient(135deg,rgba(255,138,0,.25),rgba(255,51,72,.15));border:1px solid rgba(255,160,60,.5);margin-bottom:12px;display:grid;gap:6px}\n.dly span{font-weight:800;color:#ffb35a;font-size:13px}.dly b{font:900 20px Unbounded,sans-serif}.dly small{color:var(--mut);font-weight:700}.dly.ok{border-color:#3ad86a;background:linear-gradient(135deg,rgba(58,216,106,.25),rgba(0,0,0,.1))}\n.dbar{height:10px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}.dbar i{display:block;height:100%;background:linear-gradient(90deg,var(--b1),var(--b2));border-radius:9px}\n.lvr{display:flex;gap:12px;align-items:center;padding:10px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line);margin-bottom:8px;animation:tagin .5s both}\n.lvr>div{flex:1;display:grid;gap:4px}.lvr small{color:var(--mut);font-weight:700}.lvr .em{width:44px;height:44px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:24px;flex:none}\n.lvr .em svg,.lvr .em img{width:100%;height:100%}\n.chs{width:100%;height:auto;display:block}\n#hlo{position:fixed;inset:0;z-index:84;display:grid;grid-template-rows:auto 1fr auto;gap:10px;padding:calc(18px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 0%,rgba(255,194,74,.25),transparent 60%),rgba(4,5,10,.96);opacity:0;transition:opacity .4s;justify-items:center}\n#hlo[hidden]{display:none}#hlo.on{opacity:1}\n#hlo h2{margin:0;font:900 clamp(28px,4.5vw,52px) Unbounded,sans-serif;color:#ffc24a;text-shadow:0 0 30px rgba(255,194,74,.6)}\n.hlr{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;width:100%;overflow:auto}\n.hlc{flex:0 1 min(30vw,46vh);display:grid;justify-items:center;gap:4px;padding:12px;border-radius:22px;background:rgba(255,255,255,.05);border:2px solid var(--c);box-shadow:0 0 30px color-mix(in srgb,var(--c) 40%,transparent);animation:tagin .6s both;animation-delay:calc(var(--k)*.2s)}\n.hlc svg{width:100%;aspect-ratio:1;overflow:visible}.hlc b{font:900 clamp(30px,4vw,48px) Unbounded,sans-serif;color:#fff}.hlc span{font-weight:800}.hlc small{color:var(--mut);font-weight:700}\n.hld{opacity:0;animation:hld .9s cubic-bezier(.2,1.5,.3,1) forwards;animation-delay:var(--j)}\n@keyframes hld{0%{opacity:0;transform:translateY(-120px) scale(2.2)}60%{opacity:1}100%{opacity:1;transform:none}}\n.hlp{animation:hlp 1.2s ease-out infinite;transform-box:fill-box;transform-origin:center}\n@keyframes hlp{from{transform:scale(.3);opacity:1}to{transform:scale(2);opacity:0}}\n#hlo .go{width:min(100%,420px)}\n@media(orientation:portrait){.hlc{flex-basis:min(70vw,30vh)}}\n\n.bln{animation:bln 2.4s ease-in-out infinite;animation-delay:var(--d);transform-box:fill-box;transform-origin:50% 100%}\n@keyframes bln{50%{transform:translateY(-4px) rotate(4deg)}}\n.kbad{text-decoration:none;margin-left:6px;font-size:.75em;padding:.1em .5em;border-radius:99px;background:rgba(255,255,255,.12);font-weight:900;flex:none!important}\n.kbad.on{background:#a01a1a;color:#fff}\n\n#bandc{position:fixed;left:0;right:0;bottom:0;width:100%;height:34vh;z-index:0;pointer-events:none;display:none;-webkit-mask:linear-gradient(transparent,#000 40%);mask:linear-gradient(transparent,#000 40%)}\nhtml[data-band]:not([data-band=wave]) #bandc{display:block}\nhtml[data-band]:not([data-band=wave]) .tvwave{display:none}\n.tvwave path:first-child{fill:var(--b1)}.tvwave path:last-child{fill:var(--b2)}\nhtml #tvscore.tvs{font-family:var(--sf,Unbounded),Unbounded,sans-serif;color:var(--g1);text-shadow:1px 1px 0 color-mix(in srgb,var(--g2) 85%,#000),2px 2px 0 color-mix(in srgb,var(--g2) 75%,#000),3px 3px 0 color-mix(in srgb,var(--g2) 65%,#000),4px 4px 0 color-mix(in srgb,var(--g3) 70%,#000),5px 5px 0 color-mix(in srgb,var(--g3) 60%,#000),6px 6px 0 color-mix(in srgb,var(--g3) 50%,#000),7px 7px 0 color-mix(in srgb,var(--g3) 40%,#000),8px 8px 0 color-mix(in srgb,var(--g3) 30%,#000),14px 18px 34px rgba(0,0,0,.65),0 0 90px color-mix(in srgb,var(--g2) 50%,transparent)}\n.odo,.pl b,.tvp b{font-family:var(--sf,Unbounded),Unbounded,sans-serif}\nhtml .hero .odo{color:var(--g1);text-shadow:0 4px 0 color-mix(in srgb,var(--g3) 55%,#000),0 0 30px color-mix(in srgb,var(--g2) 45%,transparent)}\n.pl:not(.on) b,.tvp:not(.on) b{color:var(--g1);text-shadow:0 3px 0 color-mix(in srgb,var(--g3) 55%,#000),0 0 18px color-mix(in srgb,var(--g2) 40%,transparent)}\n\n.fmtc{margin:0 0 12px}.fmtc p{margin:0 0 8px;color:var(--mut);font-weight:800;font-size:13px}\n#pfmt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}\n#pfmt button{height:48px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-weight:800;font-size:14px}\n#pfmt button[aria-pressed=true]{background:linear-gradient(135deg,var(--b1),var(--b2));border:0;color:#fff}\n\n.pet{display:flex;align-items:center;gap:14px;margin:6px 0 10px}\n#peav{width:96px;height:96px;flex:none;border-radius:26px;overflow:hidden;display:grid;place-items:center;font-size:56px;background:var(--c);box-shadow:0 0 0 3px var(--c),0 10px 30px rgba(0,0,0,.5)}\n#peav svg,#peav img{width:100%;height:100%}#peav .pho{border-radius:0}\n#pename{flex:1;min-width:0;height:58px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:inherit;font:800 22px Manrope,sans-serif;padding:0 16px}\n.peg{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px;margin-bottom:10px}\n.peg button{aspect-ratio:1;border-radius:50%;overflow:hidden;padding:0;border:2px solid var(--line)}\n#hav{cursor:pointer}.pl,.tvp{cursor:pointer}\n\n#recent{margin:8px 0 4px}.rch{color:var(--mut);font-size:13px;font-weight:700;margin:6px 2px 8px}\n.rcl{display:flex;flex-wrap:wrap;gap:8px}\n.rcl button{display:flex;align-items:center;gap:8px;height:46px;padding:0 10px 0 5px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid var(--line);font-weight:800;font-size:15px;animation:tagin .4s both}\n.rcl .em{width:36px;height:36px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:20px;background:rgba(0,0,0,.3)}\n.rcl .em svg,.rcl .em img{width:100%;height:100%}\n.rcl u{text-decoration:none;opacity:.45;font-size:18px;padding:0 2px 0 4px}\n\n.mw,main .pl span.mw{position:relative;display:inline-flex;flex:none!important;overflow:visible!important;font-size:inherit}\n.pl .mw{font-size:1em}.mw>.em,.mw>.tva{flex:none!important}.pl .mw>.em{width:1.9em;height:1.9em}main .pl .mw>.em{width:30px!important;height:30px!important}\n.tvp .mw{grid-row:1/3;font-size:clamp(22px,2.6vw,34px)}\n.tvp .mw>.tva{font-size:1em}\n.pl .mood,.tvp .mood{font-size:1.1em}.pl .mcr{top:-.42em}\n.mood{position:absolute;font-style:normal;text-decoration:none;pointer-events:none;line-height:1;z-index:2}\n.mcr{top:-.62em;left:50%;font-size:.95em;transform:translateX(-50%) rotate(-12deg);filter:drop-shadow(0 2px 4px rgba(0,0,0,.6));animation:mcr 2.4s ease-in-out infinite}\n@keyframes mcr{50%{transform:translateX(-50%) rotate(8deg) translateY(-2px)}}\n.mem{right:-.38em;bottom:-.3em;font-size:.8em;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6));animation:mem 1.8s ease-in-out infinite}\n@keyframes mem{50%{transform:scale(1.15) rotate(-8deg)}}\n.mdrop{left:-.25em;top:0;font-size:.55em;animation:mdrop 1.6s ease-in infinite}\n@keyframes mdrop{0%{transform:translateY(-4px);opacity:0}30%{opacity:1}100%{transform:translateY(14px);opacity:0}}\n.mw.lead>.em,.mw.lead>.tva{box-shadow:0 0 0 2px #ffc24a,0 0 16px rgba(255,194,74,.8)!important}\n.mw.last>.em,.mw.last>.tva{filter:saturate(.55) brightness(.85) hue-rotate(-10deg)}\n#hav{overflow:visible!important;position:relative}\n#hav .mood{font-size:clamp(20px,4.5vh,46px)}\n#hav .mcr{top:-.55em;font-size:clamp(28px,6.5vh,64px)}\n#hav .mem{right:-.3em;bottom:-.25em;font-size:clamp(26px,6vh,58px)}\n#hav .mdrop{font-size:clamp(16px,3.5vh,34px);left:.1em;top:.2em}\n#hav .mtag{left:50%;bottom:-.7em;transform:translateX(-50%);white-space:nowrap;font:900 clamp(10px,1.6vh,15px) Unbounded,sans-serif;padding:.35em .8em;border-radius:99px;background:#ffc24a;color:#2a1a00;box-shadow:0 4px 14px rgba(0,0,0,.5);letter-spacing:.03em}\n#hav.last .mtag{background:#5b6b8a;color:#fff}\n#hav.lead{animation:hlead 2.6s ease-in-out infinite}\n@keyframes hlead{50%{box-shadow:0 14px 40px var(--pcg),0 0 40px rgba(255,194,74,.8)}}\n#hav.last>*:not(.mood){filter:saturate(.55) brightness(.85)}\n\n#pint{position:fixed;inset:0;z-index:86;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--pc,#ff3348) 45%,transparent),transparent 60%),#04050a;transition:opacity .45s;cursor:pointer}\n#pint[hidden]{display:none}#pint.out{opacity:0}\n.pir{position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.08) 0 6deg,transparent 6deg 18deg);animation:spin 14s linear infinite;mask:radial-gradient(circle,#000 20%,transparent 65%);-webkit-mask:radial-gradient(circle,#000 20%,transparent 65%)}\n.pic{position:relative;display:grid;justify-items:center;text-align:center;animation:picout .45s 1.85s ease-in both}\n@keyframes picout{to{transform:translateX(-60vw) rotate(-8deg);opacity:0}}\n.pia{width:min(46vmin,340px);aspect-ratio:1;border-radius:50%;padding:8px;background:conic-gradient(from 0deg,var(--pc),#fff,var(--pc),#ffc24a,var(--pc));box-shadow:0 0 60px var(--pc),0 0 140px color-mix(in srgb,var(--pc) 60%,transparent);animation:piain .8s cubic-bezier(.2,1.5,.3,1) both}\n.pia .em{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#111;font-size:min(26vmin,190px);display:grid;place-items:center}\n.pia .em svg,.pia .em img{width:100%;height:100%}\n@keyframes piain{0%{transform:scale(0) rotate(-200deg);filter:brightness(3)}70%{filter:brightness(1.4)}100%{transform:none;filter:none}}\n.pic small{margin-top:22px;color:#fff;opacity:.7;font:800 clamp(14px,2vw,20px) Manrope,sans-serif;letter-spacing:.25em;text-transform:uppercase;animation:tagin .5s .4s both}\n.pic h2{margin:6px 0 0;font:900 clamp(48px,9vw,120px)/1 Bungee,Unbounded,sans-serif;color:#fff;text-shadow:0 0 30px var(--pc),0 6px 0 rgba(0,0,0,.5)}\n.pic h2 .ch{display:inline-block;animation:pich .5s cubic-bezier(.2,1.6,.3,1) both;animation-delay:calc(.45s + var(--k)*.05s)}\n@keyframes pich{from{transform:translateY(-120%) scale(2);opacity:0}}\n.pisk{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));color:#fff;opacity:.45;font-weight:700;font-size:14px}\n.pvs{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(12px,3vw,40px);max-width:94vw}\n.pvp{display:grid;justify-items:center;gap:10px;animation:pvin .6s cubic-bezier(.2,1.5,.3,1) both;animation-delay:calc(var(--k)*.12s)}\n.pvp .em{width:clamp(70px,14vmin,130px);aspect-ratio:1;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:clamp(40px,8vmin,80px);box-shadow:0 0 0 4px var(--pc),0 0 40px var(--pc)}\n.pvp .em svg,.pvp .em img{width:100%;height:100%}\n.pvp b{font:900 clamp(16px,2.4vw,26px) Unbounded,sans-serif;color:#fff;text-shadow:0 0 16px var(--pc)}\n.pvs.two .pvp .em{width:min(34vmin,260px);font-size:min(20vmin,150px)}.pvs.two .pvp b{font-size:clamp(26px,4vw,48px)}\n.pvs.two .pvp:first-child{animation-name:pvl}.pvs.two .pvp:last-child{animation-name:pvr}\n@keyframes pvl{from{transform:translateX(-70vw)}}@keyframes pvr{from{transform:translateX(70vw)}}\n@keyframes pvin{from{transform:scale(0);opacity:0}}\n.pvs i{font:900 clamp(60px,12vw,150px) Bungee,Unbounded,sans-serif;font-style:normal;color:#ffc24a;text-shadow:0 0 30px #ff8a00,0 0 80px #ff3348;animation:pvvs .6s .45s cubic-bezier(.2,1.8,.3,1) both}\n@keyframes pvvs{from{transform:scale(5) rotate(-30deg);opacity:0}}\n.pgo{position:absolute;bottom:14%;left:0;right:0;text-align:center;margin:0;font:900 clamp(24px,4vw,44px) Unbounded,sans-serif;color:#fff;animation:tagin .6s 1s both}\n@media(orientation:portrait){.pvs.two{flex-direction:column}}\n\n#trq{position:fixed;right:18px;top:calc(84px + env(safe-area-inset-top));z-index:92;display:flex;align-items:center;gap:14px;padding:14px 22px 14px 14px;border-radius:22px;max-width:min(92vw,440px);background:linear-gradient(135deg,rgba(60,40,6,.95),rgba(20,14,4,.96));border:2px solid #ffc24a;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 40px rgba(255,194,74,.45);transform:translateX(130%) rotate(4deg);transition:transform .6s cubic-bezier(.2,1.4,.3,1);overflow:hidden;pointer-events:none}\n#trq.on{transform:none}\n#trq::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);animation:trsh 1.6s .5s ease-in-out}\n@keyframes trsh{to{transform:translateX(120%)}}\n#trq .tri{font-size:54px;line-height:1;filter:drop-shadow(0 0 14px rgba(255,194,74,.9));animation:trb .9s cubic-bezier(.2,1.6,.3,1)}\n@keyframes trb{0%{transform:scale(0) rotate(-200deg)}100%{transform:none}}\n#trq small{display:block;color:#ffc24a;font:800 12px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase}\n#trq b{display:block;font:900 22px/1.15 Unbounded,sans-serif;color:#fff4d6}\n#trq span{display:flex;align-items:center;gap:6px;color:#e8d3a0;font-weight:700;font-size:14px;margin-top:3px}\n#trq .em{width:1.6em;height:1.6em;display:inline-block;border-radius:50%;overflow:hidden}\n.wkb{display:inline-flex;align-items:center;gap:6px;margin:6px 0 2px 56px;height:34px;padding:0 12px;border-radius:10px;background:linear-gradient(135deg,rgba(255,194,74,.22),rgba(255,51,72,.18));border:1px solid rgba(255,194,74,.45);font-weight:800;font-size:13px}\n#rktabs{display:flex;gap:8px;margin-bottom:14px}#rktabs button{flex:1;height:44px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-weight:800}#rktabs button[aria-pressed=true]{background:linear-gradient(135deg,var(--b1),var(--b2));color:#fff;border:0}\n#rkbody{max-height:58vh;overflow:auto}\n.rkempty{color:var(--mut);text-align:center;padding:30px 0}\n.rkt{display:grid;gap:6px}\n.rkh,.rkr{display:grid;grid-template-columns:44px minmax(0,2.2fr) repeat(5,minmax(0,1fr));align-items:center;gap:6px;text-align:center}\n.rkh{color:var(--mut);font-size:12px;font-weight:800;padding:0 10px}\n.rkr{padding:10px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-weight:800;animation:tagin .5s both}\n.rkr:nth-child(2){background:linear-gradient(135deg,rgba(255,194,74,.22),rgba(255,194,74,.05));border-color:rgba(255,194,74,.6)}\n.rkr b{font:900 20px Unbounded,sans-serif}\n.rkm{font-size:22px}\n.rkn{display:flex;align-items:center;gap:8px;text-align:left;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}\n.rkn .em,.trh .em{width:2em;height:2em;flex:none;display:inline-block;border-radius:50%;overflow:hidden}\n.trp{padding:12px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line);margin-bottom:10px;animation:tagin .5s both}\n.trh{display:flex;align-items:center;gap:10px;margin-bottom:8px}.trh small{margin-left:auto;color:#ffc24a;font-weight:800}\n.trg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}\n.trg button{aspect-ratio:1;border-radius:12px;font-size:min(34px,5.5vw);background:rgba(0,0,0,.35);border:1px solid var(--line);filter:grayscale(1);opacity:.45}\n.trg button.on{filter:none;opacity:1;background:radial-gradient(circle,rgba(255,194,74,.35),rgba(0,0,0,.3));border-color:rgba(255,194,74,.6);box-shadow:0 0 14px rgba(255,194,74,.35)}\n#tour{position:fixed;inset:0;z-index:80;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(255,194,74,.28),transparent 70%),radial-gradient(ellipse 50% 60% at 0% 100%,rgba(255,51,72,.25),transparent 70%),radial-gradient(ellipse 50% 60% at 100% 100%,rgba(47,107,255,.25),transparent 70%),#05060a;opacity:0;transition:opacity .45s;overflow:hidden}\n#tour[hidden]{display:none}\n#tour.open{opacity:1}\n#tour::before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent 0 10deg,rgba(255,255,255,.05) 12deg 18deg,transparent 20deg 40deg);animation:spin 30s linear infinite;pointer-events:none}\n#tour h2{position:relative;margin:0 0 10px;text-align:center;font:400 clamp(34px,6vw,64px) Monoton,Unbounded,sans-serif;color:#ffc24a;text-shadow:0 0 18px rgba(255,194,74,.8),0 0 50px rgba(255,140,0,.5)}\n#tbr{position:relative;display:flex;gap:clamp(10px,2vw,26px);overflow:auto;align-items:stretch;padding:6px 4px}\n.tcol{flex:1 0 170px;display:flex;flex-direction:column;animation:tcolin .6s var(--d) both}\n@keyframes tcolin{from{opacity:0;transform:translateY(30px)}}\n.tcol h4{margin:0 0 8px;text-align:center;color:var(--mut);font:800 13px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase}\n.tms{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:12px}\n.tm{position:relative;border-radius:18px;padding:6px;background:rgba(14,16,24,.85);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.4)}\n.tm.cur{border-color:#ffc24a;animation:tmc 1.4s ease-in-out infinite}\n@keyframes tmc{50%{box-shadow:0 0 0 3px rgba(255,194,74,.5),0 0 40px rgba(255,194,74,.5)}}\n.tm em{display:block;text-align:center;font:900 10px Unbounded,sans-serif;color:var(--mut);margin:2px 0}\n.tmp{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;font-weight:800;font-size:clamp(13px,1.4vw,17px);min-height:40px;white-space:nowrap;overflow:hidden}\n.tmp>span:nth-child(2){overflow:hidden;text-overflow:ellipsis}\n.tmp .em{width:1.9em;height:1.9em;flex:none;display:inline-block;border-radius:50%;overflow:hidden}\n.tmp.w{background:linear-gradient(135deg,rgba(255,194,74,.35),rgba(255,194,74,.08));color:#fff4d6}\n.tmp.w i{margin-left:auto;color:#ffc24a;font-style:normal}\n.tmp.l{opacity:.38;text-decoration:line-through}\n.tmp.bye{color:var(--mut);font-weight:600;font-size:13px;justify-content:center}\n.tmp.nw{animation:tnw 1.2s cubic-bezier(.2,1.5,.3,1) both}\n@keyframes tnw{0%{transform:scale(1.6);box-shadow:0 0 60px #ffc24a}100%{transform:none}}\n.tch{display:grid;place-items:center;gap:8px;padding:18px 10px;border-radius:22px;border:2px dashed rgba(255,194,74,.4);text-align:center}\n.tch .cupq{font-size:54px;opacity:.35}\n.tch.on{border:2px solid #ffc24a;background:radial-gradient(circle,rgba(255,194,74,.35),transparent 70%);animation:tmc 1.4s infinite}\n.tch.on .em{width:72px;height:72px;display:block;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px #ffc24a,0 0 40px #ffc24a}\n.tch b{font:900 20px Unbounded,sans-serif;color:#ffc24a}\n.tbt{position:relative;display:grid;grid-template-columns:2fr 1fr;gap:10px;max-width:760px;width:100%;justify-self:center}\n.tbt .go,.tbt .sec{margin:0;height:58px}\n.tbt .go small{font:700 13px Manrope,sans-serif;opacity:.8;margin:0 4px}\n@media(orientation:portrait){.tcol{flex-basis:150px}}\n\n/* téléphone en largeur (détection par script) */\n\n html.phl:not([data-big]) body main .stage{width:auto!important;max-width:none!important;justify-self:start!important;display:block!important}\n html.phl:not([data-big]) body .hero{grid-template-columns:auto minmax(0,1fr)!important;grid-template-areas:"av who" "sc sc" "info info" "bar bar"!important;row-gap:2px!important}\n html.phl:not([data-big]) body #hav{width:clamp(48px,15vh,64px)!important;height:clamp(48px,15vh,64px)!important}\n html.phl:not([data-big]) body .hero .sc{justify-content:flex-end!important;align-items:flex-end!important;width:100%!important}\n html.phl:not([data-big]) body .hero .sc .odo{font-size:clamp(44px,18vh,78px)!important}\n html.phl:not([data-big]) body #hav .mood{transform:scale(.7);transform-origin:left bottom}\n\n\n html.phl:not([data-big]) body main{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;grid-template-areas:"board side"!important;max-width:none!important;gap:10px!important;padding:6px 8px 6px 4px!important;align-items:start!important}\n html.phl:not([data-big]) body main .stage{grid-area:board!important}html.phl:not([data-big]) body main .side{grid-area:side!important;min-width:0}\n html.phl:not([data-big]) body main .bw{width:min(46vw,calc(100dvh - 18px))!important}\n html.phl.pl3:not([data-big]) body main .strip,html.phl:not([data-big]) body main .strip{grid-template-columns:1fr!important}\n html.phl.plmany:not([data-big]) body main .strip{grid-template-columns:1fr 1fr!important}\n html.phl:not([data-big]) body main .strip .pl>span{display:flex!important}\n\nhtml.phl:not([data-big]) body .hero .mode{display:none!important}html.phl:not([data-big]) body .hero .who small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}html.phl:not([data-big]) body .hero .who b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html.phl:not([data-big]) body .hero{grid-template-columns:auto minmax(0,1fr)!important;grid-template-areas:"av who" "av sc" "info info" "bar bar"!important}html.phl body main .strip .pl b{font-size:18px!important}html.phl body main .strip .pl{gap:6px!important;padding:5px 8px!important}html.phl[data-imm]:not([data-big]) body .stage{top:8px!important}html.phl[data-imm]:not([data-big]) body main{padding-top:6px!important}html.phl[data-imm]:not([data-big]) body .bw{width:min(46vw,calc(100dvh - 22px))!important}html.phl header .brand div,html.phl header .brand h1,html.phl header .brand small{display:none!important}html.phl #a3m{display:none!important}html.phl #spchip{top:auto;bottom:10px;right:10px}\n\n html.phl:not([data-big]) body main{align-items:start!important}\n html.phl:not([data-big]) body .stage{align-self:start!important;position:sticky!important;top:calc(44px + env(safe-area-inset-top))!important}\n html.phl:not([data-big]) body .bw{width:min(44vw,calc(100dvh - 60px))!important}\n html.phl body #ct{padding:4px 8px}html.phl body #ct div{min-height:24px!important}html.phl body #ct .h{min-height:20px!important;font-size:11px}html.phl body #ct .tn{font-size:14px}html.phl body #ct .mk{width:20px;height:20px}\n\n\n html.phl body .strip{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;overflow:visible}\n html.phl body main .strip .pl{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;padding:5px 10px!important;min-height:0!important;height:auto!important;border-radius:14px}\n html.phl body main .strip .pl>span{flex:1;min-width:0;font-size:13px;display:flex!important;align-items:center;gap:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}\n html.phl body main .strip .pl .em{width:24px!important;height:24px!important;flex:0 0 24px!important}\n html.phl body main .strip .pl b{font-size:20px!important;grid-column:auto!important;margin-left:auto}\n html.phl:not([data-big]) body #hav{width:clamp(56px,19vh,84px)!important;height:clamp(56px,19vh,84px)!important}html.phl:not([data-big]) body .hero .sc .odo{font-size:clamp(40px,17vh,64px)!important}html.phl:not([data-big]) body .hero{row-gap:0!important;padding:8px 12px!important}html.phl:not([data-big]) body .hero .info{min-height:0;font-size:12px}html.phl:not([data-big]) body .hero .info .tag{font-size:12px!important;padding:3px 7px!important}html.phl:not([data-big]) body .who small{font-size:11px}\n html.phl body .hero .info{margin-top:2px}html.phl body .hero .bar{margin-top:6px}
+741	Modifier le joueur
+742	Prénom
+743	Prénom du joueur
+744	Prononciation du prénom
+745	🔊 Écouter
+746	Annuler
+747	Enter
+748	Format téléphone
+749	Style des fléchettes · débloqués en montant de niveau
+750	Classement et trophées
+751	Remettre le classement à zéro
+752	Effacer tout le classement et tous les trophées ?
+753	Classement remis à zéro
+754	Tournoi
+755	Lancer
+756	Quitter le tournoi
+757	Quitter le tournoi en cours ?
+758	Tournoi terminé
+759	Suite du tournoi
+760	🏆 Classement et trophées
+761	🏟️ Tableau du tournoi
+762	💾 Sauvegarde et synchronisation
+763	Vos joueurs, photos, trophées et classements sont gardés dans Bluefy sur cet appareil. Sauvegardez-les pour ne rien perdre.
+764	Exporter une sauvegarde
+765	Restaurer une sauvegarde
+766	Copier vers un autre appareil
+767	Sur cet appareil : « Envoyer ». Sur l'autre : tapez le code et « Recevoir ». Les profils sont fusionnés.
+768	Recevoir
+769	Une seule
+770	Premier à 2
+771	Premier à 3
+772	Premier à 5
+773	pts au 501
+774	Handicap
+775	🎡 Roue de la fortune
+776	🎉 Mode soirée
+777	Un gage tiré au sort quand une fléchette rate la cible
+778	📺 Pour afficher le jeu sur la télé : ouvrez le Centre de contrôle de l'iPad, touchez « Recopie de l'écran » et choisissez votre Apple TV ou télé compatible AirPlay.
+779	Mode soirée activé ! Attention aux gages.
+780	🌐 Jouer à distance
+781	Chacun joue sur sa propre cible, chez lui. Les fléchettes de l'autre joueur apparaissent en direct sur votre écran. Le mode de jeu est celui choisi par la personne qui crée la partie.
+782	Votre prénom
+783	Créer une partie
+784	Donnez ce code à l'autre joueur :
+785	Rejoindre
+786	Arrêter le jeu à distance
+787	Volume des effets
+788	Une musique différente pour chaque décor, indépendante des effets sonores
+789	Volume de la musique
+790	Annonce chaque fléchette, les volées et le joueur suivant à voix haute
+791	Au 501 et 301, annonce comment finir (« il reste 81 : triple 19, puis double 12 »)
+792	De temps en temps, une question : bonne réponse = points bonus
+793	🪶 Mode léger
+794	Moins d'effets, pour une tablette ancienne ou économiser la batterie
+795	🔋 Économie de batterie
+796	Animations du fond un peu moins fluides, confettis et feux d'artifice allégés, décor mis en pause après 1 minute sans jouer. Scores, voix, sons et scènes inchangés. Aussi avec le bouton 🔋 en haut.
+797	Transparence de la cible
+798	Vers la gauche, la cible laisse voir le décor derrière elle
+799	Scènes animées
+800	Petite animation du décor sur chaque double, triple et centre
+801	Zoom sur la fléchette
+802	Zoome sur la cible à l'endroit où la fléchette s'est plantée
+803	Changement de joueur animé
+804	La cible disparaît et réapparaît avec un effet à chaque joueur
+805	Présentation des joueurs
+806	Chaque joueur apparaît en grand avec sa tête au début de la partie
+807	Musiques d'entrée
+808	Chaque joueur entre en scène avec sa musique, comme les pros
+809	Style du commentateur
+810	Change le ton : stade, arcade, bande-annonce
+811	Voix du commentateur
+812	Les voix ★ sont les plus naturelles
+813	🔊 Tester la voix du commentateur
+814	Bonsoir, je suis votre commentateur. Triple vingt !
+815	La voix n'est pas disponible dans ce navigateur
+816	Activez d'abord les effets sonores
+817	Voix française trouvée
+818	Aucune voix française listée, essai avec la voix par défaut
+819	Erreur de voix :
+820	Commentateur activé
+821	Nombre de manches
+822	Mode équipes
+823	4 joueurs : 1 et 3 contre 2 et 4, score commun (501, 301, Score max)
+824	Tableau à élimination directe en matchs un contre un, à partir de 3 joueurs
+825	Oublier {4}
+826	Joueurs enregistrés · touchez pour ajouter
+827	Changer la musique d'entrée du joueur {1}
+828	🎵 Entrée : {2}
+829	8 joueurs maximum
+830	Photo de
+831	retrouvée
+832	Nouvelle tête pour
+833	: touchez l'avatar pour le prendre en photo
+834	Le tournoi demande au moins 3 joueurs
+835	est connecté !
+836	✅ Connecté à
+837	Partie à distance contre
+838	Connexion perdue avec
+839	⏳ En attente de l'autre joueur…
+840	❌ Erreur réseau (
+841	). Réessayez.
+842	❌ Impossible de charger le module réseau. Vérifiez Internet.
+843	Entrez le code à 4 caractères
+844	ℹ️ Ce code est le vôtre : c'est l'autre joueur qui doit le taper sur sa tablette.
+845	❌ Code introuvable. Vérifiez le code.
+846	Jeu à distance arrêté
+847	C'est au tour de
+848	C'est à
+849	de passer la main
+850	Demande de revanche envoyée
+851	Cyber Léo
+852	Méga Titan
+853	Bon joueur
+854	Champion du monde
+855	Gage pour
+856	Imite un animal
+857	Chante le refrain de ton choix
+858	Raconte une blague
+859	Parle avec un accent jusqu'à ta prochaine volée
+860	Fais un compliment à chaque joueur
+861	Lance la prochaine fléchette en fermant un œil
+862	Fais ta meilleure grimace
+863	Applaudis le meilleur joueur
+864	Fais le tour de la pièce en sautillant
+865	Dis « je suis le roi des fléchettes » très fort
+866	ÉQUIPES
+867	MATCH GAGNÉ !
+868	MANCHE GAGNÉE
+869	Revanche
+870	📸 Bilan de la soirée
+871	Roue de la fortune
+872	Lancer la roue
+873	sur le décor
+874	! Sur le décor
+875	ARÈNE
+876	Bilan de la soirée ·
+877	jouée
+878	Meilleure volée de la soirée :
+879	Fléchettes connectées
+880	Bilan de la soirée
+881	Appui long sur l'image pour l'enregistrer ou la partager.
+882	Partager
+883	Bilan Arène
+884	Faites un appui long sur l'image pour l'enregistrer
+885	Sauvegarde Arène
+886	Sauvegarde téléchargée
+887	Fusionner avec les données actuelles ?\nOK = fusionner · Annuler = tout remplacer
+888	Sauvegarde restaurée
+889	Fichier de sauvegarde invalide
+890	⏳ Sur l'autre appareil : Recevoir, puis tapez ce code.
+891	✅ Profils envoyés !
+892	❌ Module réseau indisponible
+893	Entrez le code
+894	⏳ Réception…
+895	✅ Profils reçus et fusionnés !
+896	❌ Données invalides
+897	❌ Erreur réseau
+898	La fléchette de la victoire
+899	Combien de numéros y a-t-il sur une cible ?
+900	Combien vaut le centre (plein centre) ?
+901	Combien de fléchettes lance-t-on par tour ?
+902	Quel numéro est tout en haut de la cible ?
+903	Combien de pattes a une araignée ?
+904	Quelle est la capitale de la France ?
+905	Paris
+906	Lyon
+907	Marseille
+908	Combien font 7 × 8 ?
+909	Quelle planète est la plus proche du Soleil ?
+910	Mercure
+911	Mars
+912	Vénus
+913	Combien de jours dans une année normale ?
+914	Quel animal est le roi de la savane ?
+915	L'éléphant
+916	De quelle couleur est une émeraude ?
+917	Verte
+918	Bleue
+919	Rouge
+920	Combien de joueurs dans une équipe de foot sur le terrain ?
+921	Combien de continents sur Terre ?
+922	Quel est le plus grand océan ?
+923	Pacifique
+924	Atlantique
+925	Indien
+926	Combien de côtés a un hexagone ?
+927	Quel est le score de départ au 501 ?
+928	Combien vaut un triple 20 ?
+929	❓ Question bonus pour {0}
+930	Bonne réponse ! Bonus de
+931	étoiles
+932	Raté ! La réponse était
+933	Essaie encore, tu vas y arriver !
+934	Bravo d'avoir essayé !
+935	La prochaine sera la bonne !
+936	Précision : 10 volées avec une cible imposée
+937	Les doubles : Bob's 27
+938	Tour de l'horloge le plus vite possible
+939	Cricket contre l'ordinateur (Bon joueur)
+940	Shanghai : régularité sur chaque numéro
+941	Golf : 9 trous de précision
+942	vous partez souvent à gauche du 20, sur le 5
+943	vous partez souvent à droite du 20, sur le 1
+944	% de triples
+945	numéro préféré :
+946	fléchette
+947	📊 Analyse de la partie
+948	« À vous… » (suivi du prénom)
+949	« Triple… » (suivi du numéro)
+950	« Double… » (suivi du numéro)
+951	Fléchette hors cible
+952	Belle volée
+953	Volée de 100 à 139
+954	Énorme volée
+955	Volée de 140 ou plus
+956	Score dépassé
+957	Combo
+958	Trois bons coups d'affilée
+959	Prend la tête
+960	Un joueur passe premier (suivi du prénom)
+961	Que le meilleur gagne
+962	Trophée
+963	Un trophée est débloqué
+964	Un joueur monte de niveau
+965	Défi du jour
+966	Gage
+967	Mode soirée (suivi du gage)
+968	Bonne réponse
+969	Question bonus réussie
+970	Mauvaise réponse
+971	Question bonus ratée
+972	Victoire
+973	« Victoire de… » (suivi du prénom)
+974	Champion du tournoi
+975	Fin de tournoi (suivi du prénom)
+976	Écouter
+977	Enregistrer
+978	Importer un son
+979	Supprimer
+980	Scène :
+981	Par exemple « POW ! » pour la boxe, « BUT ! » pour le foot
+982	Donnez un prénom aux joueurs dans « Nouvelle partie » pour les voir ici.
+983	Annonces
+984	Scènes animées des décors
+985	Un son joué pendant la scène animée (doubles, triples, centres). Choisissez un décor dans la liste. {1} décor(s) avec un son.
+986	Prénoms des joueurs
+987	Enregistrez le prénom de chaque joueur : il sera dit avec votre voix dans toutes les annonces.
+988	Numéros (facultatif) · {5}/21 enregistrés
+989	Si vous enregistrez les numéros, toutes les annonces seront faites avec votre voix.
+990	Le micro n'est pas disponible ici : importez un fichier son à la place
+991	Enregistré !
+992	Accès au micro refusé ou impossible : importez un fichier son
+993	🎙️ Pack de voix
+994	Remplacez les annonces par votre propre voix (●) ou par des sons importés (📁, mp3 ou m4a). Sans son enregistré, c'est la voix de l'iPad qui parle. Les numéros et prénoms restent dits par la voix de l'iPad.
+995	Écho et son de sono, comme dans les flippers
+996	Ce format de son n'est pas lisible
+997	Son importé !
+998	Effacer tous les sons du pack de voix ?
+999	🎙️ Pack de voix (flipper)
+1000	Modifier {6}
+1001	Aucun joueur enregistré. Touchez « Nouveau joueur ».
+1002	▶ Jouer avec {0} joueur{1}
+1003	Sélectionnez les joueurs présents
+1004	enregistré
+1005	Entrez un prénom
+1006	Choisissez un autre prénom
+1007	de vos joueurs ?
+1008	8 joueurs maximum par partie
+1009	Choisissez le jeu puis « Lancer la partie »
+1010	👥 Mes joueurs
+1011	· Cochez les joueurs présents ce soir, puis lancez la partie.
+1012	➕ Nouveau joueur
+1013	Tout décocher
+1014	Jouer
+1015	Prononciation
+1016	Supprimer ce joueur
+1017	Retour
+1018	👥 Choisir dans mes joueurs
+1019	Retirer le joueur {1}
+1020	Il faut au moins 1 joueur
+1021	retiré de la partie
+1022	Effacer cette photo
+1023	Effacer cette photo de vos photos enregistrées ?\n(Le joueur qui l'utilise la garde.)
+1024	Photo effacée
+1025	🔋 Économie de batterie activée
+1026	Économie de batterie désactivée
+1027	✅ {0} écran{1} spectateur{2} connecté{3}
+1028	⏳ En attente d'un écran spectateur…
+1029	Sur l'autre appareil, ouvrez Arène → Réglages → 📺 Écran spectateur → tapez ce code. Ou ouvrez ce lien :
+1030	📋 Copier le lien
+1031	⏹ Arrêter la diffusion
+1032	Arène · écran spectateur
+1033	Lien copié
+1034	Diffusion arrêtée
+1035	📺 Un écran spectateur est connecté
+1036	Volée
+1037	gagne la partie !
+1038	Arène
+1039	Quitter l'écran spectateur
+1040	Le code fait 4 lettres
+1041	❌ Pas d'Internet
+1042	Partie introuvable, nouvel essai…
+1043	📺 Écran spectateur
+1044	Affichez les scores en direct sur un autre appareil (iPhone, autre tablette, télé) pendant que cet iPad reste sous la cible. Les deux appareils doivent avoir Internet.
+1045	Sur l'iPad qui compte les points
+1046	Diffuser cette partie
+1047	Sur l'appareil qui regarde
+1048	Regarder
+1049	Écran spectateur
+1050	19 déc. 08h30
+1051	Arène · version du
+1052	🎬 RALENTI · Fléchette gagnante
+1053	Je n'en reviens pas !
+1054	Légendaire !
+1055	Bien visé !
+1056	Pas mal !
+1057	Ça vient !
+1058	Aïe…
+1059	Raté !
+1060	Nombre de joueurs
+1061	Combien de joueurs ?
+1062	Une nouvelle partie s'ouvre avec ce nombre de joueurs : il ne reste qu'à toucher « Lancer ».
+1063	· touchez « Lancer la partie »
+1064	Musique discrète
+1065	Plus douce et plus calme : sans batterie marquée ni mélodie insistante
+1066	🎯 Viens jouer aux fléchettes avec moi sur Arène !
+1067	(Sur iPhone ou iPad, ouvre le lien dans l'appli Bluefy. Sur Android ou ordinateur, dans Chrome.)
+1068	Arène · fléchettes
+1069	Invitation copiée : collez-la dans un message
+1070	Utilisez WhatsApp, SMS ou Copier
+1071	Invitation copiée
+1072	📤 Inviter un ami
+1073	Choisissez ce que vous voulez faire ensemble. Votre ami recevra un lien : en l'ouvrant, il arrive directement au bon endroit, sans code à taper.
+1074	🌐 Jouer ensemble à distance
+1075	Chacun chez soi avec sa cible, les fléchettes de l'autre en direct
+1076	📺 Regarder ma partie
+1077	Il voit les scores en direct sur son téléphone
+1078	Le lien d'Arène, pour qu'il joue de son côté
+1079	Partie à distance, code
+1080	Regarde ma partie en direct.
+1081	Entrez votre prénom puis touchez « Rejoindre »
+1082	Connexion à la partie…
+1083	Pour connecter votre cible, ouvrez ce lien dans Chrome
+1084	Ce navigateur (par exemple Samsung Internet) ne sait pas se connecter en Bluetooth à la GranBoard. Google Chrome, lui, le fait très bien.
+1085	Ouvrir dans Chrome
+1086	Plus tard
+1087	Pour connecter votre cible, ouvrez ce lien dans Bluefy
+1088	Sur iPhone et iPad, seul le navigateur gratuit Bluefy peut se connecter en Bluetooth à la GranBoard. Ici, vous pouvez quand même jouer en touchant la cible à l'écran ou regarder une partie.
+1089	Ensuite : ouvrez Bluefy, touchez la barre d'adresse et collez le lien.
+1090	Lien copié : collez-le dans Bluefy
+1091	En attente de l'iPad…
+1092	📺 Afficher la partie sur cette télé
+1093	Sur l'iPad, dans Arène :
+1094	Réglages → 📺 Écran spectateur → « Diffuser vers une télé »
+1095	Scannez ce QR code
+1096	avec l'iPad
+1097	ou tapez le code :
+1098	La télé affichera ensuite les scores en direct, automatiquement à chaque fois.
+1099	🔊 Son sur la télé : voix, sons et musique
+1100	🔊 Son de la télé activé (toucher pour couper)
+1101	🔇 Activer le son sur la télé
+1102	iPad déconnecté, en attente…
+1103	Code déjà utilisé, nouveau code…
+1104	Le code de la télé fait 4 lettres
+1105	📺 Diffusion vers la télé
+1106	Connexion impossible, vérifiez Internet
+1107	📺 La télé affiche la partie
+1108	Télé introuvable : vérifiez qu'elle affiche le QR code
+1109	Visez le QR code affiché sur la télé
+1110	Ouverture de l'appareil photo…
+1111	ou tapez le CODE
+1112	Diffuser
+1113	Scanner indisponible : tapez le code affiché sur la télé.
+1114	Appareil photo refusé : tapez le code affiché sur la télé.
+1115	Cadrez le QR code…
+1116	Sur une télé connectée
+1117	📷 Diffuser vers une télé (scanner)
+1118	📺 Cet écran est la télé
+1119	Sur la télé : ouvrez Arène dans son navigateur et touchez « Cet écran est la télé ». Un QR code s'affiche : scannez-le avec l'iPad.
+1120	🔁 Reconnecter la télé (
+1121	Reconnecter la télé automatiquement
+1122	Dès que la télé affiche l'écran Arène, l'iPad s'y reconnecte tout seul
+1123	Son sur cet écran
+1124	🔊 Son activé sur cet écran (voix, sons et musique)
+1125	🔇 Cet écran est muet
+1126	Sorties
+1127	Fermez la sortie demandée en 9 fléchettes maximum, en finissant sur un double. 10 sorties par séance.
+1128	✅ Sortie réussie !
+1129	Réussi !
+1130	❌ Manqué : il restait
+1131	Manqué
+1132	Sortie
+1133	Sortie {0} / 10 · Fléchette {1} / 9
+1134	Réussies :
+1135	Tour des doubles
+1136	Touchez chaque double dans l'ordre. Votre score est le pourcentage de fléchettes réussies.
+1137	D1 à D20 + plein centre
+1138	Cible
+1139	Double {0} / {1} · {2} fléchettes
+1140	Réussite :
+1141	Score au T20
+1142	10 volées en visant le triple 20. Atteignez l'objectif de points du niveau pour monter.
+1143	Visez le triple 20
+1144	Volée {0} / 10 · moyenne {1}
+1145	· dans le 20 :
+1146	Défi 121
+1147	Fermez la sortie en 9 fléchettes, en finissant sur un double. Réussi : la sortie suivante est plus haute. 3 échecs et c'est fini.
+1148	départ à
+1149	fermé !
+1150	❌ Échec sur
+1151	Fléchette {0} / 9 · Vies {1}{2}
+1152	Un double par tour, de D1 à D20 puis le plein centre. Chaque double touché rapporte, un tour sans double fait perdre. Départ à 27 points.
+1153	survivre jusqu'au bout
+1154	finir à 100 points ou plus
+1155	finir à 250 points ou plus
+1156	Plus de points !
+1157	Tour des triples
+1158	Touchez chaque triple dans l'ordre. Votre score est le pourcentage de fléchettes réussies.
+1159	T20 à T1, 3 fléchettes par triple
+1160	Triple {0} / {1} · {2} fléchettes
+1161	10 sorties de 61 à 100, 6 fléchettes chacune. Finir en 2 fléchettes = 3 points, en 3 = 2 points, en 4 à 6 = 1 point.
+1162	❌ Manqué
+1163	Sortie {0} / 10 · Fléchette {1} / 6
+1164	vos ratés partent surtout dehors ({0} %) : visez un peu plus vers l'intérieur
+1165	vous tombez souvent dans le simple juste avant ({0} %) : visez un peu plus haut sur le double
+1166	vous tombez souvent dans le simple ({0} %)
+1167	vous tournez autour du centre sans le toucher ({0} %)
+1168	vos fléchettes partent souvent vers le {0} ({1} %) : corrigez légèrement votre visée de ce côté
+1169	Réussite au double : {0} % sur {1} fléchettes.
+1170	Votre meilleur double : {0} ({1} %).
+1171	Pour finir, essayez de vous laisser {0}.
+1172	Le plus difficile : {0} ({1} %)
+1173	Sur le {0}, {1}.
+1174	Au T20 : {0} % de triples.
+1175	Vos ratés partent surtout dans le 5 (à gauche) : visez un rien plus à droite.
+1176	Vos ratés partent surtout dans le 1 (à droite) : visez un rien plus à gauche.
+1177	Vos ratés sont bien équilibrés entre le 5 et le 1 : bon alignement.
+1178	Triples en général : {0} % de réussite.
+1179	Votre score baisse en fin de séance ({0} puis {1} par volée) : travaillez l'endurance et prenez le temps de respirer entre les volées.
+1180	Vous montez en puissance pendant la séance ({0} puis {1}) : un échauffement plus long vous aiderait à bien démarrer.
+1181	Votre régularité est bonne : {0} puis {1} points par volée.
+1182	Sorties : {0} réussies sur 10 en moyenne sur vos dernières séances.
+1183	Vous êtes prêt pour le niveau suivant.
+1184	Faites quelques séances (ou quelques parties de 501) : le coach analysera vos lancers et vous donnera des conseils personnalisés.
+1185	pour remonter votre réussite au double
+1186	pour gagner en régularité au score
+1187	pour mieux fermer les sorties
+1188	pour varier votre entraînement
+1189	Moi
+1190	Faites au moins 2 séances pour voir votre courbe.
+1191	· 🔥 {0} jour{1} d'affilée
+1192	Refaire
+1193	Commencer
+1194	📅 Séance du jour : {0} {1}
+1195	Séances :
+1196	Dernière :
+1197	Médailles :
+1198	🏋️ Entraînement pro
+1199	🧠 Conseils du coach
+1200	Volée suivante
+1201	Lancez sur la cible, ou touchez la cible à l'écran.
+1202	drfl on
+1203	Niveau suivant débloqué !
+1204	Séance terminée
+1205	🔓 Niveau {0} débloqué !
+1206	Médaille d'or : excellent !
+1207	Médaille d'argent : objectif atteint.
+1208	Médaille de bronze : vous y êtes presque.
+1209	Continuez, la régularité paie.
+1210	Recommencer
+1211	Annulation : seule la dernière fléchette de la volée peut être retirée
+1212	🏋️ Entraînement pro (progression)
+1213	📺 Miroir de l'iPad
+1214	✨ Qualité maximale
+1215	🔊 Son activé sur la télé
+1216	🔇 Télé muette
+1217	Spotify
+1218	Deezer
+1219	Tidal
+1220	Qobuz
+1221	Source de la musique
+1222	🎼 Musique du décor
+1223	Lancez votre musique dans l'appli de votre choix, puis revenez dans Arène : la musique du décor se coupe et les sons du jeu, la voix et les animations se jouent par-dessus.
+1224	Arène ne se connecte à aucun compte de musique : aucune donnée n'est échangée avec ces services.
+1225	Sur certains iPhone et iPad, si votre musique se met en pause quand un son du jeu démarre, relancez-la depuis le Centre de contrôle.
+1226	Français
+1227	English
+1228	Deutsch
+1229	Nederlands
+1230	Español
+1231	Italiano
+1232	🔒 Arène ne collecte aucune donnée : vos joueurs, photos et statistiques restent sur cet appareil. Voulez-vous charger les polices d'écriture d'Arène depuis Google Fonts ? Cela transmet votre adresse IP à Google.
+1233	Accepter les polices
+1234	Refuser
+1235	En savoir plus
+1236	Arene
+1237	Effacer définitivement tous les joueurs, photos, statistiques, enregistrements de voix et réglages de cet appareil ? Cette action est irréversible.
+1238	Désactiver les polices Google
+1239	Activer les polices Google
+1240	🔒 Confidentialité et données
+1241	Arène fonctionne sans compte, sans publicité, sans traceur et sans mesure d'audience. Aucun cookie n'est utilisé.
+1242	Ce qui est enregistré, et où
+1243	Les noms des joueurs, leurs photos, les statistiques, les entraînements, les réglages et vos enregistrements de voix sont stockés uniquement dans ce navigateur, sur cet appareil. Ils ne sont envoyés à personne. Vous pouvez les exporter ou les effacer à tout moment ci-dessous.
+1244	Services extérieurs
+1245	Polices d'écriture (Google Fonts)
+1246	: chargées seulement si vous l'acceptez. Google reçoit alors votre adresse IP.
+1247	Jeu à distance, écran spectateur et télé
+1248	: seulement quand vous utilisez ces fonctions. Les appareils se relient grâce au serveur public PeerJS, qui voit leur adresse IP et un code de partie ; les outils nécessaires sont téléchargés depuis jsDelivr. Les noms, scores et photos des joueurs passent ensuite directement d'un appareil à l'autre.
+1249	Hébergement
+1250	: le site qui fournit Arène peut garder une trace technique des connexions (adresse IP), comme tout site web.
+1251	Caméra et micro
+1252	: utilisés seulement quand vous prenez une photo, scannez un code QR ou enregistrez votre voix. Rien n'est envoyé.
+1253	: Arène ne se connecte à aucun compte de musique.
+1254	Vos droits
+1255	Vous pouvez accéder à vos données, les emporter, les corriger et les effacer directement ici. Vous pouvez aussi déposer une réclamation auprès de l'autorité de protection des données de votre pays (en France, la CNIL).
+1256	📥 Exporter mes données
+1257	🗑 Effacer toutes mes données
+1258	· {0}×{1} · écran {2}×{3}
+1259	· {0}×{1} · écran {2}×{3}{4} · {5} · {6}
+1260	Arène – Fléchettes
+1261	ène
+1262	Activer ou couper le son
+1263	Économie de batterie
+1264	Réglages
+1265	Pas de cible connectée ? Touchez les segments pour jouer en mode démo.
+1266	Choisir la cible · 56 décors
+1267	Écran de jeu
+1268	Manche
+1269	Partez de 501 et descendez pile à zéro.
+1270	La version courte, idéale pour s'échauffer.
+1271	Fermez du 15 au 20 et le centre avant vos adversaires.
+1272	8 volées : le plus gros total l'emporte.
+1273	Horloge
+1274	Touchez le 1, puis le 2… jusqu'au 20 et le centre. Le premier au bout gagne.
+1275	7 manches, une cible par manche. Simple, double et triple d'un coup : victoire immédiate !
+1276	9 manches avec une cible imposée. Ratez-la et votre score est divisé par deux.
+1277	Chacun a un numéro et 3 vies. Touchez votre double pour devenir Killer, puis éliminez les autres.
+1278	Des ballons apparaissent sur la cible : éclatez-les ! Triple = 30, centre = 50. 8 volées.
+1279	Entraînement aux doubles : D1 à D20 puis le centre. Ratez la volée et vous perdez des points.
+1280	Pour les petits : chaque fléchette sur la cible gagne des étoiles. Pas de moqueries, que des bravos ! 5 volées.
+1281	Cricket à l'envers : vos points vont aux adversaires. Le plus petit score gagne.
+1282	9 manches : visez le numéro de la manche. Simple, double, triple = 1, 2 ou 3 courses.
+1283	9 trous : visez le numéro du trou. Triple = 1 coup, double = 3, simple = 4, raté = 5. Le plus petit score gagne.
+1284	Arrivez pile à 301. Si vous tombez sur le score d'un adversaire, il retombe à zéro !
+1285	Une grille de 9 numéros : touchez-les pour les prendre et alignez-en 3.
+1286	La cible vous indique où viser à chaque fléchette et calcule votre précision.
+1287	Règles
+1288	Il faut finir sur un double ou le plein centre
+1289	Centre à 50 partout
+1290	Le centre simple vaut 50 au lieu de 25
+1291	Lancer la partie
+1292	Connecter la GranBoard
+1293	Sur iPhone et iPad, Safari ne peut pas se connecter en Bluetooth à une page web. Il faut passer par le navigateur gratuit
+1294	Bluefy
+1295	Installez
+1296	Allumez la cible et fermez l'application officielle GranBoard : la cible n'accepte qu'une seule connexion à la fois.
+1297	Ouvrez l'adresse de cette application dans Bluefy.
+1298	Touchez « Connecter la cible » puis choisissez
+1299	dans la liste.
+1300	En attendant, vous pouvez jouer en touchant la cible à l'écran.
+1301	Automatique
+1302	📱 Téléphone
+1303	Numéro chance
+1304	Une roue tire un numéro au début de chaque tour : touchez-le pour le jackpot
+1305	Écran d'attraction
+1306	Animation façon casino quand personne ne joue depuis une minute
+1307	Suspense du finish
+1308	Battements de cœur quand un joueur peut finir la partie
+1309	Lumières de la cible
+1310	Expérimental : fait clignoter l'anneau lumineux de la GranBoard sur les beaux coups
+1311	Chaque signal reçu de la cible s'affiche ici avec le segment reconnu. Pratique si un segment est mal compté.
+1312	Aucun signal reçu pour l'instant.
+1313	Déconnecter la cible
+1314	Retirez vos fléchettes
+1315	Lancez une fléchette ou touchez l'écran pour jouer
+1316	Afficher les boutons
+1317	Application de score de fléchettes électroniques en français qui se connecte en Bluetooth à une cible GranBoard. On joue au 501, 301 ou Cricket jusqu'à quatre joueurs ; chaque fléchette vole vers une grande cible animée avec étincelles, anneau lumineux et annonces plein écran. Style sombre et moderne, verre dépoli, lueurs rouges et bleues. Aussi appelée compteur de fléchettes ou tableau de score.
+2000	Long lisse
+2001	Casque audio
+2002	Grand sourire
+2003	Joueur 1
+2004	Joueur 2
+2005	CHERCHEUR D'OR
+2006	OUPS !
+2007	FAUSSE PISTE !
+2008	TONNERRE D'APPLAUDISSEMENTS !
+2009	MONSIEUR LOYAL
+2010	★ MESDAMES ET MESSIEURS ★ LE PLUS GRAND SPECTACLE ★
+2011	HOURRA !
+2012	En piste
+2013	PATATRAS !
+2014	PARISIEN D'HONNEUR
+2015	MAGNIFIQUE !
+2016	Jardin japonais
+2017	SUBLIME !
+2018	ZEN !
+2019	PATIENCE !
+2020	MILLE ET UNE NUITS !
+2021	Tapis volant
+2022	MIRAGE !
+2023	LE ROI DE LA SAVANE !
+2024	ROI LION
+2025	★ SAFARI ★ COUCHER DE SOLEIL ★ GRANDE MIGRATION ★
+2026	Point d'eau
+2027	ROI !
+2028	GRRR !
+2029	YOU-LA-I-TOU !
+2030	ROI DES CIMES
+2031	AVALANCHE !
+2032	BRRR !
+2033	MINUIT !
+2034	COURT-CIRCUIT !
+2035	QUEL SWING !
+2036	180 – Standing ovation !
+2037	ROI DU SWING
+2038	★ CE SOIR ★ LIVE ★ JAZZ CLUB ★ SWING ★
+2039	Note bleue
+2040	BRAVO !
+2041	FAUSSE NOTE !
+2042	Hors tempo.
+2043	QUELLE VAGUE !
+2044	ROI DU SPOT
+2045	★ BELLE HOULE ★ SURF ★ SOLEIL ★
+2046	BARREL !
+2047	WIPEOUT !
+2048	VICTOIRE ROYALE !
+2049	★ OYEZ OYEZ ★ TOURNOI DU ROYAUME ★ GLOIRE AU CHAMPION ★
+2050	Double estoc
+2051	COURONNE !
+2052	MANANT !
+2053	PSCHHH !
+2054	FROID !
+2055	ROI DE LA PLAGE
+2056	★ SOLEIL ★ SABLE CHAUD ★ VACANCES ★
+2057	Grosse vague
+2058	COCKTAIL !
+2059	PLOUF !
+2060	COUP DE SOLEIL !
+2061	COUP DE TONNERRE !
+2062	FOUDROYANT !
+2063	SPLASH !
+2064	Concert rock
+2065	ROCK'N'ROLL !
+2066	ROCK STAR
+2067	★ EN CONCERT CE SOIR ★ ROCK'N'ROLL ★
+2068	Double accord
+2069	RAPPEL !
+2070	LARSEN !
+2071	BUUUUT !
+2072	★ MISE EN JEU ★ PATINOIRE ★ BUT ! ★
+2073	BUUUT !
+2074	JEU, SET ET MATCH !
+2075	180 – Ace parfait !
+2076	CHAMPION DU TOURNOI
+2077	★ JEU ★ SET ★ MATCH ★ BALLE DE MATCH ★
+2078	ACE !
+2079	Au service
+2080	FAUTE !
+2081	DOUBLE FAUTE !
+2082	FILET !
+2083	MAGIQUE !
+2084	REINE DES LICORNES
+2085	★ MAGIE ★ ARC-EN-CIEL ★ PAILLETTES ★
+2086	Corne magique
+2087	MAGIE !
+2088	PAILLETTES !
+2089	Dragon d'Orient
+2090	180 – Feu d'artifice !
+2091	GONG !
+2092	Double boulon
+2093	SURCHARGE !
+2094	ERREUR 404 !
+2095	Cible introuvable.
+2096	BUG !
+2097	Batterie faible.
+2098	GARDIEN DU NORD
+2099	★ NUIT POLAIRE ★ AURORES ★ GRAND NORD ★
+2100	PROSIT !
+2101	HIPS !
+2102	180 – Meilleur temps !
+2103	CHAMPION DU RALLYE
+2104	RECORD !
+2105	TONNEAU !
+2106	SORTIE DE ROUTE !
+2107	ILS ARRIVENT !
+2108	★ INVASION ★ SURVIVEZ ★ ILS ARRIVENT ★
+2109	SURVIVANT !
+2110	GRRRAAA !
+2111	CERVEAU !
+2112	MOUSSAILLON !
+2113	PANIER !
+2114	Lancer franc
+2115	DUNK !
+2116	AIR BALL !
+2117	BOUH !
+2118	180 – Terreur absolue !
+2119	ROI DES MONSTRES
+2120	★ NUIT D'HALLOWEEN ★ UN BONBON OU UN SORT ★
+2121	MAUDIT !
+2122	Super cadeau
+2123	CHARBON !
+2124	Course auto
+2125	TOUR RECORD !
+2126	180 – Pole position !
+2127	CHAMPION DU MONDE
+2128	Tour rapide
+2129	Pole position
+2130	VICTOIRE !
+2131	SORTIE DE PISTE !
+2132	CREVAISON !
+2133	BANG BANG !
+2134	Double tir
+2135	BANG !
+2136	PIEDS TENDRES !
+2137	Bataille spatiale
+2138	HYPERESPACE !
+2139	Tir laser
+2140	Double laser
+2141	TIR PERDU !
+2142	BOUCLIER !
+2143	HOUSTON…
+2144	180 – Extinction totale !
+2145	ROI DES DINOS
+2146	★ TERRE DES DINOSAURES ★ ATTENTION AUX RAPTORS ★ RUGISSEMENT ★
+2147	RUGISSEMENT !
+2148	FOSSILE !
+2149	180 – Uppercut parfait !
+2150	DANS LE VIDE !
+2151	L'arbitre compte : 1, 2, 3…
+2152	180 – Lucarne parfaite !
+2153	CHAMPIONS !
+2154	BUT !
+2155	Coup d'envoi
+2156	HORS-JEU !
+2157	DANS LES TRIBUNES !
+2158	CARTON JAUNE !
+2159	Maximum !
+2160	Casino Royal
+2161	GROS LOT
+2162	★ CASINO ROYAL ★ FAITES VOS JEUX
+2163	180 points !
+2164	GRAND GAGNANT
+2165	★ LAS VEGAS ★ JACKPOT ★ GROS LOTS
+2166	Score parfait !
+2167	Couronne d'or !
+2168	En Feu
+2169	EN FEU !
+2170	★ FAITES VOS JEUX ★ RIEN NE VA PLUS
+2171	Bonus Flipper
+2172	SUPER JACKPOT
+2173	Glacial !
+2174	Arcade 8-bit
+2175	Nouveau record !
+2176	Cocktail offert !
+2177	BOING !
+2178	OUILLE !
+2179	ENCORE ?!
+2180	Plein centre
+2181	JACKPOT !
+2182	QUI SERA LE ROI ?
+2183	LA CIBLE VOUS ATTEND
+2184	C'EST PARTI !
+2185	Score max
+2186	Prochaine cible :
+2187	KILLER !
+2188	POP !
+2189	HOME RUN !
+2190	DOUBLE !
+2191	TROU EN UN !
+2192	BIRDIE !
+2193	Meilleur coup :
+2194	GOTCHA !
+2195	CASE PRISE !
+2196	Le centre
+2197	DANS LE MILLE !
+2198	PAS SUR UN DOUBLE !
+2199	IL RESTERAIT 1 !
+2200	3 CENTRES
+2201	9 TOUCHES
+2202	· sortie double
+2203	· manche
+2204	simple 1 · double 2 · triple 3
+2205	Objectif pile
+2206	Alignez 3 cases
+2207	Finish possible !
+2208	Moy.
+2209	Connexion…
+2210	Connexion impossible :
+2211	Connexion perdue, reconnexion…
+2212	plein centre (50)
+2213	centre (25)
+2214	Signal inconnu :
+2215	🎲 Au hasard
+2216	Affichage normal
+2217	Nouvelle cible
+2218	Au hasard
+2219	Erreur :
+2220	Plein centre !
+2221	Far West
+2222	Cent quatre-vingts
+2223	La centaine
+2224	Gros finish
+2225	Sans faute
+2226	Gagner 10 parties
+2227	Jouer 20 parties
+2228	Cent... quatre-vingts !!!
+2229	Monstrueux !
+2230	Superbe !
+2231	La centaine !
+2232	Magnifique !
+2233	Et maintenant…
+2234	Jouer 3 parties
+2235	Combo !
+2236	Meilleurs moments
+2237	Nouveau tournoi
+2238	Prononciation (ex. Brisse)
+2239	Format tablette
+2240	Format automatique
+2241	Envoyer mes profils
+2242	Sans handicap
+2243	Musique d'ambiance
+2244	Commentateur vocal
+2245	🎯 Coach vocal
+2246	❓ Questions bonus
+2247	Triple vingt ! Cent... quatre-vingts !!!
+2248	Triple vingt ! Cent quatre-vingts !
+2249	Adversaire ordinateur
+2250	Mode tournoi
+2251	En ligne
+2252	Connexion perdue
+2253	⏳ Connexion…
+2254	POW !
+2255	Robo Nono
+2256	Robo Max
+2257	Turbo Zed
+2258	GAGE !
+2259	Danse pendant 5 secondes
+2260	Fais 5 squats
+2261	Nouveau match
+2262	Manche suivante
+2263	🏆 Classement
+2264	❌ Code introuvable
+2265	Il reste
+2266	Le lion
+2267	Le tigre
+2268	Combien font 25 + 17 ?
+2269	PRESQUE !
+2270	Presque ! Essaie encore !
+2271	501 contre l'ordinateur (Amateur)
+2272	Plan, jour
+2273	Centre simple
+2274	25 (centre)
+2275	Parlez… (4 secondes max)
+2276	Effet salle d'arcade
+2277	Tout effacer
+2278	Fichier trop lourd (3 Mo maximum)
+2279	Prononciation (facultatif)
+2280	✕ Retirer
+2281	Effacer cette photo de vos photos enregistrées ?
+2282	(Le joueur qui l'utilise la garde.)
+2283	● En direct
+2284	INCROYABLE !
+2285	Quel monstre !
+2286	Ouah !
+2287	Joli coup !
+2288	Bien !
+2289	Concentre-toi !
+2290	Oups…
+2291	📤 Envoyer…
+2292	📋 Copier
+2293	🎯 Lui donner l'application
+2294	Installer Chrome
+2295	Installer Bluefy
+2296	Reconnexion…
+2297	Sortie,
+2298	· reste
+2299	Conseil :
+2300	points (objectif
+2301	Triples 20 :
+2302	Meilleure sortie :
+2303	points · cible
+2304	Objectif :
+2305	Points :
+2306	· ✅ faite aujourd'hui
+2307	Niv.
+2308	🏆 Nouveau record personnel !
+2309	Record :
+2310	Niveau suivant
+2311	Autres exercices
+2312	⚡ Fluide
+2313	✨ Belle
+2314	⚡ Mode fluide
+2315	🎧 Ma musique
+2316	Ma musique
+2317	🌐 Langue
+2318	points restants
+2319	meilleur coup : {2}
+2320	Moyenne 0,0
+2321	Sortie double
+2322	depuis l'App Store.
+2323	J'ai compris
+2324	Format d'affichage
+2325	💻 Tablette
+2326	Effets sonores
+2327	Diagnostic Bluetooth
+2328	Puis touchez ici
+2400	VICTOIRE
+2401	180 points
+2402	{0} points
+2403	MANCHE
+2404	0 point
+2405	{1} point{2}
+2406	double {0}
+2407	. Il reste
+2408	Niveau {3} · {4} · {5} XP
+2409	moyenne : {2}
+2410	{0} {1} · {2} victoire{3}
+2411	plein centre
+2412	, puis
+2413	hors cible
+2414	D1 à D10
+2415	D1 à D20
+2416	Tour {0} / 21
+2417	T1 à T10
+2418	T1 à T20
+2419	Queue-de-cheval
+2420	Arc-en-ciel
+2421	~points
+2422	~vie
+2423	~coup
+2424	~centre
+2425	~triple
+2426	~double
+2427	~tour
+2428	~sur
+2429	~contre
+2430	~jour
+2431	~jours
+2432	~partie
+2433	~victoire
+2434	~niveau
+2435	~joueur
+2436	~pts
+2437	~point
+2438	~puis
+2450	Or
+2451	niv. {0}
+2452	~commence
+2453	points

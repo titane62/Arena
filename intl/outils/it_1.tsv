@@ -1,0 +1,455 @@
+8	Nonno
+14	Nonna
+15	Cavaliere
+21	Astronauta
+22	Mago
+26	Supereroe
+27	Guerriera
+28	Strega
+29	Rasato
+30	Corti
+31	Riga di lato
+32	All'indietro
+33	Ricci
+35	Lunghi mossi
+36	Caschetto
+37	Chignon
+38	Trecce
+39	Calvo
+40	Genere
+41	Uomo
+42	Donna
+43	Pelle
+44	Acconciatura
+45	Capelli
+46	Occhi
+47	Barba
+48	Nessuna
+49	Corta
+50	Piena
+51	Pizzetto
+52	Baffi
+53	Occhiali
+54	Tondi
+55	Squadrati
+56	Da sole
+57	Accessorio
+58	Nessuno
+59	Cappellino
+60	Berretto
+61	Orecchini
+62	Abbigliamento
+63	Camicia
+64	Felpa
+65	Giacca
+66	Dolcevita
+67	Maglia
+68	Colore
+69	Espressione
+70	Sorriso
+71	Neutra
+72	Età
+73	Giovane
+74	Adulto
+77	L'isola del tesoro
+79	TESORO TROVATO!
+80	180 – Il forziere trabocca d'oro!
+81	★ MAPPA DEL TESORO ★ LA X SEGNA IL PUNTO ★ MONETE D'ORO ★
+82	Indizio
+83	Mappa
+84	Forziere
+85	Bussola
+86	TESORO!
+87	Tocca a te, avventuriero
+88	MANCATO!
+89	La tua freccetta è affondata nella laguna.
+90	Una scimmia l'ha nascosta su una palma.
+91	Il tesoro è altrove.
+92	Circo
+93	180 – Il numero del secolo!
+94	Giocoleria
+95	Acrobazia
+96	Trapezio
+97	Pista
+98	Il clown ti ha rubato la freccetta.
+99	Caduta dal filo.
+100	Se n'è andata con il leone.
+101	Parigi di notte
+103	OH LÀ LÀ!
+104	180 – La Ville Lumière si illumina!
+105	★ BONSOIR PARIS ★ CAFÉ-CONCERT ★ SOTTO I TETTI ★
+109	Basco
+110	Tocca a te, mon cher
+111	È caduta nella Senna.
+112	Un piccione se l'è portata via.
+113	SACRÉ BLEU!
+114	Neanche sul bersaglio.
+115	180 – Pioggia di petali!
+116	MAESTRO ZEN
+117	★ FIORI DI CILIEGIO ★ ARMONIA ★ SERENITÀ ★
+118	Petalo
+119	Bambù
+120	Ciliegio
+121	Lanterna
+122	Tocca a te, con calma
+123	La tua freccetta è finita tra le carpe dello stagno.
+124	Respira e ricomincia.
+125	Portata via dal vento di primavera.
+126	Deserto d'Oriente
+127	180 – Il genio esaudisce i tuoi desideri!
+128	★ CAROVANA ★ DUNE DORATE ★ NOTTE STELLATA ★
+129	Granello di sabbia
+130	Oasi
+131	Lampada
+132	GENIO!
+133	Tocca a te, viaggiatore
+134	La tua freccetta si è persa tra le dune.
+135	Il bersaglio non era lì.
+136	Il cammello l'ha mangiata.
+137	Savana
+139	180 – Ruggito leggendario!
+140	Impronta
+141	Galoppo
+142	Ruggito
+143	Tocca a te, esploratore
+144	Un elefante ha calpestato la tua freccetta.
+145	La giraffa l'ha presa al volo.
+146	Il leone non è impressionato.
+147	Baita di montagna
+148	180 – Una valanga di punti!
+149	★ BAITA ★ FUOCO NEL CAMINO ★ CIOCCOLATA CALDA ★
+150	Fiocco di neve
+151	Ciaspola
+152	Vetta
+153	Campanaccio
+154	Tocca a te, montanaro
+155	La tua freccetta è finita nella neve fresca.
+156	Le dita sono congelate.
+157	Una marmotta l'ha nascosta.
+158	Città al neon
+161	NEON ABBAGLIANTE!
+162	180 – La città non dorme mai!
+163	LEGGENDA DELLA NOTTE
+164	★ MEZZANOTTE ★ PIOGGIA SULLA CITTÀ ★ LUCI AL NEON ★
+165	Riflesso
+166	Insegna
+167	Neon
+168	Tocca a te, nottambulo
+169	Il neon si è bruciato.
+170	Persa sotto la pioggia.
+171	Un taxi se l'è portata via.
+172	Jazz club
+173	Accordo
+174	Assolo di sax
+175	Contrabbasso
+176	Il pianista ha fatto una smorfia.
+177	È finita nel sassofono.
+179	180 – Il tubo perfetto!
+180	Onda piccola
+181	Frangente
+182	Tubo
+183	Tavola
+184	Tocca a te, surfista
+185	Hai bevuto.
+186	L'onda era troppo grande.
+187	La tua tavola è partita senza di te.
+188	Medioevo
+189	180 – Una pioggia di frecce!
+190	Colpo di spada
+191	Colpo da maestro
+192	Stemma reale
+193	Tocca a te, nobile arciere
+194	La tua freccia è finita nel fossato.
+195	Torna a fare il porcaro.
+196	Il drago ha deviato il tuo tiro.
+197	Vulcano
+198	ERUZIONE!
+199	180 – Il vulcano esplode!
+200	MAESTRO DEL FUOCO
+201	★ ALLERTA ERUZIONE ★ LAVA FUSA ★
+202	Brace
+203	Colata
+204	Magma
+205	Cratere
+206	Tocca a te, si scalda
+207	La tua freccetta si è sciolta nella lava.
+208	Anche il vulcano ride.
+209	Non hai acceso niente.
+210	Spiaggia
+211	180 – Tramonto perfetto!
+212	Conchiglia
+213	Castello di sabbia
+214	Boa
+215	Tocca a te, bagnante
+216	La tua freccetta è andata al largo.
+217	Un granchio l'ha rubata.
+218	Mettiti il cappellino.
+219	Temporale
+220	180 – È caduto un fulmine!
+221	MAESTRO DELLA TEMPESTA
+222	★ ALLERTA TEMPORALE ★ FULMINI ★ TUONI ★
+223	Goccia
+224	Acquazzone
+225	Fulmine
+226	Occhio del ciclone
+227	Tocca a te, sotto il temporale
+228	La tua freccetta è scivolata sotto la pioggia.
+229	Il vento si è portato via tutto.
+230	FULMINATO!
+231	Ma non nel senso giusto.
+232	180 – Il pubblico è in delirio!
+233	Assolo di chitarra
+234	Amplificatore
+235	Sul palco
+236	Il pubblico fischia.
+237	Ti si è rotta una corda.
+238	Torna ad accordare la chitarra.
+240	180 – Tripletta!
+241	Passaggio
+242	Tiro in corsa
+243	Gol
+244	Ingaggio
+245	Sul ghiaccio
+246	Il disco è scivolato sotto la balaustra.
+247	PENALITÀ!
+248	Due minuti in panca puniti.
+249	PARATA!
+250	Il portiere ha preso tutto.
+252	Scambio
+253	Rovescio
+254	Schiacciata
+255	Servizio
+256	La palla è fuori.
+257	Bisogna mirare al quadrato.
+258	Da rigiocare… o no.
+259	Unicorni
+260	180 – Arcobaleno perfetto!
+261	Brillantini
+262	Nuvola
+263	Tocca a te, piccola stella
+264	L'unicorno ha mangiato la tua freccetta.
+265	Ancora un piccolo sforzo.
+266	Ma non sul bersaglio.
+267	IL DRAGO SI RISVEGLIA!
+268	★ FESTA DELLE LANTERNE ★ ANNO DEL DRAGO ★
+269	Ventaglio
+270	Drago
+271	Moneta d'oro
+272	Tocca a te, onorevole giocatore
+273	Il drago ha soffiato sulla tua freccetta.
+274	È volata via con le lanterne.
+275	Il saggio attende il suo momento.
+276	Robot
+278	SISTEMA SOVRACCARICO!
+279	180 – Precisione robotica!
+280	ROBOT SUPREMO
+281	★ BIP BUP ★ CALCOLO IN CORSO ★ PRECISIONE 100% ★
+282	Bip
+283	Laser
+284	Nucleo
+285	Unità successiva
+286	Riavvio del braccio in corso.
+287	Aurore boreali
+288	FIABESCO!
+289	180 – Il cielo si illumina!
+290	Bagliore
+291	Velo
+292	Aurora
+293	Stella polare
+294	Tocca a te, viaggiatore
+295	Persa nella notte polare.
+296	Troppo freddo per mirare.
+297	Una volpe artica se l'è portata via.
+298	Festa della birra
+299	180 – Giro per tutti!
+300	RE DELLA FESTA
+301	★ PROSIT ★ SALUTE ★ GIRO PER TUTTI ★
+302	Sorso
+303	Pinta
+304	Boccale
+305	Bretzel
+306	GIRO!
+307	Salute, tocca a te
+308	Hai rovesciato il boccale.
+309	Forse è ora di una pausa.
+310	La tua freccetta è finita nella schiuma.
+312	DERAPATA CONTROLLATA!
+313	★ PROVA SPECIALE ★ DERAPATA ★ CRONOMETRO ★
+314	Curva
+315	Tornante
+316	Salto
+317	Controllo orario
+318	Al via della prova speciale
+319	La tua auto è a ruote all'aria.
+320	Dritti nel fosso.
+321	Hai perso il navigatore.
+322	Zombi
+323	180 – Orda sterminata!
+324	Morso
+325	Colpo di pala
+326	Colpo alla testa
+327	Cervello
+328	Sopravvivi se puoi
+329	Uno zombi ha mangiato la tua freccetta.
+330	Ti hanno appena morso.
+331	Ci vorrebbe qualcosa in più.
+332	Pirati
+333	ALL'ARREMBAGGIO!
+334	180 – Tesoro trovato!
+335	★ ALL'ARREMBAGGIO ★ TESORO NASCOSTO ★ BANDIERA NERA ★
+336	Colpo di sciabola
+337	Bordata
+338	Palla di cannone
+339	Forziere del tesoro
+340	Tutti a bordo
+341	La tua freccetta affonda in fondo al mare.
+342	Il pappagallo ti prende in giro.
+343	Torna a lavare il ponte.
+344	Basket
+345	180 – Triple da paura!
+346	★ SIRENA ★ TRIPLA DA 3 PUNTI ★ SCHIACCIATA ★
+347	Canestro da 2
+348	Tripla da 3 punti
+349	Palla a te
+350	Neanche il ferro…
+351	La palla è uscita.
+352	STOPPATA!
+353	Il muro ha stoppato.
+355	Brivido
+356	Sortilegio
+357	Maledizione
+358	Zucca
+359	TERRORE!
+360	Tocca a te, se hai coraggio
+361	Un fantasma ha deviato la tua freccetta.
+362	La zucca ride ancora.
+363	La tua freccetta è stregata.
+364	Natale
+365	180 – Babbo Natale è fiero!
+366	RE DEL NATALE
+367	★ BUON NATALE ★ OH OH OH ★ BUONE FESTE ★
+368	Ghirlanda
+369	Regalo
+370	Puntale dell'albero
+371	Tocca a te
+372	Una renna ha mangiato la tua freccetta.
+373	È finita nel camino.
+374	Niente regalo per questo tiro.
+375	★ SEMAFORO SPENTO ★ SI PARTE ★ BANDIERA A SCACCHI ★
+376	Sorpasso
+377	Pit stop
+378	In griglia
+379	Dritti nella ghiaia.
+380	Ritorno ai box.
+381	È uscita la bandiera gialla.
+383	180 – Il più veloce del West!
+384	SCERIFFO
+385	★ WANTED ★ SALOON ★ DUELLO A MEZZOGIORNO ★
+386	Lazo
+387	Tiro di precisione
+388	Stella da sceriffo
+389	Estrai
+390	Il cespuglio rotola ancora.
+391	FUORI!
+392	Anche il becchino si annoia.
+393	Torna al saloon.
+394	180 – Flotta nemica annientata!
+395	MAESTRO DELLA GALASSIA
+396	★ ALLARME ROSSO ★ SCUDI ATTIVATI ★ FUOCO A VOLONTÀ ★
+397	Siluro
+398	Bersaglio agganciato
+399	Reattore distrutto!
+400	Pilota, tocca a te
+401	Il laser si perde nel vuoto spaziale.
+402	Anche un asteroide avrebbe fatto meglio.
+403	Il bersaglio ha schivato il tuo tiro.
+404	Abbiamo un problema di mira.
+405	Dinosauri
+406	METEORITE!
+407	Artiglio
+408	Colpo di coda
+409	Uovo trovato
+410	Tocca a te cacciare
+411	PAPPATO!
+412	Un T-rex ha mangiato la tua freccetta.
+413	Anche un diplodoco mira meglio.
+414	La tua freccetta è caduta nella palude.
+415	La ritroveremo tra 65 milioni di anni.
+416	Boxe
+417	★ ROUND 1 ★ INCONTRO DEL SECOLO ★ CINTURA IN PALIO ★ K.O.
+418	Diretto
+419	Gancio
+421	Nel centro
+422	Sali sul ring
+423	Ha schivato la tua freccetta.
+424	Torna nel tuo angolo…
+425	AHIA!
+426	Il muro ha colpito sotto la cintura.
+427	Calcio
+428	★ CALCIO D'INIZIO ★ PUBBLICO IN DELIRIO ★ GOL! ★
+429	Tiro
+430	Sette
+431	Rigore
+432	La bandierina è alzata.
+433	Il palo trema ancora…
+434	Un tifoso se n'è andato con la freccetta.
+435	Per tentato tiro contro il muro.
+436	Tradizionale
+438	Classica
+439	180 punti, il banco salta!
+440	Flipper al neon
+441	MEGA BONUS
+442	PARTITA VINTA
+443	Galassia
+444	Arcade rétro
+445	Oro imperiale
+446	Roulette
+447	Rien ne va plus!
+448	BONUS ×2 ★ PALLA EXTRA ★ SUPER JACKPOT ★ TILT ★
+450	La pista è tua!
+452	BERSAGLIO DISTRUTTO
+453	MISSIONE COMPIUTA
+454	Caramelle
+455	Troppo dolce!
+456	Oceano
+457	Maremoto!
+458	Ghiaccio
+459	Lava
+460	ERUZIONE
+461	INSERIRE UNA MONETA ★ GIOCATORE 1 PRONTO ★
+462	Tropicale
+464	Il muro ti ringrazia.
+465	C'è un bersaglio, sai?
+466	Mirino laser… guasto.
+467	Anche il gatto l'ha schivata.
+468	Miravi al frigo?
+469	PRONTO?
+470	Il bersaglio non risponde più…
+471	La carta da parati ha sofferto.
+472	Diciamo che era un tiro di riscaldamento.
+473	I vicini l'hanno sentito.
+474	EHI!
+475	Il bersaglio è quella cosa rotonda in mezzo.
+476	TRIPLETTA DI MURI!
+477	Campione del mondo di muro 🏆
+478	Il muro comincia ad avere paura…
+479	Mancato
+480	Bull
+483	Singolo
+485	Moneta
+486	Basso
+487	Cristallo
+488	NUMERO FORTUNATO
+489	Colpisci il
+490	per il jackpot!
+491	Numero fortunato colpito!
+492	LANCIA UNA FRECCETTA
+493	NUMERO FORTUNATO IN PALIO
+494	SIETE PRONTI?
+495	Buona partita!
+497	Giro dell'orologio
+499	Dimezza
+501	Palloncini
+502	Allenamento
+506	Tris
+507	Stelle (bambini)

@@ -1,0 +1,451 @@
+8	Opa
+14	Oma
+15	Ridder
+21	Astronaut
+22	Tovenaar
+26	Superheld
+27	Strijdster
+28	Heks
+29	Kaalgeschoren
+30	Kort
+31	Zijscheiding
+32	Achterover
+33	Krullend
+35	Lang golvend
+36	Bob
+37	Knot
+38	Vlechten
+39	Kaal
+40	Geslacht
+41	Man
+42	Vrouw
+43	Huid
+44	Kapsel
+45	Haar
+46	Ogen
+47	Baard
+48	Geen
+49	Kort
+50	Vol
+51	Sik
+52	Snor
+53	Bril
+54	Rond
+55	Vierkant
+56	Zonnebril
+57	Accessoire
+58	Geen
+59	Pet
+60	Muts
+61	Oorbellen
+62	Kleding
+63	Overhemd
+64	Sweater
+65	Jas
+66	Coltrui
+67	Shirt
+68	Kleur
+69	Uitdrukking
+70	Glimlach
+71	Neutraal
+72	Leeftijd
+73	Jong
+74	Volwassen
+77	Schateiland
+79	SCHAT GEVONDEN!
+80	180 – De kist puilt uit van het goud!
+81	★ SCHATKAART ★ X MARKEERT DE PLEK ★ GOUDSTUKKEN ★
+82	Aanwijzing
+83	Kaart
+84	Kist
+85	Kompas
+86	SCHAT!
+87	Jouw beurt, avonturier
+88	MIS!
+89	Je pijl is naar de bodem van de lagune gezonken.
+90	Een aap heeft hem in een kokospalm verstopt.
+91	De schat ligt ergens anders.
+92	Circus
+93	180 – Het nummer van de eeuw!
+94	Jongleren
+95	Acrobatiek
+96	Trapeze
+97	Piste
+98	De clown heeft je pijl gepikt.
+99	Van het slappe koord gevallen.
+100	Hij is ervandoor met de leeuw.
+101	Parijs bij nacht
+103	OH LÀ LÀ!
+104	180 – De Lichtstad straalt!
+105	★ BONSOIR PARIS ★ CAFÉ-CONCERT ★ ONDER DE DAKEN ★
+109	Baret
+110	Jouw beurt, mon cher
+111	Hij is in de Seine gevallen.
+112	Een duif heeft hem meegenomen.
+113	SACRÉ BLEU!
+114	Niet eens op het bord.
+115	180 – Een regen van bloemblaadjes!
+116	ZENMEESTER
+117	★ KERSENBLOESEM ★ HARMONIE ★ RUST ★
+118	Bloemblaadje
+119	Bamboe
+120	Kersenboom
+121	Lantaarn
+122	Jouw beurt, rustig aan
+123	Je pijl zwemt nu bij de karpers in de vijver.
+124	Adem in en probeer opnieuw.
+125	Meegevoerd door de lentewind.
+126	Woestijn van het Oosten
+127	180 – De geest vervult je wensen!
+128	★ KARAVAAN ★ GOUDEN DUINEN ★ STERRENNACHT ★
+129	Zandkorrel
+130	Oase
+131	Lamp
+132	GEEST!
+133	Jouw beurt, reiziger
+134	Je pijl is verdwaald in de duinen.
+135	Het bord stond er niet.
+136	De kameel heeft hem opgegeten.
+137	Savanne
+139	180 – Legendarisch gebrul!
+140	Voetafdruk
+141	Galop
+142	Gebrul
+143	Jouw beurt, ontdekkingsreiziger
+144	Een olifant is op je pijl gaan staan.
+145	De giraf ving hem in de lucht.
+146	De leeuw is niet onder de indruk.
+147	Berghut
+148	180 – Een lawine aan punten!
+149	★ CHALET ★ HAARDVUUR ★ WARME CHOCOLADEMELK ★
+150	Sneeuwvlok
+151	Sneeuwschoen
+152	Top
+153	Bel
+154	Jouw beurt, bergbeklimmer
+155	Je pijl ligt in de poedersneeuw.
+156	De vingers zijn bevroren.
+157	Een marmot heeft hem verstopt.
+158	Neonstad
+161	FEL NEON!
+162	180 – De stad slaapt nooit!
+163	LEGENDE VAN DE NACHT
+164	★ MIDDERNACHT ★ REGEN OVER DE STAD ★ NEONLICHTEN ★
+165	Weerspiegeling
+166	Lichtreclame
+167	Neon
+168	Jouw beurt, nachtuil
+169	De neonbuis is doorgebrand.
+170	Verdwenen in de regen.
+171	Een taxi heeft hem meegenomen.
+172	Jazzclub
+173	Akkoord
+174	Saxsolo
+175	Contrabas
+176	De pianist trok een gezicht.
+177	Hij is in de saxofoon beland.
+179	180 – De perfecte tube!
+180	Golfje
+181	Roller
+182	Tube
+183	Plank
+184	Jouw beurt, surfer
+185	Je hebt water binnengekregen.
+186	De golf was te groot.
+187	Je plank is zonder jou vertrokken.
+188	Middeleeuwen
+189	180 – Een regen van pijlen!
+190	Zwaardslag
+191	Meesterzet
+192	Koninklijk wapen
+193	Jouw beurt, edele boogschutter
+194	Je pijl is in de slotgracht beland.
+195	Ga terug de varkens hoeden.
+196	De draak heeft je worp afgebogen.
+197	Vulkaan
+198	UITBARSTING!
+199	180 – De vulkaan barst uit!
+200	MEESTER VAN HET VUUR
+201	★ UITBARSTINGSALARM ★ GESMOLTEN LAVA ★
+202	Gloed
+203	Lavastroom
+204	Magma
+205	Krater
+206	Jouw beurt, het wordt heet
+207	Je pijl is gesmolten in de lava.
+208	Zelfs de vulkaan lacht.
+209	Je hebt niets in brand gezet.
+210	Strand
+211	180 – Perfecte zonsondergang!
+212	Schelp
+213	Zandkasteel
+214	Boei
+215	Jouw beurt, strandganger
+216	Je pijl is de zee op gegaan.
+217	Een krab heeft hem gestolen.
+218	Zet je pet op.
+219	Onweer
+220	180 – De bliksem is ingeslagen!
+221	MEESTER VAN DE STORM
+222	★ STORMALARM ★ BLIKSEM ★ DONDER ★
+223	Druppel
+224	Stortbui
+225	Bliksem
+226	Oog van de storm
+227	Jouw beurt, in het onweer
+228	Je pijl gleed weg in de regen.
+229	De wind heeft alles meegenomen.
+230	GETROFFEN DOOR DE BLIKSEM!
+231	Maar niet op de goede manier.
+232	180 – Het publiek gaat uit z'n dak!
+233	Gitaarsolo
+234	Versterker
+235	Op het podium
+236	Het publiek fluit.
+237	Je snaar is gesprongen.
+238	Ga je gitaar stemmen.
+240	180 – Hattrick!
+241	Pass
+242	Slapshot
+243	Goal
+244	Face-off
+245	Op het ijs
+246	De puck gleed onder de boarding.
+247	STRAF!
+248	Twee minuten op de strafbank.
+249	REDDING!
+250	De keeper houdt alles tegen.
+252	Rally
+253	Backhand
+255	Opslag
+256	De bal is uit.
+257	Je moet in het vak mikken.
+258	Overspelen… of niet.
+259	Eenhoorns
+260	180 – Perfecte regenboog!
+261	Glitter
+262	Wolk
+263	Jouw beurt, kleine ster
+264	De eenhoorn heeft je pijl opgegeten.
+265	Nog een klein beetje.
+266	Maar niet op het bord.
+267	DE DRAAK ONTWAAKT!
+268	★ LANTAARNFEEST ★ JAAR VAN DE DRAAK ★
+269	Waaier
+270	Draak
+271	Goudstuk
+272	Jouw beurt, eervolle speler
+273	De draak blies op je pijl.
+274	Hij vloog weg met de lantaarns.
+275	De wijze wacht zijn moment af.
+277	=
+278	SYSTEEM OVERBELAST!
+279	180 – Robotprecisie!
+280	OPPERROBOT
+281	★ BIEP BOEP ★ BEREKENING BEZIG ★ PRECISIE 100% ★
+282	Biep
+283	Laser
+284	Kern
+285	Volgende eenheid
+286	Arm wordt opnieuw opgestart.
+287	Noorderlicht
+288	BETOVEREND!
+289	180 – De hemel licht op!
+290	Gloed
+291	Sluier
+292	Poollicht
+293	Poolster
+294	Jouw beurt, reiziger
+295	Verloren in de poolnacht.
+296	Te koud om te mikken.
+297	Een poolvos heeft hem meegenomen.
+298	Bierfeest
+299	180 – Een rondje voor iedereen!
+300	KONING VAN HET FEEST
+301	★ PROSIT ★ PROOST ★ RONDJE VAN DE ZAAK ★
+302	Slok
+303	Pint
+304	Bierpul
+305	Pretzel
+306	RONDJE!
+307	Proost, jouw beurt
+308	Je hebt je pul omgestoten.
+309	Misschien is het tijd voor een pauze.
+310	Je pijl is in het schuim beland.
+312	GECONTROLEERDE DRIFT!
+313	★ KLASSEMENTSPROEF ★ DRIFT ★ STOPWATCH ★
+314	Bocht
+315	Haarspeldbocht
+316	Sprong
+317	Controlepost
+318	Aan de start van de proef
+319	Je auto ligt op z'n dak.
+320	Recht de sloot in.
+321	Je bent je bijrijder kwijt.
+323	180 – Horde uitgeroeid!
+324	Beet
+325	Klap met de schep
+326	Kopschot
+327	Hersenen
+328	Overleef als je kunt
+329	Een zombie heeft je pijl opgegeten.
+330	Je bent net gebeten.
+331	Daar is wat meer voor nodig.
+332	Piraten
+333	ENTEREN!
+334	180 – Schat gevonden!
+335	★ ENTEREN ★ VERBORGEN SCHAT ★ PIRATENVLAG ★
+336	Sabelhouw
+337	Breedzijde
+338	Kanonskogel
+339	Schatkist
+340	Alle hens aan dek
+341	Je pijl zinkt naar de zeebodem.
+342	De papegaai lacht je uit.
+343	Ga het dek schrobben.
+344	Basketbal
+345	180 – Waanzinnige driepunters!
+346	★ ZOEMER ★ DRIEPUNTER ★ DUNK ★
+347	Tweepunter
+348	Driepunter
+349	Jouw bal
+350	Niet eens de ring…
+351	De bal is uit.
+352	GEBLOKT!
+353	De muur heeft geblokt.
+355	Huivering
+356	Toverspreuk
+357	Vloek
+358	Pompoen
+359	GRIEZELIG!
+360	Jouw beurt, als je durft
+361	Een spook heeft je pijl afgebogen.
+362	De pompoen lacht nog steeds.
+363	Je pijl is behekst.
+364	Kerstmis
+365	180 – De kerstman is trots!
+366	KERSTKONING
+367	★ VROLIJK KERSTFEEST ★ HO HO HO ★ FIJNE FEESTDAGEN ★
+368	Slinger
+369	Cadeau
+370	Piek van de kerstboom
+371	Jouw beurt
+372	Een rendier heeft je pijl opgegeten.
+373	Hij is door de schoorsteen verdwenen.
+374	Geen cadeau voor deze worp.
+375	★ LICHTEN UIT ★ DAAR GAAN WE ★ GEBLOKTE VLAG ★
+376	Inhaalactie
+377	Pitstop
+378	Op de grid
+379	Recht de grindbak in.
+380	Terug naar de pits.
+381	De gele vlag is uit.
+383	180 – De snelste van het Westen!
+384	SHERIFF
+385	★ WANTED ★ SALOON ★ DUEL OM TWAALF UUR ★
+387	Precisieschot
+388	Sheriffster
+389	Trekken
+390	Het rolkruid rolt verder.
+391	ERNAAST!
+392	Zelfs de doodgraver verveelt zich.
+393	Terug naar de saloon.
+394	180 – Vijandelijke vloot vernietigd!
+395	MEESTER VAN DE MELKWEG
+396	★ CODE ROOD ★ SCHILDEN ACTIEF ★ VUUR NAAR WENS ★
+397	Torpedo
+398	Doel vergrendeld
+399	Reactor vernietigd!
+400	Piloot, jouw beurt
+401	De laser verdwijnt in de ruimte.
+402	Zelfs een asteroïde had het beter gedaan.
+403	Het doel ontweek je schot.
+404	We hebben een richtprobleem.
+405	Dinosaurussen
+406	METEORIET!
+407	Klauw
+408	Staartzwiep
+409	Ei gevonden
+410	Jouw beurt om te jagen
+411	OPGEPEUZELD!
+412	Een T-rex heeft je pijl opgegeten.
+413	Zelfs een diplodocus mikt beter.
+414	Je pijl is in het moeras gevallen.
+415	Over 65 miljoen jaar vinden we hem terug.
+416	Boksen
+417	★ RONDE 1 ★ GEVECHT VAN DE EEUW ★ TITEL OP HET SPEL ★ K.O.
+418	Directe
+419	Hoekstoot
+421	In de roos
+422	Stap in de ring
+423	Hij ontweek je pijl.
+424	Terug naar je hoek…
+425	AU!
+426	De muur sloeg onder de gordel.
+427	Voetbal
+428	★ AFTRAP ★ HET PUBLIEK GAAT LOS ★ GOAL! ★
+429	Schot
+430	Kruising
+431	Strafschop
+432	De vlag gaat omhoog.
+433	De paal trilt nog…
+434	Een supporter is ervandoor met de pijl.
+435	Voor poging tot schieten op de muur.
+436	Traditioneel
+438	Klassiek
+439	180 punten, de bank is gesprongen!
+440	Neon-flipper
+441	MEGABONUS
+442	SPEL GEWONNEN
+443	Melkweg
+444	Retro-arcade
+445	Keizerlijk goud
+447	Niets gaat meer!
+448	BONUS ×2 ★ EXTRA BAL ★ SUPERJACKPOT ★ TILT ★
+450	De dansvloer is van jou!
+452	DOEL VERNIETIGD
+453	MISSIE GESLAAGD
+454	Snoep
+455	Te zoet!
+456	Oceaan
+457	Vloedgolf!
+458	IJs
+459	Lava
+460	UITBARSTING
+461	WERP EEN MUNT IN ★ SPELER 1 KLAAR ★
+462	Tropisch
+464	De muur zegt dankjewel.
+465	Er hangt een bord, weet je?
+466	Laservizier… kapot.
+467	Zelfs de kat ontweek hem.
+468	Mikte je op de koelkast?
+469	HALLO?
+470	Het bord reageert niet meer…
+471	Het behang heeft flink geleden.
+472	Laten we zeggen dat het een opwarmworp was.
+473	Dat hebben de buren gehoord.
+474	HÉ DAAR!
+475	Het bord is dat ronde ding in het midden.
+476	MUUR-HATTRICK!
+477	Wereldkampioen muur 🏆
+478	De muur begint bang te worden…
+479	Mis
+480	Bull
+483	Single
+485	Munt
+486	Bas
+487	Kristal
+488	GELUKSGETAL
+489	Raak de
+490	voor de jackpot!
+491	Geluksgetal geraakt!
+492	GOOI EEN PIJL
+493	GELUKSGETAL TE WINNEN
+494	ZIJN JULLIE KLAAR?
+495	Veel plezier!
+497	Rond de klok
+499	Halveren
+501	Ballonnen
+502	Training
+506	Boter-kaas-en-eieren
+507	Sterren (kinderen)
