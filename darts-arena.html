@@ -3480,7 +3480,7 @@ vpApply();addEventListener('orientationchange',()=>setTimeout(vpApply,200));matc
  setTimeout(()=>{const r=$('#pbop');if(!r)return;r.value=P.bop!=null?P.bop:1;r.oninput=e=>{P.bop=+e.target.value;bop()};r.onchange=()=>saveP()},0)}
 
 /* --- Numéro de version visible dans les Réglages --- */
-const AVER='19 déc. 05h20';setTimeout(()=>{const sb=document.querySelector('#sh-menu .sb');if(sb&&!$('#aver')){const p=document.createElement('p');p.id='aver';p.style.cssText='text-align:center;opacity:.55;font-size:12px;margin:14px 0 4px';p.textContent='Arène · version du '+AVER;sb.appendChild(p)}},0);
+const AVER='19 déc. 05h35';setTimeout(()=>{const sb=document.querySelector('#sh-menu .sb');if(sb&&!$('#aver')){const p=document.createElement('p');p.id='aver';p.style.cssText='text-align:center;opacity:.55;font-size:12px;margin:14px 0 4px';p.textContent='Arène · version du '+AVER;sb.appendChild(p)}},0);
 
 /* --- Animations spectaculaires (lot 2) --- */
 {const A2={lastCur:-1,lastScore:null,lastKey:'',crowd:null};
@@ -5359,7 +5359,7 @@ return {QRCode:R('./index'),L:R('./QRErrorCorrectLevel')}})();
 
 /* --- Télé en miroir : la télé rejoue la partie de l'iPad (cible, animations, sons) --- */
 {const X=window.__spec,SP=X.SP;const MIR={on:false,ap:false,cfg:null};
- const snapS=()=>{try{return JSON.parse(JSON.stringify(S))}catch(e){return null}};
+ const mck=()=>{try{return S.players.map(p=>p.score+'/'+(p.pts||0)).join(',')+'|'+S.cur+'|'+S.round+'|'+S.turn.length+'|'+S.phase}catch(e){return''}};const snapS=()=>{try{return JSON.parse(JSON.stringify(S))}catch(e){return null}};
  /* ---- côté iPad ---- */
  const mconns=()=>SP.conns.filter(c=>c.open&&c._mir);
  function msend(m){if(SP.view)return;try{if(SP.bc&&SP.bc._mir)SP.bc.postMessage(Object.assign({from:'h'},m))}catch(e){}mconns().forEach(c=>{try{c.send(m)}catch(e){}})}
@@ -5372,7 +5372,7 @@ return {QRCode:R('./index'),L:R('./QRErrorCorrectLevel')}})();
   const r=_ngM.call(this,c);if(live())setTimeout(()=>msend({t:'mg',cfg:MIR.cfg,st:snapS(),th:TH.id}),30);return r};
  const _hM2=hit;hit=function(h){if(MIR.on){if(!MIR.ap)return;return _hM2.apply(this,arguments)}
   const n0=S&&S.turn?S.turn.length:0,c0=S&&S.cur;const r=_hM2.apply(this,arguments);
-  try{if(live()&&S&&(S.turn.length!==n0||S.cur!==c0)){msend({t:'mh',h:{n:h.n,m:h.m,ring:h.ring,x:h.x,y:h.y,lean:h.lean}})}}catch(e){}return r};
+  try{if(live()&&S&&(S.turn.length!==n0||S.cur!==c0)){msend({t:'mh',h:{n:h.n,m:h.m,ring:h.ring,x:h.x,y:h.y,lean:h.lean},ck:mck(),st:snapS()})}}catch(e){}return r};
  const _nM2=next;next=function(a){if(MIR.on){if(!MIR.ap)return;return _nM2.apply(this,arguments)}
   const k0=S&&(S.cur+'|'+S.round+'|'+S.phase+'|'+S.turn.length);const r=_nM2.apply(this,arguments);
   try{if(live()&&S&&k0!==(S.cur+'|'+S.round+'|'+S.phase+'|'+S.turn.length))msend({t:'mn',st:snapS()})}catch(e){}return r};
@@ -5383,7 +5383,7 @@ return {QRCode:R('./index'),L:R('./QRErrorCorrectLevel')}})();
  const sndOn=()=>localStorage.getItem('arene-spsnd')==='1';
  function chip(){let c=$('#mirc');if(!c){c=document.createElement('div');c.id='mirc';c.innerHTML='<span>📺 Miroir de l\'iPad</span><button id="mirq"></button><button id="mirs"></button>';document.body.appendChild(c);const q=$('#mirq'),qu=()=>{q.textContent=document.documentElement.getAttribute('data-mq')==='fluide'?'⚡ Fluide':'✨ Belle'};qu();q.onclick=()=>{const f=document.documentElement.getAttribute('data-mq')==='fluide';if(f){document.documentElement.removeAttribute('data-mq');localStorage.setItem('arene-mirq','belle');P.eco=false}else{document.documentElement.setAttribute('data-mq','fluide');localStorage.setItem('arene-mirq','fluide');P.eco=true}try{ecoApply()}catch(e){}qu();toast(f?'✨ Qualité maximale':'⚡ Mode fluide')};$('#mirs').onclick=()=>{localStorage.setItem('arene-spsnd',sndOn()?'0':'1');applySnd();toast(sndOn()?'🔊 Son activé sur la télé':'🔇 Télé muette')}}applySnd()}
  function applySnd(){const on=sndOn();P.sound=on;P.voice=on;P.music=on;try{AC();musicApply()}catch(e){}const b=$('#mirs');if(b)b.textContent=on?'🔊':'🔇';if(on){try{const c=window.__vconn;c&&c.open&&c.send({t:'snd',on:1})}catch(e){}}}
- function enter(m){if(!MIR.on){MIR.on=true;if(localStorage.getItem('arene-mirq')!=='belle'){document.documentElement.setAttribute('data-mq','fluide');P.eco=true;try{ecoApply()}catch(e){}}const v=$('#spv');if(v)v.remove();document.documentElement.removeAttribute('data-spec');document.documentElement.setAttribute('data-mirror','');window.__ecoIdle=false;P.big=true;P.intro=P.intro;try{bigUI()}catch(e){}chip()}
+ function enter(m){if(!MIR.on){MIR.on=true;if(localStorage.getItem('arene-mirq')!=='belle'){document.documentElement.setAttribute('data-mq','fluide');P.eco=true;try{ecoApply()}catch(e){}}const v=$('#spv');if(v)v.remove();document.documentElement.removeAttribute('data-spec');document.documentElement.setAttribute('data-mirror','');window.__ecoIdle=false;P.big=true;P.swap=false;P.intro=P.intro;try{bigUI()}catch(e){}chip()}
   if(m.th&&TH.id!==m.th)try{applyTheme(m.th)}catch(e){}
   const was=[P.sound,P.voice];P.sound=false;P.voice=false;MIR.ap=true;try{if(m.cfg)newGame(m.cfg)}catch(e){}finally{MIR.ap=false}setState(m.st);P.sound=was[0];P.voice=was[1];applySnd()}
  function onMsg(m){if(!m||!m.t)return false;
@@ -5391,8 +5391,8 @@ return {QRCode:R('./index'),L:R('./QRErrorCorrectLevel')}})();
   if(!MIR.on){return false}
   if(m.t==='say'||m.t==='s'||m.t==='av')return true;
   MIR.ap=true;try{
-   if(m.t==='mh'){if(S){S.lock=0}hit(mk(m.h.n,m.h.m,m.h.ring,m.h.x,m.h.y))}
-   else if(m.t==='mn'){if(S)S.lock=0;next();if(m.st){const fix=()=>{if(m.st.cur!==S.cur||m.st.round!==S.round||S.turn.length)setState(m.st)};setTimeout(fix,900)}}
+   if(m.t==='mh'){if(S){S.lock=0}hit(mk(m.h.n,m.h.m,m.h.ring,m.h.x,m.h.y));if(m.ck&&m.st&&mck()!==m.ck)setTimeout(()=>{if(mck()!==m.ck)setState(m.st)},50)}
+   else if(m.t==='mn'){if(S)S.lock=0;next();if(m.st&&(m.st.cur!==S.cur||m.st.round!==S.round||S.turn.length||m.st.phase!==S.phase))setState(m.st)}
    else if(m.t==='mu'){undo();if(m.st)setState(m.st)}
    else if(m.t==='mg'){if(m.th&&TH.id!==m.th)applyTheme(m.th);try{if(m.cfg)newGame(m.cfg)}catch(e){}if(m.st)setTimeout(()=>{MIR.ap=true;try{setState(m.st)}finally{MIR.ap=false}},50)}
    else if(m.t==='th'){applyTheme(m.id)}}catch(e){}finally{MIR.ap=false}return true}
