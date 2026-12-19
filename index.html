@@ -5534,6 +5534,10 @@ try{const bwE=$('#bw');if(bwE&&window.ResizeObserver){let t=0;new ResizeObserver
 /* --- Chiffres du score sans espace vide (le « 1 » ne laisse plus de trou) --- */
 {const _od=odo;odo=function(el,v){const r=_od.apply(this,arguments);try{const s=String(Math.max(0,v));[...el.children].forEach((d,i)=>{const c=d.firstChild;if(!c)return;const dg=c.children[+s[i]];if(!dg)return;const W=c.offsetWidth,w=dg.offsetWidth||W;
   d.style.width=w+'px';d.style.transition='width .5s cubic-bezier(.16,1,.3,1)';c.style.transform=`translate(${-(W-w)/2}px,${-(+s[i])}em)`})}catch(e){}return r}}
+
+/* --- Bouton plein écran : tente aussi le vrai plein écran du navigateur --- */
+setTimeout(()=>{const b=$('#fsb');if(!b)return;const d=document.documentElement,req=d.requestFullscreen||d.webkitRequestFullscreen,ex=document.exitFullscreen||document.webkitExitFullscreen,isFs=()=>document.fullscreenElement||document.webkitFullscreenElement;
+ b.addEventListener('click',()=>{setTimeout(()=>{try{const imm=d.hasAttribute('data-imm');if(imm&&!isFs()&&req){const p=req.call(d);if(p&&p.catch)p.catch(()=>{})}else if(!imm&&isFs()&&ex){const p=ex.call(document);if(p&&p.catch)p.catch(()=>{})}}catch(e){}},0)})},300);
 window.__mus=MUS;window.__arene={get S(){return S},hit:h=>hit(h),mk,next:()=>next(),award,rankUI};
 applyTheme(P.theme||'classique',false);
 setTimeout(()=>{if(P.attract!==false)attract(true)},500);
