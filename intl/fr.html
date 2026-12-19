@@ -3545,7 +3545,7 @@ vpApply();addEventListener('orientationchange',()=>setTimeout(vpApply,200));matc
  setTimeout(()=>{const r=$('#pbop');if(!r)return;r.value=P.bop!=null?P.bop:1;r.oninput=e=>{P.bop=+e.target.value;bop()};r.onchange=()=>saveP()},0)}
 
 /* --- Numéro de version visible dans les Réglages --- */
-const AVER='19 déc. 08h30';setTimeout(()=>{const sb=document.querySelector('#sh-menu .sb');if(sb&&!$('#aver')){const p=document.createElement('p');p.id='aver';p.style.cssText='text-align:center;opacity:.55;font-size:12px;margin:14px 0 4px';p.textContent='Arène · version du '+AVER;sb.appendChild(p)}},0);
+const AVER='19 déc. 12h10';setTimeout(()=>{const sb=document.querySelector('#sh-menu .sb');if(sb&&!$('#aver')){const p=document.createElement('p');p.id='aver';p.style.cssText='text-align:center;opacity:.55;font-size:12px;margin:14px 0 4px';p.textContent='Arène · version du '+AVER;sb.appendChild(p)}},0);
 
 /* --- Animations spectaculaires (lot 2) --- */
 {const A2={lastCur:-1,lastScore:null,lastKey:'',crowd:null};
@@ -5466,15 +5466,24 @@ return {QRCode:R('./index'),L:R('./QRErrorCorrectLevel')}})();
 /* --- Source musicale : musique du décor ou « Ma musique » (une autre appli) --- */
 {const APPS=[['Spotify','https://open.spotify.com'],['Apple Music','https://music.apple.com'],['Deezer','https://www.deezer.com'],['Amazon Music','https://music.amazon.com'],['YouTube Music','https://music.youtube.com'],['Tidal','https://listen.tidal.com'],['SoundCloud','https://soundcloud.com'],['Qobuz','https://play.qobuz.com']];
  const src=()=>P.msrc==='app'||P.msrc==='radio'?'app':'theme';
- function setSession(){try{if(navigator.audioSession)navigator.audioSession.type=src()==='app'?'ambient':'auto'}catch(e){}}
- window.msrcApply=()=>{setSession();try{musicApply()}catch(e){}};
+ function setSession(){try{if(navigator.audioSession){const t=src()==='app'?'ambient':'auto';if(navigator.audioSession.type!==t){navigator.audioSession.type=t;if(ac&&ac.state==='running'){ac.suspend().then(()=>ac.resume()).catch(()=>{})}}}}catch(e){}}
+ setSession();document.addEventListener('pointerdown',()=>{setSession();boost()},true);
+ /* En mode « Ma musique » : les effets passent par un amplificateur avec limiteur pour rester bien audibles par-dessus la musique */
+ let BST=null;
+ function boost(){try{if(!ac)return;const g=fxG();if(!g)return;
+  if(!BST){const b=ac.createGain(),c=ac.createDynamicsCompressor();c.threshold.value=-16;c.knee.value=8;c.ratio.value=10;c.attack.value=.002;c.release.value=.25;AudioNode.prototype.__cn.call(b,c);AudioNode.prototype.__cn.call(c,ac.destination);BST={b,c,on:null}}
+  const on=src()==='app';BST.b.gain.value=on?(P.fxboost||2):1;
+  if(BST.on!==on){try{g.disconnect()}catch(e){}AudioNode.prototype.__cn.call(g,on?BST.b:ac.destination);BST.on=on}}catch(e){}}
+ window.msrcApply=()=>{setSession();boost();try{musicApply()}catch(e){}};
  const _mA=musicApply;musicApply=function(){if(src()!=='theme'){const sv=P.music;P.music=false;try{_mA.apply(this,arguments)}finally{P.music=sv}return}return _mA.apply(this,arguments)};
  setTimeout(()=>{const m=$('#pmus');if(!m||$('#pmsrc'))return;const lab=m.closest('label');
   lab.insertAdjacentHTML('beforebegin',`<div class="srow" id="pmsrcw"><p>Source de la musique</p><div class="msg" id="pmsrc"><button data-s="theme">🎼 Musique du décor</button><button data-s="app">🎧 Ma musique</button></div><div id="pmsrcx"></div></div>`);
   const draw=()=>{document.querySelectorAll('#pmsrc button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===src()));const x=$('#pmsrcx');
-   if(src()==='app')x.innerHTML=`<p class="rmh">Lancez votre musique dans l'appli de votre choix, puis revenez dans Arène : la musique du décor se coupe et les sons du jeu, la voix et les animations se jouent par-dessus.</p><div class="rdl">${APPS.map(([n,u])=>`<a class="sec" style="text-align:center;text-decoration:none" href="${u}" target="_blank" rel="noopener noreferrer">${n}</a>`).join('')}</div><p class="rmh">Arène ne se connecte à aucun compte de musique : aucune donnée n'est échangée avec ces services.<br>Sur certains iPhone et iPad, si votre musique se met en pause quand un son du jeu démarre, relancez-la depuis le Centre de contrôle.</p>`;
+   if(src()==='app')x.innerHTML=`<p class="rmh">Lancez votre musique dans l'appli de votre choix, puis revenez dans Arène : la musique du décor se coupe et les sons du jeu, la voix et les animations se jouent par-dessus.</p><div class="rdl">${APPS.map(([n,u])=>`<a class="sec" style="text-align:center;text-decoration:none" href="${u}" target="_blank" rel="noopener noreferrer">${n}</a>`).join('')}</div><label class="tg" style="display:block"><span>Puissance des effets par-dessus la musique<small>Plus fort = les effets et les animations ressortent davantage</small></span><input type="range" id="pfxb" min="1" max="3.5" step="0.1" value="${P.fxboost||2}" style="width:100%"></label><button class="sec" id="pfxbt" style="margin:4px 0 10px">🔊 Tester un effet</button><p class="rmh">💡 Pour que la musique reste en fond : baissez-la directement dans votre appli de musique si elle le permet (par exemple dans Spotify : Réglages → Lecture → Niveau du volume « Faible »). Pendant les annonces, l'iPhone baisse automatiquement la musique.</p><p class="rmh">Arène ne se connecte à aucun compte de musique : aucune donnée n'est échangée avec ces services.<br>Sur certains iPhone et iPad, si votre musique se met en pause quand un son du jeu démarre, relancez-la depuis le Centre de contrôle.</p>`;
    else x.innerHTML='';};
   draw();
+  $('#pmsrcw').addEventListener('input',e=>{if(e.target.id==='pfxb'){P.fxboost=+e.target.value;saveP();boost()}});
+  $('#pmsrcw').addEventListener('click',e=>{if(e.target.id==='pfxbt'){boost();try{SFX[3]()}catch(_){}}});
   $('#pmsrcw').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){P.msrc=b.dataset.s;if(P.msrc!=='theme'&&P.music===false){P.music=true;const c=$('#pmus');if(c)c.checked=true}saveP();draw();msrcApply();toast(b.textContent.trim());try{window.__msend&&window.__msend({t:'ms',s:P.msrc})}catch(_){}}});
   const mc=$('#pmus');if(mc)mc.addEventListener('change',()=>setTimeout(msrcApply,50));
   setSession()},80);
