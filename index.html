@@ -2342,7 +2342,12 @@ function tourWin(){if(!S.tour||!T)return;const t=S.tour,m=T.R[t.r]&&T.R[t.r][t.k
  else setTimeout(()=>{showTour([wi,t.r]);say(T.pl[wi].name+' passe au tour suivant')},450)}
 /* --- Interface --- */
 {
- const css=document.createElement('style');css.textContent=`html[data-spec] body>*:not(#spv):not(#toast):not(#cf):not(#tvscan){display:none!important}
+ const css=document.createElement('style');css.textContent=`.msg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.msg button,.rdl button{min-height:42px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#fff;font:700 13px Manrope,sans-serif;padding:4px 6px}
+.msg button[aria-pressed=true],.rdl button[aria-pressed=true]{background:#fff;color:#111}
+.rdl{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin:8px 0}
+#pmsrcx .rmh{font-size:12px;opacity:.7;margin:6px 0 0}
+#prurl{text-transform:none!important;letter-spacing:normal!important;font:600 14px Manrope,sans-serif!important;text-align:left!important}
+html[data-spec] body>*:not(#spv):not(#toast):not(#cf):not(#tvscan){display:none!important}
 html[data-mirror] header,html[data-mirror] .thpk,html[data-mirror] #npop,html[data-mirror] #a3m,html[data-mirror] #spchip,html[data-mirror] #nobf{display:none!important}
 #mirc{position:fixed;right:12px;top:10px;z-index:200;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 14px;border-radius:99px;background:rgba(10,12,20,.75);border:1px solid rgba(255,255,255,.15);font:700 13px Manrope,sans-serif;color:#fff}
 #mirc button{height:30px;padding:0 10px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;font:700 13px Manrope,sans-serif}
@@ -3480,7 +3485,7 @@ vpApply();addEventListener('orientationchange',()=>setTimeout(vpApply,200));matc
  setTimeout(()=>{const r=$('#pbop');if(!r)return;r.value=P.bop!=null?P.bop:1;r.oninput=e=>{P.bop=+e.target.value;bop()};r.onchange=()=>saveP()},0)}
 
 /* --- Numéro de version visible dans les Réglages --- */
-const AVER='19 déc. 05h35';setTimeout(()=>{const sb=document.querySelector('#sh-menu .sb');if(sb&&!$('#aver')){const p=document.createElement('p');p.id='aver';p.style.cssText='text-align:center;opacity:.55;font-size:12px;margin:14px 0 4px';p.textContent='Arène · version du '+AVER;sb.appendChild(p)}},0);
+const AVER='19 déc. 06h00';setTimeout(()=>{const sb=document.querySelector('#sh-menu .sb');if(sb&&!$('#aver')){const p=document.createElement('p');p.id='aver';p.style.cssText='text-align:center;opacity:.55;font-size:12px;margin:14px 0 4px';p.textContent='Arène · version du '+AVER;sb.appendChild(p)}},0);
 
 /* --- Animations spectaculaires (lot 2) --- */
 {const A2={lastCur:-1,lastScore:null,lastKey:'',crowd:null};
@@ -5364,8 +5369,8 @@ return {QRCode:R('./index'),L:R('./QRErrorCorrectLevel')}})();
  const mconns=()=>SP.conns.filter(c=>c.open&&c._mir);
  function msend(m){if(SP.view)return;try{if(SP.bc&&SP.bc._mir)SP.bc.postMessage(Object.assign({from:'h'},m))}catch(e){}mconns().forEach(c=>{try{c.send(m)}catch(e){}})}
  const live=()=>(SP.bc&&SP.bc._mir)||mconns().length>0;
- function mirSync(c){const m={t:'mir',st:snapS(),th:TH.id,cfg:MIR.cfg};if(c.postMessage){c._mir=true;c.postMessage(Object.assign({from:'h'},m))}else{c._mir=true;c.send(m)}}
- window.__mirSync=mirSync;
+ function mirSync(c){const m={t:'mir',st:snapS(),th:TH.id,cfg:MIR.cfg,ms:{s:P.msrc||'theme',r:P.radio,u:P.rurl}};if(c.postMessage){c._mir=true;c.postMessage(Object.assign({from:'h'},m))}else{c._mir=true;c.send(m)}}
+ window.__mirSync=mirSync;window.__msend=m=>{if(live())msend(m)};
  const _od=window.__spOnData;window.__spOnData=(c,d)=>{if(_od)_od(c,d);if(d&&d.t==='hello'&&d.mirror){c._mir=true;mirSync(c)}};
  const _ngM=newGame;newGame=function(c){if(MIR.on){if(!MIR.ap)return;return _ngM.apply(this,arguments)}
   if(c&&typeof c==='object'){c=Object.assign({},c);if(!c.seed)c.seed=Math.floor(Math.random()*1e9);try{MIR.cfg=JSON.parse(JSON.stringify(c))}catch(e){}}
@@ -5374,8 +5379,8 @@ return {QRCode:R('./index'),L:R('./QRErrorCorrectLevel')}})();
   const n0=S&&S.turn?S.turn.length:0,c0=S&&S.cur;const r=_hM2.apply(this,arguments);
   try{if(live()&&S&&(S.turn.length!==n0||S.cur!==c0)){msend({t:'mh',h:{n:h.n,m:h.m,ring:h.ring,x:h.x,y:h.y,lean:h.lean},ck:mck(),st:snapS()})}}catch(e){}return r};
  const _nM2=next;next=function(a){if(MIR.on){if(!MIR.ap)return;return _nM2.apply(this,arguments)}
-  const k0=S&&(S.cur+'|'+S.round+'|'+S.phase+'|'+S.turn.length);const r=_nM2.apply(this,arguments);
-  try{if(live()&&S&&k0!==(S.cur+'|'+S.round+'|'+S.phase+'|'+S.turn.length))msend({t:'mn',st:snapS()})}catch(e){}return r};
+  const key=()=>S&&(S.cur+'|'+S.round+'|'+S.phase+'|'+S.turn.length),k0=key();const r=_nM2.apply(this,arguments);
+  try{if(live()){let n=0;const chk=()=>{if(key()!==k0){msend({t:'mn',st:snapS()});return}if(++n<40)setTimeout(chk,50)};chk()}}catch(e){}return r};
  const _uM2=undo;undo=function(){if(MIR.on){if(!MIR.ap)return;return _uM2.apply(this,arguments)}const r=_uM2.apply(this,arguments);try{if(live())setTimeout(()=>msend({t:'mu',st:snapS()}),20)}catch(e){}return r};
  const _atM2=applyTheme;applyTheme=function(id){const r=_atM2.apply(this,arguments);try{if(!MIR.on&&live())msend({t:'th',id:TH.id})}catch(e){}return r};
  /* ---- côté télé ---- */
@@ -5386,18 +5391,52 @@ return {QRCode:R('./index'),L:R('./QRErrorCorrectLevel')}})();
  function enter(m){if(!MIR.on){MIR.on=true;if(localStorage.getItem('arene-mirq')!=='belle'){document.documentElement.setAttribute('data-mq','fluide');P.eco=true;try{ecoApply()}catch(e){}}const v=$('#spv');if(v)v.remove();document.documentElement.removeAttribute('data-spec');document.documentElement.setAttribute('data-mirror','');window.__ecoIdle=false;P.big=true;P.swap=false;P.intro=P.intro;try{bigUI()}catch(e){}chip()}
   if(m.th&&TH.id!==m.th)try{applyTheme(m.th)}catch(e){}
   const was=[P.sound,P.voice];P.sound=false;P.voice=false;MIR.ap=true;try{if(m.cfg)newGame(m.cfg)}catch(e){}finally{MIR.ap=false}setState(m.st);P.sound=was[0];P.voice=was[1];applySnd()}
- function onMsg(m){if(!m||!m.t)return false;
+ const applyMs=ms=>{if(!ms)return;P.msrc=ms.s;P.radio=ms.r;P.rurl=ms.u;try{msrcApply()}catch(e){}};function onMsg(m){if(!m||!m.t)return false;if(m.t==='mir'&&m.ms)setTimeout(()=>applyMs(m.ms),300);if(m.t==='ms'&&MIR.on){applyMs(m);return true}
   if(m.t==='mir'){enter(m);return true}
   if(!MIR.on){return false}
   if(m.t==='say'||m.t==='s'||m.t==='av')return true;
   MIR.ap=true;try{
    if(m.t==='mh'){if(S){S.lock=0}hit(mk(m.h.n,m.h.m,m.h.ring,m.h.x,m.h.y));if(m.ck&&m.st&&mck()!==m.ck)setTimeout(()=>{if(mck()!==m.ck)setState(m.st)},50)}
-   else if(m.t==='mn'){if(S)S.lock=0;next();if(m.st&&(m.st.cur!==S.cur||m.st.round!==S.round||S.turn.length||m.st.phase!==S.phase))setState(m.st)}
+   else if(m.t==='mn'){if(S)S.lock=0;next();try{if(localStorage.getItem('arene-mirq')==='belle'||true){const b=$('#bw');if(b&&b.animate){try{swapSnd(false)}catch(_){}b.animate([{transform:'scale(.15) rotate(200deg)',opacity:0,filter:'brightness(3)'},{transform:'scale(1.06) rotate(-8deg)',opacity:1,filter:'none',offset:.75},{transform:'none',opacity:1}],{duration:560,easing:'cubic-bezier(.2,1.2,.4,1)'});try{ringFx()}catch(_){}}}}catch(_){}if(m.st&&(m.st.cur!==S.cur||m.st.round!==S.round||S.turn.length||m.st.phase!==S.phase))setState(m.st)}
    else if(m.t==='mu'){undo();if(m.st)setState(m.st)}
    else if(m.t==='mg'){if(m.th&&TH.id!==m.th)applyTheme(m.th);try{if(m.cfg)newGame(m.cfg)}catch(e){}if(m.st)setTimeout(()=>{MIR.ap=true;try{setState(m.st)}finally{MIR.ap=false}},50)}
    else if(m.t==='th'){applyTheme(m.id)}}catch(e){}finally{MIR.ap=false}return true}
  const _vh=window.__vHook;window.__vHook=m=>{if(onMsg(m))return true;return _vh?_vh(m):false};
  window.__mir={MIR,mirSync}}
+/* --- Source musicale : musique du décor, radio, ou une autre appli --- */
+{const RADIOS=[['fip','FIP'],['fiprock','FIP Rock'],['fippop','FIP Pop'],['fipjazz','FIP Jazz'],['fipgroove','FIP Groove'],['fipelectro','FIP Électro'],['fipworld','FIP Monde'],['fipnouveautes','FIP Nouveautés'],['mouv','Mouv\''],['franceinter','France Inter'],['francemusiquelajazz','France Musique · La Jazz']];
+ const urlOf=id=>'https://icecast.radiofrance.fr/'+id+'-midfi.mp3?id=radiofrance';
+ let au=null,duckT=0;
+ const src=()=>P.msrc||'theme';
+ const vol=()=>Math.min(1,(P.mvol!=null?P.mvol:.5)*1.6);
+ function stopRadio(){if(au){try{au.pause()}catch(e){}au.removeAttribute('src');try{au.load()}catch(e){}}}
+ function playRadio(){const u=P.rurl||urlOf(P.radio||'fip');if(!au){au=new Audio();au.preload='none';au.crossOrigin=null;au.onerror=()=>{if(src()==='radio')toast('Radio indisponible : vérifiez Internet ou choisissez une autre station')}}
+  if(au.src!==u)au.src=u;au.volume=vol();const p=au.play();if(p&&p.catch)p.catch(()=>{})}
+ function setSession(){try{if(navigator.audioSession)navigator.audioSession.type=src()==='app'?'ambient':'auto'}catch(e){}}
+ window.msrcApply=()=>{setSession();const on=P.music!==false&&!document.hidden;
+  if(src()==='radio'){if(on)playRadio();else stopRadio()}else stopRadio();
+  try{musicApply()}catch(e){}};
+ /* la musique du décor ne joue que si la source est « décor » */
+ const _mA=musicApply;musicApply=function(){if(src()!=='theme'){const sv=P.music;P.music=false;try{_mA.apply(this,arguments)}finally{P.music=sv}return}return _mA.apply(this,arguments)};
+ /* baisser la radio pendant les annonces */
+ const _sR=say;say=function(t,o){try{if(au&&!au.paused){au.volume=vol()*.3;clearTimeout(duckT);duckT=setTimeout(()=>{if(au)au.volume=vol()},Math.min(5000,900+String(t).length*70))}}catch(e){}return _sR.apply(this,arguments)};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopRadio();else if(src()==='radio'&&P.music!==false)playRadio()});
+ /* une première touche lance la radio (iOS exige un geste) */
+ document.addEventListener('pointerdown',()=>{if(src()==='radio'&&P.music!==false&&(!au||au.paused))playRadio()},{capture:true});
+ setTimeout(()=>{const m=$('#pmus');if(!m||$('#pmsrc'))return;const lab=m.closest('label');
+  lab.insertAdjacentHTML('beforebegin',`<div class="srow" id="pmsrcw"><p>Source de la musique</p><div class="msg" id="pmsrc"><button data-s="theme">🎼 Musique du décor</button><button data-s="radio">📻 Radio</button><button data-s="app">📱 Autre appli</button></div><div id="pmsrcx"></div></div>`);
+  const draw=()=>{document.querySelectorAll('#pmsrc button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===src()));const x=$('#pmsrcx');
+   if(src()==='radio')x.innerHTML=`<div class="rdl">${RADIOS.map(([id,n])=>`<button data-r="${id}" aria-pressed="${!P.rurl&&(P.radio||'fip')===id}">${n}</button>`).join('')}</div><div class="rmj"><input id="prurl" placeholder="ou collez l'adresse d'une autre radio (lien .mp3 ou .aac)" value="${esc(P.rurl||'')}"><button class="go" id="prok">OK</button></div><p class="rmh">Les sons du jeu, la voix et les animations restent actifs. La radio baisse pendant les annonces.</p>`;
+   else if(src()==='app')x.innerHTML=`<p class="rmh">Lancez votre musique dans Spotify, Deezer, Apple Music ou une appli de radio, puis revenez dans Arène : la musique du décor est coupée et les sons du jeu se jouent par-dessus.<br>Sur certains iPhone et iPad, si votre musique se met en pause quand un son du jeu démarre, relancez-la depuis le Centre de contrôle.</p>`;
+   else x.innerHTML='';};
+  draw();
+  $('#pmsrcw').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){P.msrc=b.dataset.s;if(P.msrc!=='theme'&&P.music===false){P.music=true;const c=$('#pmus');if(c)c.checked=true}saveP();draw();msrcApply();toast(b.textContent.trim());try{window.__msend&&window.__msend({t:'ms',s:P.msrc,r:P.radio,u:P.rurl})}catch(_){}return}
+   const r=e.target.closest('[data-r]');if(r){P.radio=r.dataset.r;P.rurl='';saveP();draw();msrcApply();try{window.__msend&&window.__msend({t:'ms',s:P.msrc,r:P.radio,u:P.rurl})}catch(_){}return}
+   if(e.target.id==='prok'){const v=$('#prurl').value.trim();if(v&&!/^https:\/\//.test(v)){toast('L\'adresse doit commencer par https://');return}P.rurl=v;saveP();draw();msrcApply()}});
+  const mv=$('#pmv');if(mv)mv.addEventListener('input',()=>{if(au)au.volume=vol()});
+  const mc=$('#pmus');if(mc)mc.addEventListener('change',()=>setTimeout(msrcApply,50));
+  setSession()},80);
+ window.__radio={RADIOS,playRadio,stopRadio}}
 window.__mus=MUS;window.__arene={get S(){return S},hit:h=>hit(h),mk,next:()=>next(),award,rankUI};
 applyTheme(P.theme||'classique',false);
 setTimeout(()=>{if(P.attract!==false)attract(true)},500);
