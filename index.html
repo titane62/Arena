@@ -2342,7 +2342,8 @@ function tourWin(){if(!S.tour||!T)return;const t=S.tour,m=T.R[t.r]&&T.R[t.r][t.k
  else setTimeout(()=>{showTour([wi,t.r]);say(T.pl[wi].name+' passe au tour suivant')},450)}
 /* --- Interface --- */
 {
- const css=document.createElement('style');css.textContent=`.msg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.msg button,.rdl button{min-height:42px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#fff;font:700 13px Manrope,sans-serif;padding:4px 6px}
+ const css=document.createElement('style');css.textContent=`@media(orientation:landscape) and (max-height:520px){html[data-imm]:not([data-big]) body .stage{top:8px!important}html[data-imm]:not([data-big]) body main{padding-top:6px!important}html[data-imm]:not([data-big]) body .bw{width:min(46vw,calc(100dvh - 22px))!important}header .brand div,header .brand h1,header .brand small{display:none!important}#a3m{display:none!important}#spchip{top:auto;bottom:10px;right:10px}}
+.msg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.msg button,.rdl button{min-height:42px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#fff;font:700 13px Manrope,sans-serif;padding:4px 6px}
 .msg button[aria-pressed=true],.rdl button[aria-pressed=true]{background:#fff;color:#111}
 .rdl{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin:8px 0}
 #pmsrcx .rmh{font-size:12px;opacity:.7;margin:6px 0 0}
@@ -3410,7 +3411,7 @@ setTimeout(()=>{const _suP=setupUI;setupUI=function(){_suP();if(emoCat!=='Photo'
  const _rSp=render;render=function(){const r=_rSp.apply(this,arguments);spLater();return r};
  const _hSp=hit;hit=function(h){const r=_hSp.apply(this,arguments);try{if(SP.on&&h){SP.ev={id:++SP.evn,m:h.ring==='out'?0:h.m,txt:h.ring==='out'?'Raté':(h.ring==='db'||h.ring==='b')?KIND(h):KIND(h)+' '+h.n,v:h.v}}}catch(e){}spLater();return r};
  const spStat=t=>{const e=$('#spst0');if(e)e.innerHTML=t};
- const spCount=()=>{const n=SP.bc?1:SP.conns.filter(c=>c.open).length;spStat(n?`✅ ${n} écran${n>1?'s':''} spectateur${n>1?'s':''} connecté${n>1?'s':''}`:'⏳ En attente d\'un écran spectateur…');const c=$('#spchip');if(c){c.hidden=!SP.on;c.textContent='📺 '+(n||'…')}};
+ const spCount=()=>{const n=SP.bc?1:SP.conns.filter(c=>c.open).length;spStat(n?`✅ ${n} écran${n>1?'s':''} spectateur${n>1?'s':''} connecté${n>1?'s':''}`:'⏳ En attente d\'un écran spectateur…');const c=$('#spchip');if(c){c.hidden=!SP.on||!n;c.textContent='📺 '+n}};
  async function spHost(){spStop();const code=[...Array(4)].map(()=>'ABCDEFGHJKMNPQRSTUVWXYZ'[Math.random()*23|0]).join('');SP.code=code;SP.on=true;
   const url=location.origin+location.pathname+'?spec='+code;
   $('#spcode').innerHTML=`<div id="sycode">${code}</div><p class="rmh">Sur l'autre appareil, ouvrez Arène → Réglages → 📺 Écran spectateur → tapez ce code. Ou ouvrez ce lien :</p><p class="splink">${esc(url)}</p><div class="spbtns"><button class="sec" id="spcopy">📋 Copier le lien</button><button class="sec" id="spstop">⏹ Arrêter la diffusion</button></div>`;
@@ -3485,7 +3486,7 @@ vpApply();addEventListener('orientationchange',()=>setTimeout(vpApply,200));matc
  setTimeout(()=>{const r=$('#pbop');if(!r)return;r.value=P.bop!=null?P.bop:1;r.oninput=e=>{P.bop=+e.target.value;bop()};r.onchange=()=>saveP()},0)}
 
 /* --- Numéro de version visible dans les Réglages --- */
-const AVER='19 déc. 06h00';setTimeout(()=>{const sb=document.querySelector('#sh-menu .sb');if(sb&&!$('#aver')){const p=document.createElement('p');p.id='aver';p.style.cssText='text-align:center;opacity:.55;font-size:12px;margin:14px 0 4px';p.textContent='Arène · version du '+AVER;sb.appendChild(p)}},0);
+const AVER='19 déc. 06h15';setTimeout(()=>{const sb=document.querySelector('#sh-menu .sb');if(sb&&!$('#aver')){const p=document.createElement('p');p.id='aver';p.style.cssText='text-align:center;opacity:.55;font-size:12px;margin:14px 0 4px';p.textContent='Arène · version du '+AVER;sb.appendChild(p)}},0);
 
 /* --- Animations spectaculaires (lot 2) --- */
 {const A2={lastCur:-1,lastScore:null,lastKey:'',crowd:null};
@@ -5437,6 +5438,12 @@ return {QRCode:R('./index'),L:R('./QRErrorCorrectLevel')}})();
   const mc=$('#pmus');if(mc)mc.addEventListener('change',()=>setTimeout(msrcApply,50));
   setSession()},80);
  window.__radio={RADIOS,playRadio,stopRadio}}
+
+/* --- Téléphone tourné : plein écran automatique --- */
+{let auto=false;const phoneLand=()=>matchMedia('(orientation:landscape)').matches&&Math.min(innerWidth,innerHeight)<560;
+ const chk=()=>{const R=document.documentElement,b=$('#fsb');if(!b||P.autoImm===false)return;const imm=R.hasAttribute('data-imm');
+  if(phoneLand()&&!imm){auto=true;b.click()}else if(!phoneLand()&&imm&&auto){auto=false;b.click()}};
+ addEventListener('orientationchange',()=>setTimeout(chk,400));matchMedia('(orientation:landscape)').addEventListener&&matchMedia('(orientation:landscape)').addEventListener('change',()=>setTimeout(chk,300));setTimeout(chk,1500)}
 window.__mus=MUS;window.__arene={get S(){return S},hit:h=>hit(h),mk,next:()=>next(),award,rankUI};
 applyTheme(P.theme||'classique',false);
 setTimeout(()=>{if(P.attract!==false)attract(true)},500);
