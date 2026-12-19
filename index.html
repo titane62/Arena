@@ -2342,7 +2342,8 @@ function tourWin(){if(!S.tour||!T)return;const t=S.tour,m=T.R[t.r]&&T.R[t.r][t.k
  else setTimeout(()=>{showTour([wi,t.r]);say(T.pl[wi].name+' passe au tour suivant')},450)}
 /* --- Interface --- */
 {
- const css=document.createElement('style');css.textContent=`#lscore{display:none}
+ const css=document.createElement('style');css.textContent=`.odo .c{align-items:center}.odo .c i{display:block}.odo .d{overflow:hidden}
+#lscore{display:none}
 html.phl:not([data-big]) #lscore{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 8px 8px;border-radius:18px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,rgba(20,22,34,.85)),rgba(14,16,26,.85));border:1px solid color-mix(in srgb,var(--c) 60%,transparent);margin-top:2px}
 html.phl:not([data-big]) #lscore .lsn{font-weight:800;font-size:13px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 html.phl:not([data-big]) #lscore .lsv{font:900 clamp(54px,24vh,120px)/1 Unbounded,sans-serif;letter-spacing:-.03em;color:#fff;text-shadow:0 0 24px color-mix(in srgb,var(--c) 70%,transparent),0 4px 0 rgba(0,0,0,.35);white-space:nowrap}
@@ -3545,7 +3546,7 @@ vpApply();addEventListener('orientationchange',()=>setTimeout(vpApply,200));matc
  setTimeout(()=>{const r=$('#pbop');if(!r)return;r.value=P.bop!=null?P.bop:1;r.oninput=e=>{P.bop=+e.target.value;bop()};r.onchange=()=>saveP()},0)}
 
 /* --- Numéro de version visible dans les Réglages --- */
-const AVER='19 déc. 08h15';setTimeout(()=>{const sb=document.querySelector('#sh-menu .sb');if(sb&&!$('#aver')){const p=document.createElement('p');p.id='aver';p.style.cssText='text-align:center;opacity:.55;font-size:12px;margin:14px 0 4px';p.textContent='Arène · version du '+AVER;sb.appendChild(p)}},0);
+const AVER='19 déc. 08h30';setTimeout(()=>{const sb=document.querySelector('#sh-menu .sb');if(sb&&!$('#aver')){const p=document.createElement('p');p.id='aver';p.style.cssText='text-align:center;opacity:.55;font-size:12px;margin:14px 0 4px';p.textContent='Arène · version du '+AVER;sb.appendChild(p)}},0);
 
 /* --- Animations spectaculaires (lot 2) --- */
 {const A2={lastCur:-1,lastScore:null,lastKey:'',crowd:null};
@@ -5529,6 +5530,10 @@ try{const bwE=$('#bw');if(bwE&&window.ResizeObserver){let t=0;new ResizeObserver
   b.querySelector('.lsl').textContent=($('#hsl')||{}).textContent||'';
   const w=b.clientWidth-16;e.style.fontSize='';const fs=parseFloat(getComputedStyle(e).fontSize);if(e.scrollWidth>w&&w>40)e.style.fontSize=Math.floor(fs*w/e.scrollWidth)+'px'}catch(x){}};
  const _rL=render;render=function(){const r=_rL.apply(this,arguments);upd();return r};addEventListener('resize',()=>setTimeout(upd,200));setTimeout(upd,1200)}
+
+/* --- Chiffres du score sans espace vide (le « 1 » ne laisse plus de trou) --- */
+{const _od=odo;odo=function(el,v){const r=_od.apply(this,arguments);try{const s=String(Math.max(0,v));[...el.children].forEach((d,i)=>{const c=d.firstChild;if(!c)return;const dg=c.children[+s[i]];if(!dg)return;const W=c.offsetWidth,w=dg.offsetWidth||W;
+  d.style.width=w+'px';d.style.transition='width .5s cubic-bezier(.16,1,.3,1)';c.style.transform=`translate(${-(W-w)/2}px,${-(+s[i])}em)`})}catch(e){}return r}}
 window.__mus=MUS;window.__arene={get S(){return S},hit:h=>hit(h),mk,next:()=>next(),award,rankUI};
 applyTheme(P.theme||'classique',false);
 setTimeout(()=>{if(P.attract!==false)attract(true)},500);
