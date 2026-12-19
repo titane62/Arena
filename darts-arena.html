@@ -2369,6 +2369,11 @@ function tourWin(){if(!S.tour||!T)return;const t=S.tour,m=T.R[t.r]&&T.R[t.r][t.k
 .drend{grid-column:1/-1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:460px;margin:0 auto;width:100%}
 .drmed{font-size:90px;animation:a2boom .9s cubic-bezier(.2,1.6,.3,1)}.drend h2{font:900 clamp(48px,10vw,90px) Unbounded,sans-serif;margin:0}.drup{color:#7dffae;font-weight:800;font-size:18px}
 @media(max-width:700px),(orientation:portrait){.drm{grid-template-columns:1fr;align-content:start}.drb{width:min(100%,46vh)}.drbig{font-size:clamp(56px,18vw,110px)}.drhud{gap:6px}}
+.drday{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;margin-bottom:12px;background:linear-gradient(135deg,rgba(255,51,72,.25),rgba(255,138,61,.2));border:1px solid rgba(255,140,80,.5)}
+.drday div{flex:1;min-width:0}.drday b{display:block;font-size:16px}.drday small{opacity:.8;font-size:13px}.drday .go{flex:0 0 auto!important;width:auto!important;min-height:44px;padding:0 22px;margin:0!important}.drday>div{flex:1 1 auto!important}
+.drcoach{padding:14px 16px;border-radius:18px;margin-bottom:12px;background:rgba(47,107,255,.12);border:1px solid rgba(47,107,255,.4)}.drcoach b{display:block;margin-bottom:6px;font-size:16px}
+.drcoach p{display:flex;gap:10px;margin:6px 0;font-size:14px;line-height:1.4}.drcoach p span{flex:none}
+.drtip{background:rgba(47,107,255,.15);border:1px solid rgba(47,107,255,.4);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;text-align:left}
 #spsnd{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:18px}#spsnd.on{background:rgba(60,220,120,.25);border-color:rgba(60,220,120,.7)}
 #tvw{position:absolute;inset:64px 0 0 0;z-index:5;display:flex;align-items:center;justify-content:center;gap:5vw;padding:5vw;background:radial-gradient(circle at 30% 40%,rgba(47,107,255,.25),rgba(7,9,18,.97) 70%)}
 #tvw[hidden]{display:none}
@@ -3457,7 +3462,7 @@ vpApply();addEventListener('orientationchange',()=>setTimeout(vpApply,200));matc
  setTimeout(()=>{const r=$('#pbop');if(!r)return;r.value=P.bop!=null?P.bop:1;r.oninput=e=>{P.bop=+e.target.value;bop()};r.onchange=()=>saveP()},0)}
 
 /* --- Numéro de version visible dans les Réglages --- */
-const AVER='19 déc. 03h40';setTimeout(()=>{const sb=document.querySelector('#sh-menu .sb');if(sb&&!$('#aver')){const p=document.createElement('p');p.id='aver';p.style.cssText='text-align:center;opacity:.55;font-size:12px;margin:14px 0 4px';p.textContent='Arène · version du '+AVER;sb.appendChild(p)}},0);
+const AVER='19 déc. 04h20';setTimeout(()=>{const sb=document.querySelector('#sh-menu .sb');if(sb&&!$('#aver')){const p=document.createElement('p');p.id='aver';p.style.cssText='text-align:center;opacity:.55;font-size:12px;margin:14px 0 4px';p.textContent='Arène · version du '+AVER;sb.appendChild(p)}},0);
 
 /* --- Animations spectaculaires (lot 2) --- */
 {const A2={lastCur:-1,lastScore:null,lastKey:'',crowd:null};
@@ -5195,7 +5200,7 @@ return {QRCode:R('./index'),L:R('./QRErrorCorrectLevel')}})();
    lv:[450,600,750,900,1050],lvn:l=>'objectif '+D.score.lv[l-1]+' pts',unit:' pts',up:null,medal:(s,l)=>{const g=D.score.lv[l-1];return s>=g*1.2?3:s>=g?2:s>=g*.8?1:0},
    start(st){st.v=0;st.tot=0;st.visit=[];st.tr=0;st.in20=0;st.darts=0;say('Visez le triple 20',{q:true})},
    hit(st,h){st.darts++;st.visit.push(h);st.tot+=h.v;if(h.n===20){st.in20++;if(h.m===3)st.tr++}try{h.m===3?SFX.ton():SFX.thud()}catch(e){}if(st.visit.length>=3)this.endVisit(st)},
-   endVisit(st){const t=st.visit.reduce((a,b)=>a+b.v,0);if(t>=100)say(String(t),{q:true});st.visit=[];st.v++;if(st.v>=10)finish(st.tot)},
+   endVisit(st){const t=st.visit.reduce((a,b)=>a+b.v,0);(st.vt=st.vt||[]).push(t);if(t>=100)say(String(t),{q:true});st.visit=[];st.v++;if(st.v>=10){const C=coachOf(DR.pl);C.sess.push(st.vt);if(C.sess.length>20)C.sess.shift();saveDB();finish(st.tot)}},
    skip(st){if(st.visit.length)this.endVisit(st)},
    hud(st){const g=D.score.lv[DR.lvl-1];return{big:st.tot,bigl:'points (objectif '+g+')',line:`Volée ${Math.min(10,st.v+1)} / 10 · moyenne ${st.v?(st.tot/st.v).toFixed(1):'–'}`,hint:'',score:`Triples 20 : <b>${st.tr}</b> · dans le 20 : <b>${st.darts?Math.round(st.in20/st.darts*100):0} %</b>`,aim:'T20'}}},
   c121:{n:'Défi 121',ic:'🔺',desc:'Fermez la sortie en 9 fléchettes, en finissant sur un double. Réussi : la sortie suivante est plus haute. 3 échecs et c\'est fini.',
@@ -5209,8 +5214,66 @@ return {QRCode:R('./index'),L:R('./QRErrorCorrectLevel')}})();
    endVisit(st){st.visit=[];st.vstart=st.rem;if(st.darts>=9){st.lives--;flash('❌ Échec sur '+st.target,'bad');say('Raté',{q:true});if(st.lives<=0)return finish(st.best);st.wait=true;setTimeout(()=>{st.wait=false;this.round(st);ui()},900)}},
    skip(st){if(!st.visit.length)return;st.darts+=3-st.visit.length;this.endVisit(st)},
    hud(st){const co=st.rem>1?checkout(st.rem,3-st.visit.length):null;return{big:st.rem,bigl:'Sortie '+st.target+' · reste',line:`Fléchette ${Math.min(9,st.darts+1)} / 9 · Vies ${'❤️'.repeat(st.lives)}${'🖤'.repeat(3-st.lives)}`,hint:co?'Conseil : '+co.map(LBL).join(' · '):'',score:`Meilleure sortie : <b>${st.best>=D.c121.lv[DR.lvl-1]?st.best:'–'}</b>`,aim:co?co[0]:null}}},
+  bob:{n:"Bob's 27",ic:'🎲',desc:'Un double par tour, de D1 à D20 puis le plein centre. Chaque double touché rapporte, un tour sans double fait perdre. Départ à 27 points.',
+   lv:[1,100,250],lvn:l=>['survivre jusqu\'au bout','finir à 100 points ou plus','finir à 250 points ou plus'][l-1],unit:' pts',up:null,goal:l=>D.bob.lv[l-1],medal:(s,l)=>{const g=D.bob.lv[l-1];return s>=g+150?3:s>=g?2:s>=g-60&&s>0?1:0},
+   start(st){st.r=1;st.pts=27;st.visit=[];st.rh=0;st.darts=0;say('Double 1',{q:true})},
+   tgt(st){return st.r>20?25:st.r},
+   hit(st,h){st.darts++;st.visit.push(h);const t=this.tgt(st);if(h.n===t&&isDbl(h)){st.rh++;st.pts+=t===25?50:2*t;try{SFX.ton()}catch(e){}}else try{SFX.thud()}catch(e){}if(st.visit.length>=3)this.endVisit(st)},
+   endVisit(st){const t=this.tgt(st);if(!st.rh){st.pts-=t===25?50:2*t;flash('−'+(t===25?50:2*t),'bad')}st.visit=[];st.rh=0;st.r++;if(st.pts<0){flash('Plus de points !','bad');return finish(st.pts)}if(st.r>21)return finish(st.pts);const n=this.tgt(st);say(n===25?'Plein centre':'Double '+n,{q:true})},
+   skip(st){if(!st.visit.length)return;st.darts+=3-st.visit.length;this.endVisit(st)},
+   hud(st){const t=this.tgt(st);return{big:st.pts,bigl:'points · cible '+(t===25?'plein centre':'D'+t),line:`Tour ${Math.min(21,st.r)} / 21`,hint:'',score:`Objectif : <b>${D.bob.lvn(DR.lvl)}</b>`,aim:t===25?'50':'D'+t}}},
+  tre:{n:'Tour des triples',ic:'🔱',desc:'Touchez chaque triple dans l\'ordre. Votre score est le pourcentage de fléchettes réussies.',
+   lv:[10,20,-20],lvn:l=>['T1 à T10','T1 à T20','T20 à T1, 3 fléchettes par triple'][l-1],unit:' %',up:20,medal:s=>s>=30?3:s>=20?2:s>=12?1:0,
+   start(st){const n=D.tre.lv[DR.lvl-1];st.seq=n>0?[...Array(n)].map((_,i)=>i+1):[...Array(20)].map((_,i)=>20-i);st.cap=n<0?3:0;st.i=0;st.darts=0;st.hits=0;st.on=0;st.visit=[];say('Triple '+st.seq[0],{q:true})},
+   hit(st,h){st.darts++;st.on++;st.visit.push(h);const t=st.seq[st.i];const ok=h.n===t&&h.m===3;if(ok)st.hits++;try{ok?SFX.ton():SFX.thud()}catch(e){}
+    if(ok||(st.cap&&st.on>=st.cap)){st.i++;st.on=0;if(st.i>=st.seq.length)return finish(Math.round(st.hits/st.darts*100));say('Triple '+st.seq[st.i],{q:true})}
+    if(st.visit.length>=3)st.visit=[];if(st.darts>=200)finish(Math.round(st.hits/st.darts*100))},
+   skip(st){st.visit=[]},
+   hud(st){const t=st.seq[st.i];return{big:'T'+t,bigl:'Cible',line:`Triple ${st.i+1} / ${st.seq.length} · ${st.darts} fléchettes`,hint:'',score:`Réussite : <b>${st.darts?Math.round(st.hits/st.darts*100):0} %</b>`,aim:'T'+t}}},
+  c40:{n:'Catch 40',ic:'⚡',desc:'10 sorties de 61 à 100, 6 fléchettes chacune. Finir en 2 fléchettes = 3 points, en 3 = 2 points, en 4 à 6 = 1 point.',
+   lv:[[61,80],[61,100],[81,100]],lvn:l=>{const r=D.c40.lv[l-1];return r[0]+' à '+r[1]},unit:' pts',up:12,medal:s=>s>=20?3:s>=12?2:s>=7?1:0,
+   start(st){st.k=0;st.pts=0;this.next(st)},
+   next(st){const [a,b]=D.c40.lv[DR.lvl-1];st.target=a+Math.floor(Math.random()*(b-a+1));st.rem=st.target;st.vstart=st.target;st.darts=0;st.visit=[];say('Sortie, '+st.target,{q:true})},
+   hit(st,h){st.darts++;st.visit.push(h);const nv=st.rem-h.v;
+    if(nv===0&&isDbl(h)){const g=st.darts<=2?3:st.darts===3?2:1;st.pts+=g;flash('✅ +'+g+' point'+(g>1?'s':''),'ok');try{SFX.big()}catch(e){}return this.after(st)}
+    if(nv<2){st.rem=st.vstart;flash('Dépassé','bad');try{SFX.bust()}catch(e){}return this.endVisit(st)}
+    st.rem=nv;try{SFX.thud()}catch(e){}if(st.visit.length>=3)this.endVisit(st)},
+   endVisit(st){st.visit=[];st.vstart=st.rem;if(st.darts>=6){flash('❌ Manqué','bad');this.after(st)}},
+   skip(st){if(!st.visit.length)return;st.darts+=3-st.visit.length;this.endVisit(st)},
+   after(st){st.k++;if(st.k>=10)return finish(st.pts);st.wait=true;setTimeout(()=>{st.wait=false;this.next(st);ui()},900)},
+   hud(st){const co=st.rem>1?checkout(st.rem,3-st.visit.length):null;return{big:st.rem,bigl:'Sortie '+st.target+' · reste',line:`Sortie ${st.k+1} / 10 · Fléchette ${Math.min(6,st.darts+1)} / 6`,hint:co?'Conseil : '+co.map(LBL).join(' · '):'',score:`Points : <b>${st.pts}</b> / 30`,aim:co?co[0]:null}}},
  };
  const pdat=(pl,id)=>{DB[pl]=DB[pl]||{};DB[pl][id]=DB[pl][id]||{lvl:1,max:1,best:{},hist:[],med:0};return DB[pl][id]};
+
+ /* ---- Coach : mémoire des visées et conseils ---- */
+ function coachOf(pl){DB[pl]=DB[pl]||{};const c=DB[pl]._c=DB[pl]._c||{};c.aim=c.aim||{};c.sess=c.sess||[];c.plan=c.plan||{};return c}
+ function recAim(pl,aim,h){if(!pl||!aim)return;aim=String(aim);if(!/^(D\d+|T\d+|50)$/.test(aim))return;const C=coachOf(pl),a=C.aim[aim]=C.aim[aim]||{t:0,h:0,m:{}};a.t++;
+  let tn,tm;if(aim==='50'){tn=25;tm=2}else{tm=aim[0]==='T'?3:2;tn=+aim.slice(1)}
+  if(h.n===tn&&h.m===tm){a.h++}else{let k;if(h.ring==='out')k='out';else if(h.n===tn)k=h.m===1?'single':h.m===3?'treble':'double';else if(tn===25)k='near';else k='n'+h.n;a.m[k]=(a.m[k]||0)+1}
+  if(a.t>400){a.t=Math.round(a.t/2);a.h=Math.round(a.h/2);for(const k in a.m)a.m[k]=Math.round(a.m[k]/2)}saveDB()}
+ const nb=n=>{const i=ORDER.indexOf(n);return[ORDER[(i+19)%20],ORDER[(i+1)%20]]};
+ function missTxt(aim,a){const top=Object.entries(a.m).sort((x,y)=>y[1]-x[1])[0];if(!top||top[1]<2)return'';const k=top[0],pc=Math.round(top[1]/a.t*100);
+  if(k==='out')return`vos ratés partent surtout dehors (${pc} %) : visez un peu plus vers l'intérieur`;
+  if(k==='single')return aim[0]==='D'?`vous tombez souvent dans le simple juste avant (${pc} %) : visez un peu plus haut sur le double`:`vous tombez souvent dans le simple (${pc} %)`;
+  if(k==='near')return`vous tournez autour du centre sans le toucher (${pc} %)`;
+  if(k[0]==='n'){const n=+k.slice(1);return`vos fléchettes partent souvent vers le ${n} (${pc} %) : corrigez légèrement votre visée de ce côté`}return''}
+ function tips(pl){const C=coachOf(pl),T=[];const ent=Object.entries(C.aim);
+  const dbl=ent.filter(([k,a])=>(k[0]==='D'||k==='50')&&a.t>=6).map(([k,a])=>({k,a,p:a.h/a.t}));
+  if(dbl.length){const tot=dbl.reduce((x,y)=>x+y.a.t,0),hit=dbl.reduce((x,y)=>x+y.a.h,0);T.push({ic:'⭕',t:`Réussite au double : ${Math.round(hit/tot*100)} % sur ${tot} fléchettes.`,w:hit/tot<.2?'dbl':null});
+   if(dbl.length>=2){dbl.sort((x,y)=>y.p-x.p);const b=dbl[0],w=dbl[dbl.length-1];const nm=k=>k==='50'?'plein centre':k;T.push({ic:'⭐',t:`Votre meilleur double : ${nm(b.k)} (${Math.round(b.p*100)} %).`+(b.k[0]==='D'&&+b.k.slice(1)>=8&&+b.k.slice(1)<=20?` Pour finir, essayez de vous laisser ${2*+b.k.slice(1)}.`:'')});
+    if(w.k!==b.k){const m=missTxt(w.k,w.a);T.push({ic:'🔧',t:`Le plus difficile : ${nm(w.k)} (${Math.round(w.p*100)} %)`+(m?' : '+m+'.':'.')})}}
+   else{const m=missTxt(dbl[0].k,dbl[0].a);if(m)T.push({ic:'🔧',t:`Sur le ${dbl[0].k}, ${m}.`})}}
+  const t20=C.aim.T20;if(t20&&t20.t>=15){const p=Math.round(t20.h/t20.t*100),l=t20.m.n5||0,r=t20.m.n1||0;let x=`Au T20 : ${p} % de triples.`;if(l+r>=4){if(l>r*1.5)x+=` Vos ratés partent surtout dans le 5 (à gauche) : visez un rien plus à droite.`;else if(r>l*1.5)x+=` Vos ratés partent surtout dans le 1 (à droite) : visez un rien plus à gauche.`;else x+=` Vos ratés sont bien équilibrés entre le 5 et le 1 : bon alignement.`}T.push({ic:'🎯',t:x,w:p<10?'score':null})}
+  const tre=ent.filter(([k,a])=>k[0]==='T'&&k!=='T20'&&a.t>=4);if(tre.length>=3){const h=tre.reduce((x,[k,a])=>x+a.h,0),t=tre.reduce((x,[k,a])=>x+a.t,0);T.push({ic:'🔱',t:`Triples en général : ${Math.round(h/t*100)} % de réussite.`})}
+  if(C.sess.length>=2){let f=0,l=0,n=0;C.sess.slice(-6).forEach(v=>{if(v.length>=10){f+=v.slice(0,5).reduce((a,b)=>a+b,0)/5;l+=v.slice(5).reduce((a,b)=>a+b,0)/5;n++}});if(n){f/=n;l/=n;if(l<f-8)T.push({ic:'🔋',t:`Votre score baisse en fin de séance (${f.toFixed(0)} puis ${l.toFixed(0)} par volée) : travaillez l'endurance et prenez le temps de respirer entre les volées.`,w:'score'});else if(l>f+8)T.push({ic:'🔥',t:`Vous montez en puissance pendant la séance (${f.toFixed(0)} puis ${l.toFixed(0)}) : un échauffement plus long vous aiderait à bien démarrer.`});else T.push({ic:'📈',t:`Votre régularité est bonne : ${f.toFixed(0)} puis ${l.toFixed(0)} points par volée.`})}}
+  const o=pdat(pl,'out');if(o.hist.length){const last=o.hist.slice(-3),av=last.reduce((a,b)=>a+b.s,0)/last.length;T.push({ic:'🏁',t:`Sorties : ${av.toFixed(1)} réussies sur 10 en moyenne sur vos dernières séances.`+(av>=6&&o.max<5?' Vous êtes prêt pour le niveau suivant.':''),w:av<4?'out':null})}
+  if(!T.length)T.push({ic:'👋',t:'Faites quelques séances (ou quelques parties de 501) : le coach analysera vos lancers et vous donnera des conseils personnalisés.'});return T}
+ const ORD7=['out','dbl','score','c40','tre','bob','c121'];
+ function plan(pl){const C=coachOf(pl),today=new Date().toISOString().slice(0,10);if(C.plan.day===today&&C.plan.id)return C.plan;
+  const weak=tips(pl).map(x=>x.w).filter(Boolean);const day=Math.floor(Date.now()/864e5);let id=weak.length?weak[day%weak.length]:ORD7[day%ORD7.length];
+  const why=id==='dbl'?'pour remonter votre réussite au double':id==='score'?'pour gagner en régularité au score':id==='out'?'pour mieux fermer les sorties':'pour varier votre entraînement';
+  const yest=new Date(Date.now()-864e5).toISOString().slice(0,10);const streak=C.plan.done&&(C.plan.day===yest)?(C.plan.streak||0):0;
+  C.plan={day:today,id,why,done:false,streak};saveDB();return C.plan}
  /* ---- écran ---- */
  let O=null,BC=null;
  function el(){if(O)return O;O=document.createElement('div');O.id='drv';O.hidden=true;document.body.appendChild(O);O.addEventListener('click',onClick);return O}
@@ -5218,11 +5281,13 @@ return {QRCode:R('./index'),L:R('./QRErrorCorrectLevel')}})();
  function spark(hist){const v=hist.slice(-15).map(h=>h.s);if(v.length<2)return'<p class="drh">Faites au moins 2 séances pour voir votre courbe.</p>';const mx=Math.max(...v),mn=Math.min(...v),W=260,H=60;const pts=v.map((x,i)=>[i/(v.length-1)*W,H-4-(mx===mn?.5:(x-mn)/(mx-mn))*(H-8)]);return`<svg class="drsp" viewBox="0 0 ${W} ${H}"><polyline fill="none" stroke="#ffd23f" stroke-width="3" stroke-linejoin="round" points="${pts.map(p=>p.join(',')).join(' ')}"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#fff"/>`).join('')}</svg>`}
  function hub(){const o=el();DR.on=false;DR.pl=DR.pl||players()[0];const pl=DR.pl;
   o.innerHTML=`<div class="drt"><b>🏋️ Entraînement pro</b><select id="drpl">${players().map(n=>`<option ${n===pl?'selected':''}>${esc(n)}</option>`).join('')}</select><button class="drx" data-a="close" aria-label="Fermer">✕</button></div>
+  ${(()=>{const pn=plan(pl),d=D[pn.id],p=pdat(pl,pn.id);return`<div class="drday"><div><b>📅 Séance du jour : ${d.ic} ${d.n}</b><small>${pn.why}${pn.done?' · ✅ faite aujourd\'hui':''}${pn.streak?` · 🔥 ${pn.streak} jour${pn.streak>1?'s':''} d'affilée`:''}</small></div><button class="go" data-a="go" data-id="${pn.id}" data-l="${p.max}">${pn.done?'Refaire':'Commencer'}</button></div>`})()}
+  <div class="drcoach"><b>🧠 Conseils du coach</b>${tips(pl).map(x=>`<p><span>${x.ic}</span>${x.t}</p>`).join('')}</div>
   <div class="drg">${Object.entries(D).map(([id,d])=>{const p=pdat(pl,id),last=p.hist.slice(-1)[0];return`<div class="drc"><div class="drch"><span class="dri">${d.ic}</span><div><b>${d.n}</b><small>${d.desc}</small></div></div>
    <div class="drlv">${d.lv.map((_,i)=>`<button data-a="go" data-id="${id}" data-l="${i+1}" ${i+1>p.max?'disabled':''} class="${i+1===p.lvl?'cur':''}">${i+1>p.max?'🔒':'Niv. '+(i+1)}<small>${d.lvn(i+1)}</small>${p.best[i+1]!=null?`<em>${MED[d.medal(p.best[i+1],i+1)]||''} ${p.best[i+1]}${d.unit}</em>`:''}</button>`).join('')}</div>
    <div class="drst"><span>Séances : <b>${p.hist.length}</b></span><span>Dernière : <b>${last?last.s+d.unit:'–'}</b></span><span>Médailles : <b>${p.med||0}</b></span></div>${spark(p.hist)}</div>`}).join('')}</div>`;
   o.hidden=false;requestAnimationFrame(()=>o.classList.add('on'));const s=$('#drpl');s.onchange=()=>{DR.pl=s.value;hub()}}
- function boardClone(){const b=$('#board');if(!b)return null;const c=b.cloneNode(true);c.removeAttribute('id');['luckg','aimg','dg','hlg'].forEach(i=>{const x=c.querySelector('#'+i);if(x)x.innerHTML=''});c.querySelectorAll('.lk,.sd,.hl,.dead').forEach(x=>{if(x.classList.contains('dead'))x.classList.remove('dead');else x.remove()});c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.setAttribute('class','drb');c.querySelectorAll('.aim').forEach(e=>e.remove());const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','drhits');c.appendChild(g);const ag=document.createElementNS('http://www.w3.org/2000/svg','g');ag.setAttribute('class','draim');c.insertBefore(ag,g);return c}
+ function boardClone(){const b=$('#board');if(!b)return null;const c=b.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.setAttribute('class','drb');c.querySelectorAll('.aim').forEach(e=>e.remove());const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','drhits');c.appendChild(g);const ag=document.createElementNS('http://www.w3.org/2000/svg','g');ag.setAttribute('class','draim');c.insertBefore(ag,g);return c}
  function start(id,l){DR.id=id;DR.lvl=l;DR.on=true;const d=D[id],st={};DR.st=st;const p=pdat(DR.pl,id);p.lvl=l;saveDB();
   const o=el();o.innerHTML=`<div class="drt"><b>${d.ic} ${d.n} · Niv. ${l}</b><span class="drpn">${esc(DR.pl)}</span><button class="drx" data-a="hub" aria-label="Retour">✕</button></div><div class="drm"><div class="drbw"></div><div class="drhud"><div class="drbl"></div><div class="drbig"></div><div class="drline"></div><div class="drvis"></div><div class="drhint"></div><div class="drsc"></div><div class="drbtn"><button class="sec" data-a="miss">Raté</button><button class="sec" data-a="undo">Annuler</button><button class="go" data-a="skip">Volée suivante</button></div><p class="drh">Lancez sur la cible, ou touchez la cible à l'écran.</p></div></div><div class="drfl"></div>`;
   BC=boardClone();if(BC)o.querySelector('.drbw').appendChild(BC);d.start(st);ui()}
@@ -5234,11 +5299,11 @@ return {QRCode:R('./index'),L:R('./QRErrorCorrectLevel')}})();
  function mark(h){if(!BC)return;const hg=BC.querySelector('.drhits');if(!(DR.st.visit||[]).length)hg.innerHTML='';if(h.ring==='out')return;const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',h.x);c.setAttribute('cy',h.y);c.setAttribute('r',7);c.setAttribute('class','drdot');hg.appendChild(c)}
  function flash(t,k){const f=O&&O.querySelector('.drfl');if(!f)return;f.textContent=t;f.className='drfl on '+k;clearTimeout(f._t);f._t=setTimeout(()=>f.className='drfl',1400)}
  function finish(score){const d=D[DR.id],p=pdat(DR.pl,DR.id),l=DR.lvl;DR.on=false;const prev=p.best[l];const rec=prev==null||(score>prev);if(rec)p.best[l]=score;p.hist.push({d:Date.now(),l,s:score});if(p.hist.length>60)p.hist.splice(0,p.hist.length-60);
-  const md=d.medal(score,l);if(md)p.med=(p.med||0)+1;let up=false;const pass=d.up!=null?score>=d.up:(DR.id==='score'?score>=d.lv[l-1]:md>=2);if(pass&&l===p.max&&l<d.lv.length){p.max=l+1;up=true}saveDB();
+  const md=d.medal(score,l);if(md)p.med=(p.med||0)+1;let up=false;const pass=d.up!=null?score>=d.up:(DR.id==='score'||DR.id==='bob'?score>=d.lv[l-1]:md>=2);if(pass&&l===p.max&&l<d.lv.length){p.max=l+1;up=true}{const C=coachOf(DR.pl),pn=C.plan;if(pn&&pn.id===DR.id&&pn.day===new Date().toISOString().slice(0,10)&&!pn.done){pn.done=true;pn.streak=(pn.streak||0)+1}}saveDB();
   try{const q=(S.players||[]).find(x=>wKey(x.name)===wKey(DR.pl))||{name:DR.pl};addXP(q,20+md*15+(up?40:0))}catch(e){}
   try{if(md>=2||up){SFX.big();confetti(140)}}catch(e){}
   say(up?'Niveau suivant débloqué !':rec?'Nouveau record !':'Séance terminée',{q:true});
-  const o=O;o.querySelector('.drm').innerHTML=`<div class="drend"><div class="drmed">${MED[md]||'💪'}</div><h2>${score}${d.unit}</h2><p>${rec?'🏆 Nouveau record personnel !':'Record : '+p.best[l]+d.unit}</p>${up?`<p class="drup">🔓 Niveau ${l+1} débloqué !</p>`:''}<p class="drh">${md===3?'Médaille d\'or : excellent !':md===2?'Médaille d\'argent : objectif atteint.':md===1?'Médaille de bronze : vous y êtes presque.':'Continuez, la régularité paie.'}</p>${spark(p.hist)}<div class="drbtn"><button class="go" data-a="go" data-id="${DR.id}" data-l="${up?l+1:l}">${up?'Niveau suivant':'Recommencer'}</button><button class="sec" data-a="hub">Autres exercices</button></div></div>`}
+  const o=O;o.querySelector('.drm').innerHTML=`<div class="drend"><div class="drmed">${MED[md]||'💪'}</div><h2>${score}${d.unit}</h2><p>${rec?'🏆 Nouveau record personnel !':'Record : '+p.best[l]+d.unit}</p>${up?`<p class="drup">🔓 Niveau ${l+1} débloqué !</p>`:''}${(()=>{const tp=tips(DR.pl).filter(x=>x.ic!=='👋')[0];return tp?`<p class="drtip">🧠 ${tp.t}</p>`:''})()}<p class="drh">${md===3?'Médaille d\'or : excellent !':md===2?'Médaille d\'argent : objectif atteint.':md===1?'Médaille de bronze : vous y êtes presque.':'Continuez, la régularité paie.'}</p>${spark(p.hist)}<div class="drbtn"><button class="go" data-a="go" data-id="${DR.id}" data-l="${up?l+1:l}">${up?'Niveau suivant':'Recommencer'}</button><button class="sec" data-a="hub">Autres exercices</button></div></div>`}
  function onClick(e){const b=e.target.closest('[data-a]');if(b){const a=b.dataset.a;
    if(a==='close'){DR.on=false;O.classList.remove('on');setTimeout(()=>O.hidden=true,250);return}
    if(a==='hub'){hub();return}
@@ -5248,7 +5313,9 @@ return {QRCode:R('./index'),L:R('./QRErrorCorrectLevel')}})();
    if(a==='skip'){if(d.skip)d.skip(st);ui();return}
    if(a==='undo'){toast('Annulation : seule la dernière fléchette de la volée peut être retirée');if(st.visit&&st.visit.length){const h=st.visit.pop();st.darts=Math.max(0,(st.darts||1)-1);if(st.rem!=null)st.rem+=h.v;if(DR.id==='score'){st.tot-=h.v;if(h.n===20){st.in20--;if(h.m===3)st.tr--}}const hg=BC&&BC.querySelector('.drhits');if(hg&&hg.lastChild)hg.lastChild.remove();ui()}return}}
   const sg=e.target.closest('.drb .seg');if(sg&&DR.on){const n=+sg.dataset.n,m=+sg.dataset.m,r=sg.dataset.r;dHit(mk(n,m,r))}}
- function dHit(h){if(!DR.on||DR.st.wait)return;AC();try{lastAct=Date.now()}catch(e){}const d=D[DR.id];mark(h);d.hit(DR.st,h);ui()}
+ function dHit(h){if(!DR.on||DR.st.wait)return;AC();try{lastAct=Date.now()}catch(e){}const d=D[DR.id];let aim=null;try{aim=d.hud(DR.st).aim}catch(e){}if(aim)recAim(DR.pl,aim,h);mark(h);d.hit(DR.st,h);ui()}
+ /* coach : tentatives au double pendant les parties de 501/301 */
+ const _hC=hit;hit=function(h){try{if(!(DR.on&&O&&!O.hidden)&&S&&S.phase==='play'&&isX01()){const q=S.players[S.cur];if(q&&q.bot==null&&!/^(Joueur \d+|Ordinateur|Robo |Cyber |Turbo |Méga )/.test(q.name)){const r=q.score;if(r===50)recAim(q.name,'50',h);else if(r<=40&&r>=2&&r%2===0)recAim(q.name,'D'+r/2,h)}}}catch(e){}return _hC.apply(this,arguments)};
  /* intercepter la cible connectée pendant l'entraînement */
  const _hD=hit;hit=function(h){if(DR.on&&O&&!O.hidden){dHit(h);return}return _hD.apply(this,arguments)};
  const _nD=next;next=function(){if(DR.on&&O&&!O.hidden){const d=D[DR.id];if(d.skip)d.skip(DR.st);ui();return}return _nD.apply(this,arguments)};
