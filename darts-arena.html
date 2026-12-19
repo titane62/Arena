@@ -3462,7 +3462,7 @@ vpApply();addEventListener('orientationchange',()=>setTimeout(vpApply,200));matc
  setTimeout(()=>{const r=$('#pbop');if(!r)return;r.value=P.bop!=null?P.bop:1;r.oninput=e=>{P.bop=+e.target.value;bop()};r.onchange=()=>saveP()},0)}
 
 /* --- Numéro de version visible dans les Réglages --- */
-const AVER='19 déc. 04h20';setTimeout(()=>{const sb=document.querySelector('#sh-menu .sb');if(sb&&!$('#aver')){const p=document.createElement('p');p.id='aver';p.style.cssText='text-align:center;opacity:.55;font-size:12px;margin:14px 0 4px';p.textContent='Arène · version du '+AVER;sb.appendChild(p)}},0);
+const AVER='19 déc. 04h35';setTimeout(()=>{const sb=document.querySelector('#sh-menu .sb');if(sb&&!$('#aver')){const p=document.createElement('p');p.id='aver';p.style.cssText='text-align:center;opacity:.55;font-size:12px;margin:14px 0 4px';p.textContent='Arène · version du '+AVER;sb.appendChild(p)}},0);
 
 /* --- Animations spectaculaires (lot 2) --- */
 {const A2={lastCur:-1,lastScore:null,lastKey:'',crowd:null};
@@ -5110,17 +5110,17 @@ return {QRCode:R('./index'),L:R('./QRErrorCorrectLevel')}})();
    tvPeer.on('error',e=>{if(e.type==='unavailable-id'){X.vSt('Code déjà utilisé, nouveau code…');localStorage.setItem(TVK,newCode());tvRetry=setTimeout(()=>{tvMode()},1500)}else{X.vSt('Reconnexion…');tvRetry=setTimeout(go,4000)}})};
   go()}
  /* ---- côté iPad : diffuser vers la télé ---- */
- async function castTo(code){code=(code||'').toUpperCase().replace(/[^A-Z]/g,'');if(code.length!==4){toast('Le code de la télé fait 4 lettres');return}
+ async function castTo(code,silent){code=(code||'').toUpperCase().replace(/[^A-Z]/g,'');if(code.length!==4){toast('Le code de la télé fait 4 lettres');return}
   P.tvLast=code;saveP();
   if(BCM){SP.on=true;try{SP.bc&&SP.bc.close()}catch(e){}SP.bc=new BroadcastChannel('arene-tv-'+code);X.spPush(true);toast('📺 Diffusion vers la télé');return}
   if(!SP.on||!SP.peer)await X.spHost();
   let n=0;while(!(SP.peer&&SP.peer.open)&&n++<60)await new Promise(r=>setTimeout(r,250));
-  if(!(SP.peer&&SP.peer.open)){toast('Connexion impossible, vérifiez Internet');return}
+  if(!(SP.peer&&SP.peer.open)){if(!silent)toast('Connexion impossible, vérifiez Internet');return}
   const c=SP.peer.connect('arene-ttn-tv-'+code,{reliable:true});SP.conns.push(c);
   c.on('open',()=>{SP.avk='';X.spPush(true);toast('📺 La télé affiche la partie');try{X.spCount()}catch(e){}});
   c.on('data',d=>{if(d&&d.t==='hello')X.spPush(true);if(window.__spOnData)window.__spOnData(c,d)});
   c.on('close',()=>{SP.conns=SP.conns.filter(x=>x!==c);try{X.spCount()}catch(e){}});
-  SP.peer.on('error',e=>{if(e.type==='peer-unavailable')toast('Télé introuvable : vérifiez qu\'elle affiche le QR code')})}
+  SP.peer.on('error',e=>{if(e.type==='peer-unavailable'&&!silent)toast('Télé introuvable : vérifiez qu\'elle affiche le QR code')})}
  /* scanner de QR code */
  let scanStream=null,scanRAF=0;
  function loadJsQR(){return new Promise((ok,ko)=>{if(window.jsQR||window.BarcodeDetector)return ok();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
@@ -5143,6 +5143,11 @@ return {QRCode:R('./index'),L:R('./QRErrorCorrectLevel')}})();
   const ag=$('#tvagain');const upd=()=>{if(P.tvLast){ag.hidden=false;ag.textContent='🔁 Reconnecter la télé ('+P.tvLast+')'}};upd();ag.onclick=()=>{closeSheet($('#sh-spec'));setTimeout(()=>castTo(P.tvLast),330)};
   const mc=location.search.match(/[?&]cast=([A-Za-z]{4})/);if(mc)setTimeout(()=>castTo(mc[1]),1200);
   if(/[?&]tv\b/.test(location.search))setTimeout(tvMode,800)},120);
+ /* reconnexion automatique à la télé déjà associée */
+ const tvLinked=()=>SP.conns.some(c=>c.open&&c.peer&&String(c.peer).indexOf('arene-ttn-tv-')===0);
+ const autoTV=()=>{if(P.tvLast&&P.tvAuto!==false&&!SP.view&&!tvLinked()&&!/[?&](tv|spec|cast)/.test(location.search))castTo(P.tvLast,true)};
+ setTimeout(autoTV,3000);setInterval(()=>{if(document.visibilityState==='visible')autoTV()},45000);
+ setTimeout(()=>{const sb=$('#sh-spec .sb');if(!sb||$('#ptvauto'))return;const t=$('#tvbtns')||sb.querySelector('.tvbtns');if(t)t.insertAdjacentHTML('afterend','<label class="tg"><span>Reconnecter la télé automatiquement<small>Dès que la télé affiche l\'écran Arène, l\'iPad s\'y reconnecte tout seul</small></span><input type="checkbox" id="ptvauto"></label>');const c=$('#ptvauto');if(c){c.checked=P.tvAuto!==false;c.onchange=e=>{P.tvAuto=e.target.checked;saveP();if(P.tvAuto)autoTV()}}},400);
  window.__tv={tvMode,castTo,scan,qrSVG}}
 
 /* --- Son sur l'écran spectateur / la télé --- */
